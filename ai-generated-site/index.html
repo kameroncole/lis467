@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOS Learning Portal - Museum of Science Boston Education Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <h1 class="site-title">Museum of Science Boston</h1>
+                <p class="tagline">Learning Portal</p>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#exhibits">Exhibits</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section with Events Carousel -->
+    <section class="hero">
+        <div class="carousel-container">
+            <button class="carousel-btn prev" onclick="changeSlide(-1)">❮</button>
+            <div class="carousel">
+                <div class="carousel-slide active">
+                    <div class="slide-content">
+                        <h2>Engineering Design Challenge</h2>
+                        <p>Explore robotics and mechanical engineering through hands-on activities</p>
+                        <span class="grade-badge">Grades 3-8</span>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="slide-content">
+                        <h2>Space Exploration Exhibit</h2>
+                        <p>Journey through the cosmos and discover the wonders of space science</p>
+                        <span class="grade-badge">Grades 1-12</span>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="slide-content">
+                        <h2>Biology & Life Sciences</h2>
+                        <p>Understand living systems and ecological connections</p>
+                        <span class="grade-badge">Grades 4-10</span>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-btn next" onclick="changeSlide(1)">❯</button>
+        </div>
+    </section>
+
+    <!-- Role Selector & Search -->
+    <section class="search-section">
+        <div class="search-container">
+            <h2>Find Resources That Match Your Needs</h2>
+            
+            <div class="role-filter">
+                <label>I am a:</label>
+                <div class="role-buttons">
+                    <button class="role-btn active" data-role="educator" onclick="setRole('educator')">
+                        📚 Educator
+                    </button>
+                    <button class="role-btn" data-role="student" onclick="setRole('student')">
+                        👨‍🎓 Student
+                    </button>
+                    <button class="role-btn" data-role="parent" onclick="setRole('parent')">
+                        👨‍👩‍👧 Parent/Visitor
+                    </button>
+                </div>
+            </div>
+
+            <!-- Semantic Search Bar -->
+            <div class="search-bar-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-bar" 
+                    placeholder="Describe what you're looking for in natural language..."
+                    onkeypress="handleSearchEnter(event)"
+                >
+                <button class="search-btn" onclick="performSearch()">🔍 Search</button>
+            </div>
+
+            <!-- AI Assistant Hint -->
+            <div class="ai-hint">
+                <p>💡 <strong>Pro Tip:</strong> Try natural language queries like "I need a 6th grade engineering activity" or "My son likes robots and space"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="resultsSection" style="display: none;">
+        <div class="results-container">
+            <div class="results-header">
+                <h3>Results for: <span id="searchQuery"></span></h3>
+                <button class="close-results" onclick="clearResults()">✕ Clear</button>
+            </div>
+            <div id="resultsContent" class="results-grid">
+                <!-- Results will be populated here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Browse by Category Section -->
+    <section class="browse-section" id="browseSection">
+        <div class="browse-container">
+            <h2>Browse by Category</h2>
+            
+            <!-- Educator View -->
+            <div class="category-view" id="educatorView" style="display: block;">
+                <div class="browse-tabs">
+                    <button class="tab-btn active" onclick="switchCategory('standards')">Standards Aligned</button>
+                    <button class="tab-btn" onclick="switchCategory('exhibits')">By Exhibit</button>
+                    <button class="tab-btn" onclick="switchCategory('activities')">By Activity Type</button>
+                </div>
+
+                <!-- Standards Tab -->
+                <div class="tab-content active" id="standardsTab">
+                    <h3>Massachusetts STEM Standards</h3>
+                    <div class="card-grid">
+                        <div class="card">
+                            <h4>Engineering & Technology (MA.3-5.ET)</h4>
+                            <p>Elementary engineering design and technological literacy</p>
+                            <ul class="aligned-exhibits">
+                                <li>Engineering Design Challenge (Grades 3-5)</li>
+                                <li>Maker Lab Activities</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>Life Sciences (MA.4-6.LS)</h4>
+                            <p>Biological systems, organism structures, and living processes</p>
+                            <ul class="aligned-exhibits">
+                                <li>Biology & Life Sciences Exhibit</li>
+                                <li>Eco-Systems Exploration</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>Physical Sciences (MA.5-7.PS)</h4>
+                            <p>Matter, energy, motion, and forces</p>
+                            <ul class="aligned-exhibits">
+                                <li>Physics Playground</li>
+                                <li>Energy Lab</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>Earth & Space Science (MA.5-8.ESS)</h4>
+                            <p>Earth systems, weather, climate, and space exploration</p>
+                            <ul class="aligned-exhibits">
+                                <li>Space Exploration Exhibit</li>
+                                <li>Climate & Weather Zone</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exhibits Tab -->
+                <div class="tab-content" id="exhibitsTab" style="display: none;">
+                    <h3>Featured Exhibits</h3>
+                    <div class="card-grid">
+                        <div class="card exhibit-card">
+                            <h4>Engineering Design Challenge</h4>
+                            <p class="grade-level">Grades 3-8</p>
+                            <p>Build and test your own mechanical and robotic designs</p>
+                            <div class="card-tags">
+                                <span class="tag">Engineering</span>
+                                <span class="tag">Technology</span>
+                            </div>
+                        </div>
+                        <div class="card exhibit-card">
+                            <h4>Space Exploration Exhibit</h4>
+                            <p class="grade-level">Grades 1-12</p>
+                            <p>Discover planets, stars, and the universe around us</p>
+                            <div class="card-tags">
+                                <span class="tag">Space Science</span>
+                                <span class="tag">Astronomy</span>
+                            </div>
+                        </div>
+                        <div class="card exhibit-card">
+                            <h4>Biology & Life Sciences</h4>
+                            <p class="grade-level">Grades 4-10</p>
+                            <p>Explore living systems and biological diversity</p>
+                            <div class="card-tags">
+                                <span class="tag">Biology</span>
+                                <span class="tag">Life Science</span>
+                            </div>
+                        </div>
+                        <div class="card exhibit-card">
+                            <h4>Energy Lab</h4>
+                            <p class="grade-level">Grades 5-9</p>
+                            <p>Investigate forms of energy and energy transformation</p>
+                            <div class="card-tags">
+                                <span class="tag">Physics</span>
+                                <span class="tag">Energy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activities Tab -->
+                <div class="tab-content" id="activitiesTab" style="display: none;">
+                    <h3>Activity Types</h3>
+                    <div class="card-grid">
+                        <div class="card activity-card">
+                            <h4>🔬 Hands-On Lab Experiences</h4>
+                            <p>Direct interaction with scientific instruments and materials</p>
+                        </div>
+                        <div class="card activity-card">
+                            <h4>🏗️ Engineering Design Challenges</h4>
+                            <p>Problem-solving through design iteration and prototyping</p>
+                        </div>
+                        <div class="card activity-card">
+                            <h4>📊 Data Collection & Analysis</h4>
+                            <p>Scientific investigation using real data</p>
+                        </div>
+                        <div class="card activity-card">
+                            <h4>🎨 Creative STEM Projects</h4>
+                            <p>Interdisciplinary projects combining art and science</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student View -->
+            <div class="category-view" id="studentView" style="display: none;">
+                <h3>Explore STEM Topics</h3>
+                <div class="card-grid">
+                    <div class="card student-topic">
+                        <h4>🚀 Space & Astronomy</h4>
+                        <p>Learn about planets, stars, and cosmic phenomena</p>
+                        <ul class="resources">
+                            <li>Space Exploration Exhibit</li>
+                            <li>Planetarium Shows</li>
+                        </ul>
+                    </div>
+                    <div class="card student-topic">
+                        <h4>🤖 Robotics & Engineering</h4>
+                        <p>Build and program robots, solve engineering challenges</p>
+                        <ul class="resources">
+                            <li>Engineering Design Challenge</li>
+                            <li>Maker Lab</li>
+                        </ul>
+                    </div>
+                    <div class="card student-topic">
+                        <h4>🧬 Biology & Life Science</h4>
+                        <p>Discover how living things work</p>
+                        <ul class="resources">
+                            <li>Biology & Life Sciences Exhibit</li>
+                            <li>Ecology Lab</li>
+                        </ul>
+                    </div>
+                    <div class="card student-topic">
+                        <h4>⚡ Energy & Physics</h4>
+                        <p>Understand forces, motion, and energy</p>
+                        <ul class="resources">
+                            <li>Energy Lab</li>
+                            <li>Physics Playground</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Parent View -->
+            <div class="category-view" id="parentView" style="display: none;">
+                <h3>Find Fun Learning Experiences</h3>
+                <div class="card-grid">
+                    <div class="card parent-exhibit">
+                        <h4>Engineering Design Challenge</h4>
+                        <p class="age-range">Ages 6-13</p>
+                        <p>Kids love building and creating! This exhibit lets them design and test their own creations.</p>
+                        <button class="visit-btn" onclick="showTicketInfo('engineering')">View Tickets & Hours</button>
+                    </div>
+                    <div class="card parent-exhibit">
+                        <h4>Space Exploration Exhibit</h4>
+                        <p class="age-range">All Ages</p>
+                        <p>Perfect for families! Explore planets, touch meteorites, and experience the wonder of space.</p>
+                        <button class="visit-btn" onclick="showTicketInfo('space')">View Tickets & Hours</button>
+                    </div>
+                    <div class="card parent-exhibit">
+                        <h4>Biology & Life Sciences</h4>
+                        <p class="age-range">Ages 5-12</p>
+                        <p>Hands-on exploration of animals, plants, and how life works.</p>
+                        <button class="visit-btn" onclick="showTicketInfo('biology')">View Tickets & Hours</button>
+                    </div>
+                    <div class="card parent-exhibit">
+                        <h4>Energy Lab</h4>
+                        <p class="age-range">Ages 7-14</p>
+                        <p>Fun, interactive activities where kids can experiment with different forms of energy.</p>
+                        <button class="visit-btn" onclick="showTicketInfo('energy')">View Tickets & Hours</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample Results Modal -->
+    <div id="resultsModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About MOS Learning Portal</h4>
+                <p>This educational portal connects Museum of Science Boston exhibits with Massachusetts curriculum standards and learning resources for educators, students, and families.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#" onclick="return false;">Field Trip Requests</a></li>
+                    <li><a href="#" onclick="return false;">Curriculum Guides</a></li>
+                    <li><a href="#" onclick="return false;">Teacher Workshops</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Museum of Science Boston<br>
+                1 Science Park, Boston, MA 02114<br>
+                <a href="mailto:education@mos.org">education@mos.org</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Museum of Science Boston. Learning Portal created as an educational project.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
