@@ -1,0 +1,114 @@
+<mxfile host="app.diagrams.net" modified="2026-10-08T00:00:00.000Z" agent="GitHub Copilot" version="21.0.0" type="device">
+  <diagram id="mos-site-map-simple" name="MOS Education Portal - Site Map">
+    <mxGraphModel dx="1400" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TITLE -->
+        <mxCell id="title" value="Museum of Science (MOS) Education Portal — Site Map" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontSize=20;fontStyle=1;fontColor=#1a1a2e;" vertex="1" parent="1">
+          <mxGeometry x="60" y="16" width="1280" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Agentic Curriculum Designers, Inc. — LIS 467 Assignment 1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontSize=12;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="60" y="50" width="1280" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- LEVEL 0: HOME -->
+        <mxCell id="home" value="Home\nindex.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0b3d64;strokeColor=none;fontColor=#ffffff;fontSize=14;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="590" y="110" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- LEVEL 1: FIVE SECTIONS -->
+        <mxCell id="exhibits" value="Exhibits\nexhibits.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1a6aa8;strokeColor=none;fontColor=#ffffff;fontSize=13;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="260" width="200" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="yes" value="YES Activities\nyes-activities.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1a6aa8;strokeColor=none;fontColor=#ffffff;fontSize=13;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="320" y="260" width="200" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="stem" value="STEM Research Docs\nstem-documents.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1a6aa8;strokeColor=none;fontColor=#ffffff;fontSize=13;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="260" width="200" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="standards" value="MA STE Standards\nstandards.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1a6aa8;strokeColor=none;fontColor=#ffffff;fontSize=13;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="840" y="260" width="200" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="about" value="About\nabout.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1a6aa8;strokeColor=none;fontColor=#ffffff;fontSize=13;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="260" width="200" height="56" as="geometry" />
+        </mxCell>
+
+        <!-- LEVEL 2: DETAIL / LEAF PAGES -->
+        <mxCell id="exhibit-detail" value="Exhibit Detail\nexhibit-detail.html?id=" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f8fb;strokeColor=#b9d2e6;fontSize=12;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="400" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="yes-detail" value="YES Unit Detail\nyes-unit.html?id=" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f8fb;strokeColor=#b9d2e6;fontSize=12;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="320" y="400" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="stem-detail" value="Document Detail\ndocument.html?id=" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f8fb;strokeColor=#b9d2e6;fontSize=12;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="400" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="standard-detail" value="Standard Detail\nstandard.html?code=" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f8fb;strokeColor=#b9d2e6;fontSize=12;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="840" y="400" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="team" value="Team &amp; Persona" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f8fb;strokeColor=#b9d2e6;fontSize=12;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="400" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- CROSS-CUTTING: SEARCH + CHATBOT (persistent on every page) -->
+        <mxCell id="global-note" value="🔍 Semantic Search  +  💬 AI Chatbot — persistent on every page, indexing Exhibits, YES Activities, STEM Docs &amp; Standards" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2b5fd9;strokeColor=none;fontColor=#ffffff;fontSize=12;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="500" width="1240" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- EDGES: HOME -> LEVEL 1 -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#9aa0a6;" edge="1" parent="1" source="home" target="exhibits">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#9aa0a6;" edge="1" parent="1" source="home" target="yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#9aa0a6;" edge="1" parent="1" source="home" target="stem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#9aa0a6;dashed=1;" edge="1" parent="1" source="home" target="standards">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#9aa0a6;dashed=1;" edge="1" parent="1" source="home" target="about">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- EDGES: LEVEL 1 -> LEVEL 2 -->
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#9aa0a6;" edge="1" parent="1" source="exhibits" target="exhibit-detail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#9aa0a6;" edge="1" parent="1" source="yes" target="yes-detail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#9aa0a6;" edge="1" parent="1" source="stem" target="stem-detail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#9aa0a6;" edge="1" parent="1" source="standards" target="standard-detail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#9aa0a6;" edge="1" parent="1" source="about" target="team">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- LEGEND -->
+        <mxCell id="legend-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d7dde5;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="60" y="580" width="420" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" value="Legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontSize=13;fontStyle=1;fontColor=#1a1a2e;" vertex="1" parent="1">
+          <mxGeometry x="76" y="586" width="200" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend1" value="Primary nav page / section" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1a6aa8;strokeColor=none;fontColor=#ffffff;fontSize=10;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="76" y="614" width="190" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend2" value="Detail / leaf page" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f8fb;strokeColor=#b9d2e6;fontSize=10;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="76" y="642" width="190" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend3" value="- - - -  Secondary nav link" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontSize=10;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="280" y="614" width="190" height="22" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

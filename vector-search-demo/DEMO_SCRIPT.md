@@ -14,6 +14,16 @@ PowerPoint deck open for the first ~3 minutes, then switch to terminal/browser.
 > applications need to search by *meaning*, not exact words. That's where
 > vector embeddings and cosine similarity come in."
 
+**Say (Node.js intro):**
+> "Quick grounding before the demo: Node.js is basically a runtime that lets
+> JavaScript run outside the browser — on a server — so the same language
+> you'd use for a webpage's front end can also read files, talk to a
+> database, and serve API responses. In this project, that's exactly what's
+> happening: `scripts/buildIndex.js` is a plain Node script that reads
+> `data/documents.json` off disk and writes `index.json`, and `src/server.js`
+> (started with `npm start`) is a small Node/Express server handling the
+> search requests the browser sends it."
+
 Walk through slides: concept → why it matters → architecture diagram →
 where this fits in a full stack (Node.js backend, JSON documents, embedding
 model, vector index).
@@ -61,7 +71,32 @@ Open `src/vectorStore.js`.
 > take the top K — that's the whole algorithm. Compare that to keyword
 > search right next to it, which is just counting substring matches."
 
-## 5. Live demo in the browser (~2-3 min) — the core "wow" moment
+## 5. Show how the front end wires up (~45 sec)
+
+Open `public/index.html` and `public/app.js` side by side.
+
+**Say:**
+> "On the front end, `index.html` is just a static page — a search box and
+> two result columns, one for semantic results and one for keyword results.
+> Down at the bottom of the `<body>`, there's a single line:
+> `<script src="app.js"></script>`. That tells the browser to download and
+> run `app.js` after the page's HTML has loaded, which is why the script tag
+> is placed at the end — it guarantees the `search-form` and result
+> `<ol>` elements already exist in the DOM before `app.js` tries to grab them
+> with `document.getElementById`.
+>
+> `app.js` listens for the form's `submit` event, reads whatever the user
+> typed, and calls `fetch('/api/search?q=...')` — that's a request back to
+> our own Node/Express server. `src/server.js` has that exact route defined;
+> it embeds the query, runs `semanticSearch` and `keywordSearch` from
+> `vectorStore.js`, and responds with JSON. `app.js` then takes that JSON and
+> renders it into the two `<ol>` lists with `renderResults`. So the whole
+> round trip is: HTML loads → `app.js` runs → user submits a query → fetch
+> hits the Node server → Node returns JSON → `app.js` updates the DOM. No
+> page reload, no frameworks — just the browser's built-in `fetch` talking to
+> our Express API."
+
+## 6. Live demo in the browser (~2-3 min) — the core "wow" moment
 
 Run:
 ```bash
@@ -80,11 +115,22 @@ Type: `organizing books so people can find them`
 > of the query matches, even though the words don't."
 
 **Query 2 — reinforce the pattern:**
-Type: `turning food scraps into soil`
+Type: `decomposing organic matter to feed plants`
+
+> **Note:** an earlier draft of this script used `turning food scraps into
+> soil`, but that phrasing literally contains the words "scraps," "into,"
+> and "soil" from the composting document's text — so keyword search found
+> it too, undercutting the contrast. This replacement query shares no
+> meaningful words with the target document.
 
 **Say:**
-> "Same pattern — semantic search finds 'Composting for Beginners' instantly.
-> Keyword search has nothing to work with."
+> "Same pattern — semantic search finds 'Composting for Beginners' instantly,
+> ranked #1. Keyword search, on the other hand, is swamped with false
+> positives: every one of its top 5 results — machine learning, French
+> pastry, the Roman Empire, medieval castles, database normalization — ties
+> at a 'perfect' score of 1.000. That's because they all happen to contain
+> the word 'to,' and naive substring matching can't tell a meaningful match
+> from a stopword accident. The composting article isn't even in the top 5."
 
 **Query 3 (optional) — show where keyword search *does* work, for balance:**
 Type: `machine learning`
@@ -94,7 +140,7 @@ Type: `machine learning`
 > it — keyword search isn't useless, it's just blind to synonyms, paraphrase,
 > and conceptual similarity. That's the gap semantic search fills."
 
-## 6. Wrap-up / real-world connection (~30-45 sec, back to slides or camera)
+## 7. Wrap-up / real-world connection (~30-45 sec, back to slides or camera)
 
 **Say:**
 > "In production, you wouldn't loop over every document — you'd use an

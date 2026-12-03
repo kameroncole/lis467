@@ -1,0 +1,541 @@
+[Auto-generated transcript. Edits may have been applied for clarity.]
+so in this but we will look at some basic options that we have to incorporate animation
+
+and video in our websites. so if you have the YouTube
+
+videos that you want to embed then you do that using the iFrame tag specified
+
+in the height end of it as well as the source of your YouTube URL so that way you can embed you
+
+to videos. and there is also
+
+a native video elements now in his team of five. so before esteem aside there was no
+
+standard wait to show we design a webpage so we do is repeat it using a plug in like flash
+
+and now the now that has been is no longer recommended. so this extreme
+
+video five is is a standard way so here you have the attendance height specified
+
+for a video and then you also have controls which which would specify the play
+
+stop rewind and forward and so on and you can specify. yep. using
+
+the source stack you can specify one or more for myself. a video to play and
+
+before as soon as other formats and this line of code here is four browsers
+
+that does not support the extreme of five video tax. so let's look at the center to three
+
+schools. so here you have
+
+uh and the STM of the video and this is an example here
+
+so this is your your video tag. you need to share most of the with the specified and that these that
+
+there are two source files. so the browser will first try to pay them before if it doesn't side. find that
+
+I was not able to pay that and then it to using the old you five which is one of the format for video. and
+
+when you do the near on the stand. and then basically you have all the controls specified so you're able
+
+to to play and then stop the video and so on.
+
+so basically this file will then need to be to have uploaded
+
+in your do your server or you need to specify somebody accessing it.
+
+it's one of the website where might be hosted. so that link would be specified here.
+
+and so this is the support for the video tag so different versions of the
+
+decisions of different roses like chrome and Internet Internet explorer Firefox
+
+Safari and para. they support the we do attack so here
+
+you have this some great tighten controls sort of the source and then
+
+line thing the browser doesn't support this is hold of rose and gets not able to play you.
+
+'s the controller attribute ads with your control if play pause and volume. and it's it's
+
+always better to eight to include the weight and the height so that the pay the page doesn't flicker whether
+
+we do loads and the source element with specify the alternate with your files. you
+
+can also specify auto play in which case it would be no controls but you can. the video is automatically start
+
+playing care. again as soon as the but there's a page loads and
+
+these are the browser supports a different kinds of video files so so mostly as you can see the
+
+EMP for format is for video is is the most widely supported across different browsers.
+
+okay. debt. these are the media types
+
+that you specify for that with you and in the under the sauce tag
+
+and this is an example of the video tag using JavaScript so
+
+as will complete tour is in JavaScript you'll get more familiar. but here this
+
+is just an example here. so the spot here is is is
+
+JavaScript which is basically a language which allows you to add behavior
+
+to a website. but as you -ish. specifies that the content of
+
+what goes into your your your website and then into your webpages and see
+
+assist specifies the styling and the positioning and layout and your JavaScript
+
+can can for certain behaviors that you want to do so for instance when you click something that something happened so in
+
+this case out here you have these jealous good buttons over here so they you click this be a big
+
+with you becomes big when you click on small they become smaller. there's an on the side of the can start to play
+
+and pause the video this is done using JavaScript and so the. the code
+
+for the JavaScript is inside the script tag over here. it's all these different different functions are specified
+
+on this. so this is this example showing how you can use a combination of the esteem
+
+video tag. and. and JavaScript as well. so
+
+here this is David development ID here is video one and that ideas is the one that
+
+is that is specified for your JavaScript.
+
+so that way the browser knows that okay this is what needs to be paid.
+
+okay.
+
+and then there are any missions that can be used to declare the can be declared using
+
+CSS three. so here there it has the transition property and animation
+
+property so transition property is used to add
+
+to transition effect out for example with the duration of two seconds within certain elements on your on your webpage
+
+and animations can also be created using CSS three animations is for grading certain kinds of
+
+movements. and there's a rule called a key frames in animation
+
+and using this rule you can create dad. the animation inside that.
+
+so you specified CSS style inside the key frames rule and animation will gradually
+
+change from the current style to the new status of it so just look at some examples and up to three schools
+
+so this is the CSS transition 's this allows you to change property value smoothly
+
+over a given duration. so you can also of send so you can if you can see that that them as the most
+
+is going then you then you see that as a sudden transition happening over here.
+
+so this property is again supported by the latest versions of something of different roses.
+
+and so you must specify two things for transition.
+
+so one is that the excuse is proper do you want to add in effect too. and also how long
+
+the effect should be that is the duration of the effect.. so this is an
+
+example of a selected. if in your CSS and up here we have
+
+this transition property specified you. and then you
+
+and send this transition you're specifying that the CSS property with that. Ed this transition
+
+effect that it which is the way and then for how long must a transition also be a senior two two seconds.
+
+and this effect will start when the specified CSS property value or changes.
+
+so whenever there. this is which value was specified for an vendetta changes
+
+that is when the transition. so in this case seven that
+
+is also happening so here. this is your
+
+first leaving you this is the spot 's H demo. so in your esteem and you you have
+
+a Dave that is that is the side of the tax. so now you have the styling for the death tax.
+
+so in the setting for the disk tag. you have this transition specified
+
+and this transition is specified here as as bait and they need
+
+the default wait to hear us at two hundred pixels in your in your
+
+division in the extreme of status starting but it went says and the mouse holders over.
+
+let Dave then do with changes to three hundred pixels. and then you specify
+
+a transition here is two seconds so you can. right now I'm you go. you're watching the video but you then you can
+
+go to bed three schools us and try to use out on your own so. so that way to you'll be
+
+easier for you to understand. I guess when you when you run this. again and when the mouse goes
+
+over to go see that happen. this this property case changes. you can change
+
+things like here. this this staying and then yes
+
+number of seconds and all that. yeah
+
+you know it it most over. and also to let it go longer because we specified
+
+the rates to be four hundred pixels and then we can maybe make the initial
+
+fix like really small. so then it can grow as the most goes over it
+
+you can specify multiple properties at one time suspect such and you know just a wait. but also
+
+the height so using that two second duration for those change in the way to ten using
+
+for second duration for the change in the height. so here in this case again now you have with
+
+your initials width and height that is set and then the ones on the on hold over. then you have
+
+these new width and height that is set from hundred pixels red pixels when you take the mouse over it
+
+and you'll find that it it's like growing in two directions. but the speed at which you have the way to the growing it
+
+is out. it's two seconds the height is growing much faster.
+
+and then there are other properties like specifying the speed of the tradition effect so you can go
+
+through these yourself there are lots of nice examples one is such for transformation
+
+as well so in this case you could say that okay. transit transform
+
+and then you can zero to eight by one eight two degrees. so when you do that
+
+then you can have an animation of this animation rotating at the same time as well.
+
+so this was the the transition property. yeah and then you also have
+
+the CSS animations. so see animations.
+
+we're allowed for animations without using JavaScript or flash. okay so
+
+here you have us use something called key
+
+frames over here in in your CSS to specify any missions and there's a support
+
+for all this properties in in different roses. it is a late status of those. so
+
+since I'm older roses which do not supposed to support key frames you would need to prefix college
+
+this one dash rip cat for for any mission properties but most of the new roses they have
+
+much much simpler code to specify animation. so here you
+
+have one example. so in this case what's happening is that
+
+you have this this part here is just inside the side part of the CSS
+
+and in that. what you're doing is it that you're specifying key frames
+
+you. and then you're saying that this key frames. the name of this animation here is
+
+is example and inside this part is is animation part. so then you're saying
+
+is that Kate moved from a certain background color which is red go over here to a background color
+
+which is yellow. so you're specifying basically that. CSS property there for change you.
+
+and this one is always applied to to some element in your rush
+
+your muscles now and in this case it's being updated to your yeah Dave. so
+
+here. when you have any shows up with an height set for this to which
+
+is sent me. segment is hundred pixel so it's a square basically and the initial background color here
+
+is is red and now we're seeing that the animation name is is example
+
+so in which case this animation the properties of that animation were taken from what it was specified over here
+
+as part of the key inside this key frames and then the animation duration specified as four
+
+seconds. so and then this is where you're asked him of the specifying that you have.
+
+so when you run this. okay. so you animation is changing
+
+from from right to you to yellow. so what you could be could do is that we could have. let's say
+
+you could have more than one of over here. and this is separated
+
+with a doctor for now and well. once this. then
+
+you then you find that up the sign a mission will not apply to it as many times
+
+as a repeat the diff and and again you can change shipments and colors here and
+
+so on to whatever you want to let's see green and then
+
+you know that the color was changed to green.
+
+so CSS animations up. so here in animation let's an element gradually change from one
+
+side to another. so you can change as many CSS properties you want as many times you want
+
+to use CS us in the name if you must first specify some key frames for the animation and
+
+key frames hold what's what's styles elements will have at certain times.
+
+so this is the rule [INAUDIBLE] you frames when you specify a cells inside the queue at key frames Ruth.
+
+animation gradually change from the current style to the new status at times and
+
+it must be bones to a certain element. so in this example so this is inside the key frames
+
+you have from sending back to us and I don't color. and
+
+this is this key frame here is is bound
+
+to a certain elements here when you have example this example here is bones to the to the development
+
+over here. so that applied animation to you. and the duration
+
+for that specified here. so animation edition probably specifies
+
+that defines how long time and animation should take to complete.
+
+and if this is this property is very important because if you do not specify this the default is considered zero
+
+zero zero seconds so then no animation will be darker.
+
+so far from moving from a certain from two from a certain background color to different but I don't cut
+
+a key frames also allows for you to specify like because certain percentage means that
+
+in the and in the beginning. start with the red and after twenty five percent and then start to go to yell
+
+for fifty percent go to blue and at hundred percent go to green and help in hundred
+
+percent of one hundred percent of the four seconds. writes about so busy with the change will happen at at
+
+eight one in at each second. so it's a it's a three to read Calista let's try
+
+this. so so in one second it says they've got this would this would change
+
+when we changed example to eight seconds it with like it's over. thank you
+
+and you can change these these percentages to different settings.
+
+I guess that's been things that the transitions will happen at at different phases here
+
+and then there are also ways in which you can delay the animation you can say that okay you don't sound
+
+animation for the first two seconds. so you can specify that has a property
+
+and you can also say how many times in animation should run say a single gate ration count is this three to run it. direct
+
+three times and so you can then you can specify the order in which the animation
+
+should happen next first maybe the normal order to then reverse. and so on so basically
+
+here so in this case animation order is specified is reverse. and also what's happening in
+
+in this example is up power from the background color. the positions positions also change
+
+changing so that that that the coordinates for the for the left and the top. those are changing so
+
+you can see that your animation is now moving. so the order here the set has as reverse.
+
+then there are other other ways that you can set the order as normal so I need to reverse the move like this.
+
+and when you change this to to normal. and when
+
+you run this and then the auto the change says in in terms of a non-.
+
+so yes so that are lots of ways in which the specified date. the speed of
+
+animations and so on and yet you can go through this animations
+
+on your own to to understand this better.
+
+and then apart from animation so you also have
+
+skill vector graphics. no SVG scalable vector graphics is an XML
+
+based Victor image format for two dimensional or two D graphics with support
+
+for interactivity and animation. so the SVG specification
+
+is an open standard developed by the world wide web consortium to route three see since nineteen
+
+ninety nine. thank you so it's jam and CSS are
+
+quite powerful as animation technologies but the lack of basic drying facilities
+
+and so this is what SVG is is four and it comes with its own set of animation
+
+tags. so this is an none of the example that you can
+
+see for for SVG. so you can specify
+
+skill vector graphics so in any direction in your
+
+HD also this is called the SVG tag. so this is a tactic that you can use any
+
+provides very lot of very powerful functionality. so when you try this
+
+you'll find that you're you're using SVG. then you're able to to draw a circle inside
+
+this and then inside the circle you can you can say that the fill is yellow and then the stroke is green
+
+and the school stroke with it. here is is is four pixels.. so
+
+you can then you can specify the region radius and so on so there's a lot of properties of the circle that you could
+
+specify over here and then you run this to get this and there are other things like you can
+
+do. you can look at other ships like a
+
+rectangle and then you can draw draw an ellipse. yeah.
+
+you can draw an ellipse over here and then you can you can change it seven and change it size another pro
+
+the property the color and all. so on inside this and you also will I need to say that the browser
+
+does not support SVG so this is full of roses.
+
+so you have more code for different for trying different lips is the one on top the other
+
+drawing drying up all a polygon like this
+
+and you can you can have like what's what the examples of of SVG.
+
+okay. so for for instance here you have an element of the way to clean your
+
+gradient from yellow to red. so I can do things like this so
+
+you don't really have to memorize anything you can just find code that works for you for the affected that you
+
+want any and you can copy and paste from the examples in nearest aim for this.
+
+that's three rectangles that will change color. just this is specified using a speed
+
+you know move rotate it scares takes
+
+a long motion. so again this is done using
+
+SVG. here it initiates JAMA.
+
+and apart from that you also have an estimate of five canvas tax.
+
+so what the canvas will just do is like a provide the sort of select drawings so if
+
+I need to not do anything else apart from providing the surface and then you can use the technologies
+
+to draw on that canvas that you have created. so
+
+here. this is this is your your canvas. so
+
+this is used to draw graphics on a webpage and all the graphic of that was created with the with the canvas.
+
+again so this graphic and it shows four a direct end of the gradient rectangle
+
+to correct I the magic of that text. so the canvas tag is
+
+used to draw graphics on the side via scripting using JavaScript
+
+so the JavaScript or something else is then used to draw the graphics. so the canvas element is only a container
+
+for graphics just think of it just like a blank canvas or a blank paper
+
+used to paint something on so the kind of a stack just creates that and you must use a script to actually draw
+
+the graphics here. yeah. so here
+
+she Mckenna 's can be animated can be attractive cameos and games and so on.
+
+so here again if you here. if you have the canvas tag and you're specifying
+
+the width and height in the status for it and that's it. this is the canvas that you get
+
+do. and again you if
+
+you have canvas drying here. so when you drop with the
+
+canvas. so then what is happening is that the first part
+
+of specifying just a canvas in your rush to your mother and the drawing
+
+part is done using JavaScript and that is then used to draw draw
+
+the rectangle within that. okay
+
+so here you have the web graphics library. this is a great JavaScript application
+
+programming interface for rendering interactive three D graphics and to D graphics within
+
+any compatible web browser without the use of plug-ins. so it provides you
+
+a very powerful way to to draw a lot of graphics in there. so
+
+let's look at some examples of possible graphics done using
+
+web here. so here you'll see that this is much more than
+
+what what we saw in the early examples of of using animations in
+
+your or or even using a scale of vector graphics here. because.
+
+so that's why your your web jihad here is is pretty powerful so in this first example
+
+you have an aquarium. so this is what you have an aquarium
+
+that that is used to do then you can change the number of fish here and so on and change
+
+the view also. so this is pretty advanced in in what you can you can do with the web here.
+
+and then there are like other tools. this is adjusting the color for something.
+
+and here again a chance. see the color negative and then
+
+nightvision time of the change change change the look of how you want to see. see
+
+what you're saying here. okay.
+
+so again you can find lot of the web G code
+
+and then there are other websites which will tell you more about animations and code that you can
+
+use. we just look at one of them here is it is
+
+just it's a best animated websites with CS is a nice animation
+
+to inspire you. so first first one is called.
+
+your plan your planet.
+
+so here again you you have examples of animation that
+
+have been use in website
+
+and and there you have one another another one called species and in
+
+peace so if you use us and see this is animation of said that you was only trying to do pieces
+
+to create two interesting like examples of endangered species here.
+
+gender exit dish and I like there's an exemption inside here for
+
+what different species.
+
+there's a lot of nice stuff that are going to do with with animation and websites.
+
+okay so that is what I wanted to cover for
+
+with you and animation transitions and and the reason which you can now incorporate that
+
+in your webpages and depending on what you want to do you'll be able to find example code
+
+for what you want to include in your website
+

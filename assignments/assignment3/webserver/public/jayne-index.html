@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore exhibits, events, and learning resources from the Museum of Science.">
+  <title>Museum Learning Connection | Search</title>
+  <link rel="stylesheet" href="css/jayne.css">
+</head>
+
+<body>
+  <header class="nav-bar">
+    <a class="logo" href="index.html"><img src="images/logo.png" alt="Agentic Curriculum Designers, Inc." width="75"></a>
+    <button class="menu-toggle">☰</button>
+    <nav class="nav">
+      <a href="#students.html">For Students</a>
+      <a href="#parents.html">For Parents</a>
+      <a href="#educators.html">For Educators</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Search Form Section -->
+    <section class="search">
+      <div>
+        <p>Let's Get Started!</p>
+        <h2>Ask Our Agent</h2>
+        <p>Select your role to start discovering connections between museum experiences, educational resources, and classroom standards.</p>
+        <form id="search-form" action="search-results.html" method="get">
+          <fieldset class="search-role">
+            <legend class="visually-hidden">I am a…</legend>
+            <label><input type="radio" name="role" value="Students"> Students</label>
+            <label><input type="radio" name="role" value="Parents"> Parents</label>
+            <label><input type="radio" name="role" value="Educators" checked> Educators</label>
+          </fieldset>
+          <div class="search-row">
+            <input id="main-query" name="q" type="search" placeholder="Semantic search: ask in your own words!" required>
+            <button class="button button-purple" type="submit">Search <span>→</span></button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Search Results Section -->
+    <section class="results-section" style="margin-top: 3rem;">
+      <h2 style="text-align: center; color: var(--blue-dark); margin-bottom: 2rem;">Featured Results</h2>
+      
+      <div class="results-container">
+        <!-- Sample Result Cards -->
+        <article class="result-card">
+          <div class="result-info">
+            <h3>Exploring AI: Making the Invisible Visible</h3>
+            <p>Observe real robots, create AI artwork, and experiment with a model that can "see."</p>
+            <p class="standards"><strong>MASS STE:</strong> MS-CS-1</p>
+            <a class="btn btn-primary" href="https://www.mos.org/visit/exhibits/exploring-ai-making-invisible-visible">Learn More →</a>
+          </div>
+          <figure class="result-image">
+            <div class="placeholder-img">
+              <img src="images/exhibits/exploring-ai-making-invisible-visible.jpg" alt="Exploring AI: Making the Invisible Visible" loading="lazy">
+            </div>
+            <small class="credit">Photo: Museum of Science</small>
+          </figure>
+        </article>
+
+        <article class="result-card">
+          <div class="result-info">
+            <h3>Engineering Design Workshop</h3>
+            <p>Design, build, and test solutions to engineering challenges in a hands-on maker studio.</p>
+            <p class="standards"><strong>MASS STE:</strong> MS-ETS1-2</p>
+            <a class="btn btn-primary" href="https://www.mos.org/visit/exhibits/engineering-design-workshop-powered-mathworks">Learn More →</a>
+          </div>
+          <figure class="result-image">
+            <div class="placeholder-img">
+              <img src="images/exhibits/engineering-design-workshop-powered-mathworks.jpg" alt="Engineering Design Workshop" loading="lazy">
+            </div>
+            <small class="credit">Photo: Museum of Science</small>
+          </figure>
+        </article>
+
+        <article class="result-card">
+          <div class="result-info">
+            <h3>Mathematica: A World of Numbers</h3>
+            <p>Interactive kinetic displays by Charles & Ray Eames demonstrating mathematical models, geometry, and probability.</p>
+            <p class="standards"><strong>MASS STE:</strong> MS-CS-2</p>
+            <a class="btn btn-primary" href="https://www.mos.org/visit/exhibits/mathematica">Learn More →</a>
+          </div>
+          <figure class="result-image">
+            <div class="placeholder-img">
+              <img src="images/exhibits/mathematica.jpg" alt="Mathematica: A World of Numbers" loading="lazy">
+            </div>
+            <small class="credit">Photo: Museum of Science</small>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- Resource Results Section -->
+    <section class="resources-section" style="margin-top: 3rem; padding: 2rem 1rem; background-color: var(--gray-light); border-radius: 8px;">
+      <h2 style="color: var(--blue-dark); margin-top: 0;">Educational Resources</h2>
+      
+      <div class="resources-grid">
+        <div class="resource-card">
+          <div class="resource-icon">PDF</div>
+          <div class="resource-content">
+            <h3>STEM Research Document</h3>
+            <p>Comprehensive guide for educators on integrating AI concepts into curriculum.</p>
+          </div>
+        </div>
+
+        <div class="resource-card">
+          <div class="resource-icon">PDF</div>
+          <div class="resource-content">
+            <h3>Youth Engineering Solutions</h3>
+            <p>Engineering challenges and activities aligned with Massachusetts learning standards.</p>
+          </div>
+        </div>
+
+        <div class="resource-card">
+          <div class="resource-icon">PDF</div>
+          <div class="resource-content">
+            <h3>Learning Standards Reference</h3>
+            <p>Complete mapping of MA STE standards to museum exhibits and resources.</p>
+          </div>
+        </div>
+
+        <div class="resource-card">
+          <div class="resource-icon">PDF</div>
+          <div class="resource-content">
+            <h3>Teacher's Guide</h3>
+            <p>Practical strategies for leveraging museum experiences in classroom instruction.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer-nav">
+      <a href="about.html#legal">Legal / copyright information</a>
+    </nav>
+
+    <div class="footer-map">
+      <h2>Visit the Museum!</h2>
+      <div>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2947.8181810837036!2d-71.07355738772993!3d42.367713971071645!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e37096418c1c2f%3A0x57bac693677036c5!2sMuseum%20of%20Science!5e0!3m2!1sen!2sus!4v1795449521381!5m2!1sen!2sus" width="500" height="200" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--gray-mid);">
+      <small>&copy; 2026 <strong>Agentic Curriculum Designers, Inc.</strong> All rights reserved.</small>
+    </div>
+  </footer>
+
+  <style>
+    /* Additional styles for jayne-index.html search results display */
+    .results-container {
+      display: grid;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .result-card {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 2rem;
+      align-items: start;
+      padding: 1.5rem;
+      background-color: #f9f9f9;
+      border-radius: 8px;
+      border-left: 4px solid var(--purple-mid);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .result-card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .result-info h3 {
+      margin-top: 0;
+      font-size: 1.3rem;
+    }
+
+    .result-info p {
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .standards {
+      font-size: 0.9rem;
+      color: var(--blue-mid);
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--gray-dark);
+      background-color: #fff;
+      color: var(--gray-dark);
+      text-decoration: none;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--blue-dark);
+      color: #fff;
+      border-color: var(--blue-dark);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--blue-mid);
+      border-color: var(--blue-mid);
+    }
+
+    .result-image {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .result-image img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .placeholder-img {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      background-color: var(--gray-light);
+      color: var(--gray-mid);
+      border-radius: 6px;
+    }
+
+    .placeholder-img img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .credit {
+      display: block;
+      font-weight: normal;
+      font-size: 0.75rem;
+      color: var(--gray-mid);
+      padding-top: 0.5rem;
+    }
+
+    /* Resource Grid */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .resource-card {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem;
+      background-color: #fff;
+      border-radius: 6px;
+      border: 1px solid var(--gray-light);
+      transition: all 0.3s ease;
+    }
+
+    .resource-card:hover {
+      border-color: var(--purple-mid);
+      box-shadow: 0 2px 8px rgba(89, 0, 127, 0.1);
+    }
+
+    .resource-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background-color: var(--blue-dark);
+      color: #fff;
+      font-weight: bold;
+      font-size: 0.75rem;
+      border-radius: 4px;
+      flex-shrink: 0;
+      text-align: center;
+      padding: 0.5rem;
+    }
+
+    .resource-content h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1rem;
+      color: var(--blue-dark);
+    }
+
+    .resource-content p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--gray-mid);
+      line-height: 1.4;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .result-card {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .result-image {
+        order: -1;
+      }
+
+      .resources-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <script>
+    // Handle search form submission
+    document.getElementById('search-form').addEventListener('submit', function(e) {
+      const query = document.getElementById('main-query').value.trim();
+      if (!query) {
+        e.preventDefault();
+        alert('Please enter a search query.');
+      }
+    });
+
+    // Simple mobile menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', function() {
+        nav.classList.toggle('active');
+      });
+    }
+  </script>
+</body>
+</html>

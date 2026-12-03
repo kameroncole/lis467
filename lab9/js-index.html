@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Upload</title>
+  <link rel="stylesheet" href="js-style.css">
+</head>
+<body>
+<main class="container">
+  <label class="custom-file-upload">
+    <input id="file-upload" type="file" accept="image/*" />
+    <img
+      class="upload-icon"
+      src="https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/upload-icon.png"
+    />
+    Upload image
+  </label>
+  <div id="image-container"></div>
+  <p id="status"></p>
+</main>
+<script type="module" src="js-index.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Object-oriented JavaScript example</title>
+  </head>
+
+  <body>
+    <p>
+      This example requires you to enter commands in your browser's JavaScript
+      console (see
+      <a
+        href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools"
+        >What are browser developer tools</a
+      >
+      for more information).
+    </p>
+
+    <script>
+function Piston1(pressure) {
+  this.pressure = pressure;
+
+  this.increasePressure = function (piston2) {
+    piston2.increasePressure();
+  };
+
+  this.autoIncreasePressure = async function (seconds) {
+    for (let i = 0; i < seconds; i++) {
+      // Wait one second before each increase.
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+
+      this.pressure += 1;
+      console.log(`Piston 1's pressure is ${this.pressure}.`);
+    }
+
+    return this.pressure;
+  };
+}
+
+function Piston2(pressure) {
+  this.pressure = pressure;
+  this.increasePressure = function () {
+    this.pressure += 1;
+    console.log(`Piston 2's pressure is ${this.pressure}.`);
+    if (this.pressure > 10) {
+      console.log(`Warning: Piston 2's pressure is too high!`);
+    }
+  };
+}
+</script>
+
+  </body>
+</html>

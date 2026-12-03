@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forum post: JavaScript pistons and promises</title>
+  </head>
+  <body>
+    <h1>Exploring JavaScript Objects, Promises, and Await with Pistons</h1>
+
+    <p>
+      I created two JavaScript objects to demonstrate how objects can interact
+      and how an asynchronous function can wait for an operation to finish.
+    </p>
+
+    <h2>Use Case 1: One Piston Increases Another Piston's Pressure</h2>
+    <p>
+      First, I created two pistons with an initial pressure of zero. I then
+      called a method on <code>piston1</code>, passing <code>piston2</code> as
+      an argument:
+    </p>
+    <pre><code>const piston1 = new Piston1(0);
+const piston2 = new Piston2(0);
+
+piston1.increasePressure(piston2);</code></pre>
+    <p>
+      The method calls <code>piston2.increasePressure()</code>, increasing
+      Piston 2's pressure to 1:
+    </p>
+    <img
+      src="piston2-console-output.png"
+      alt="Captured output showing Piston 2's pressure increasing to 1"
+      style="max-width: 100%; height: auto"
+    />
+
+    <h2>Use Case 2: Automatically Increasing Pressure with a Promise</h2>
+    <p>
+      For the second example, I started Piston 1 at pressure 10 and let it
+      increase its own pressure once per second for three seconds. Inside
+      <code>autoIncreasePressure</code>, this line creates a Promise that
+      resolves after one second:
+    </p>
+    <pre><code>await new Promise((resolve) =&gt; setTimeout(resolve, 1000));</code></pre>
+    <p>
+      The <code>await</code> pauses the async function until the Promise
+      resolves, without freezing the page. I then used another
+      <code>await</code> to wait for all three increases to finish. Once the
+      function returned the final pressure, I checked whether it exceeded 12:
+    </p>
+    <pre><code>const piston1 = new Piston1(10);
+
+const pressure = await piston1.autoIncreasePressure(3);
+
+if (pressure &gt; 12) {
+  console.log(`Piston 1 has reached failure pressure: ${pressure}!`);
+}</code></pre>
+    <p>
+      The output shows the pressure rising to 11, 12, and finally 13, followed
+      by the failure message:
+    </p>
+    <img
+      src="piston1-auto-console-output.png"
+      alt="Captured output showing Piston 1 reaching a failure pressure of 13"
+      style="max-width: 100%; height: auto"
+    />
+    <p>
+      This example helped me see the difference between an object calling a
+      method on another object and an async method managing its own behavior
+      over time.
+    </p>
+    <p>
+      The images show actual console messages rendered for readability, rather
+      than screenshots of the browser developer tools.
+    </p>
+  </body>
+</html>

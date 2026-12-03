@@ -1,0 +1,2647 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10.1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Museum of Science Educator Portal — Code and Design Study Guide</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="-" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Museum of Science Educator Portal — Code and Design
+Study Guide</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#how-to-use-this-guide-start-here"
+id="toc-how-to-use-this-guide-start-here">How to use this guide (START
+HERE)</a>
+<ul>
+<li><a href="#first-visit-get-the-big-picture-part-1-only"
+id="toc-first-visit-get-the-big-picture-part-1-only">First visit: Get
+the big picture (Part 1 only)</a></li>
+<li><a href="#second-visit-learn-the-site-structure-parts-23"
+id="toc-second-visit-learn-the-site-structure-parts-23">Second visit:
+Learn the site structure (Parts 2–3)</a></li>
+<li><a href="#third-visit-learn-the-css-part-4"
+id="toc-third-visit-learn-the-css-part-4">Third visit: Learn the CSS
+(Part 4)</a></li>
+<li><a href="#fourth-visit-learn-the-javascript-part-5"
+id="toc-fourth-visit-learn-the-javascript-part-5">Fourth visit: Learn
+the JavaScript (Part 5)</a></li>
+<li><a href="#fifth-visit-everything-else-parts-611"
+id="toc-fifth-visit-everything-else-parts-611">Fifth visit: Everything
+else (Parts 6–11)</a></li>
+</ul></li>
+<li><a href="#part-1-the-big-picture"
+id="toc-part-1-the-big-picture">Part 1 — The big picture</a>
+<ul>
+<li><a href="#what-the-site-does" id="toc-what-the-site-does">1.1 What
+the site does</a></li>
+<li><a href="#checkpoint-do-you-understand-part-1"
+id="toc-checkpoint-do-you-understand-part-1">1.1.5 Checkpoint: Do you
+understand Part 1?</a></li>
+<li><a href="#the-three-layers" id="toc-the-three-layers">1.2 The three
+layers</a></li>
+<li><a href="#why-it-is-split-this-way"
+id="toc-why-it-is-split-this-way">1.3 Why it is split this way</a></li>
+<li><a href="#data-flow-for-one-search"
+id="toc-data-flow-for-one-search">1.4 Data flow for one search</a></li>
+</ul></li>
+<li><a href="#part-2-the-data-pipeline-built-offline"
+id="toc-part-2-the-data-pipeline-built-offline">Part 2 — The data
+pipeline (built offline)</a>
+<ul>
+<li><a href="#source-files-datasources"
+id="toc-source-files-datasources">2.1 Source files
+(<code>data/sources/</code>)</a></li>
+<li><a href="#fetch_site_pages.py" id="toc-fetch_site_pages.py">2.2
+<code>fetch_site_pages.py</code></a></li>
+<li><a href="#fetch_extracts.py" id="toc-fetch_extracts.py">2.3
+<code>fetch_extracts.py</code></a></li>
+<li><a href="#build_documents.py" id="toc-build_documents.py">2.4
+<code>build_documents.py</code></a></li>
+<li><a href="#srcembeddings.js-and-scriptsbuildindex.js-node.js"
+id="toc-srcembeddings.js-and-scriptsbuildindex.js-node.js">2.5
+<code>src/embeddings.js</code> and <code>scripts/buildIndex.js</code>
+(Node.js)</a></li>
+<li><a href="#build_nav.py-the-navigation-from-the-ia-spreadsheet"
+id="toc-build_nav.py-the-navigation-from-the-ia-spreadsheet">2.6
+<code>build_nav.py</code> — the navigation, from the IA
+spreadsheet</a></li>
+</ul></li>
+<li><a href="#part-3-page-design-and-html"
+id="toc-part-3-page-design-and-html">Part 3 — Page design and HTML</a>
+<ul>
+<li><a href="#from-wireframe-to-markup"
+id="toc-from-wireframe-to-markup">3.1 From wireframe to markup</a></li>
+<li><a href="#anatomy-of-index.html-line-by-line"
+id="toc-anatomy-of-index.html-line-by-line">3.2 Anatomy of
+<code>index.html</code> — Line by Line</a>
+<ul>
+<li><a href="#breaking-down-each-line"
+id="toc-breaking-down-each-line">Breaking down each line</a></li>
+<li><a href="#why-this-structure-matters"
+id="toc-why-this-structure-matters">Why this structure matters</a></li>
+</ul></li>
+<li><a href="#semantic-html-why-these-elements-matter"
+id="toc-semantic-html-why-these-elements-matter">3.3 Semantic HTML — Why
+These Elements Matter</a>
+<ul>
+<li><a href="#key-semantic-elements-and-what-they-mean"
+id="toc-key-semantic-elements-and-what-they-mean">Key semantic elements
+and what they mean</a></li>
+<li><a href="#how-this-site-applies-semantics"
+id="toc-how-this-site-applies-semantics">How this site applies
+semantics</a></li>
+<li><a
+href="#why-semantics-matter-even-if-you-cannot-see-the-difference"
+id="toc-why-semantics-matter-even-if-you-cannot-see-the-difference">Why
+semantics matter (even if you cannot see the difference)</a></li>
+<li><a href="#a-visual-comparison" id="toc-a-visual-comparison">A visual
+comparison</a></li>
+</ul></li>
+<li><a href="#accessibility-details-worth-knowing"
+id="toc-accessibility-details-worth-knowing">3.4 Accessibility details
+worth knowing</a>
+<ul>
+<li><a href="#aria-accessible-rich-internet-applications-attributes"
+id="toc-aria-accessible-rich-internet-applications-attributes">ARIA
+(Accessible Rich Internet Applications) attributes</a></li>
+<li><a href="#radio-buttons-and-labels"
+id="toc-radio-buttons-and-labels">Radio buttons and labels</a></li>
+<li><a href="#visually-hidden-content-for-screen-readers-only"
+id="toc-visually-hidden-content-for-screen-readers-only">Visually hidden
+content (for screen readers only)</a></li>
+<li><a href="#image-alt-text-the-most-important-accessibility-feature"
+id="toc-image-alt-text-the-most-important-accessibility-feature">Image
+alt text (the most important accessibility feature)</a></li>
+<li><a href="#keyboard-navigation" id="toc-keyboard-navigation">Keyboard
+navigation</a></li>
+<li><a href="#the-form-radio-group-and-legend-and-a-known-issue"
+id="toc-the-form-radio-group-and-legend-and-a-known-issue">The form
+radio group and legend (and a known issue)</a></li>
+<li><a href="#carousel-accessibility"
+id="toc-carousel-accessibility">Carousel accessibility</a></li>
+</ul></li>
+<li><a href="#checkpoint-do-you-understand-html-and-semantic-markup"
+id="toc-checkpoint-do-you-understand-html-and-semantic-markup">3.5
+Checkpoint: Do you understand HTML and semantic markup?</a></li>
+<li><a href="#the-carousel-markup" id="toc-the-carousel-markup">3.6 The
+carousel markup</a></li>
+<li><a href="#the-results-page-has-placeholder-content"
+id="toc-the-results-page-has-placeholder-content">3.7 The results page
+has placeholder content</a></li>
+</ul></li>
+<li><a href="#part-4-the-css" id="toc-part-4-the-css">Part 4 — The
+CSS</a>
+<ul>
+<li><a href="#colors.css-the-design-tokens"
+id="toc-colors.css-the-design-tokens">4.1 <code>colors.css</code> — the
+design tokens</a>
+<ul>
+<li><a href="#understanding-root"
+id="toc-understanding-root">Understanding <code>:root</code></a></li>
+<li><a href="#how-css-variables-work"
+id="toc-how-css-variables-work">How CSS variables work</a></li>
+<li><a href="#about-the-validator-warning"
+id="toc-about-the-validator-warning">About the validator
+warning</a></li>
+<li><a href="#utility-classes" id="toc-utility-classes">Utility
+classes</a></li>
+<li><a href="#base-rules-applied-to-everything"
+id="toc-base-rules-applied-to-everything">Base rules (applied to
+everything)</a></li>
+<li><a
+href="#font-fallback-what-if-the-visitor-does-not-have-that-font-installed"
+id="toc-font-fallback-what-if-the-visitor-does-not-have-that-font-installed">Font
+fallback: “What if the visitor does not have that font
+installed?”</a></li>
+</ul></li>
+<li><a href="#layout.css-concept-by-concept"
+id="toc-layout.css-concept-by-concept">4.2 <code>layout.css</code> —
+concept by concept</a>
+<ul>
+<li><a href="#reset" id="toc-reset">Reset</a></li>
+<li><a href="#flexbox-one-dimensional-layout"
+id="toc-flexbox-one-dimensional-layout">Flexbox (one-dimensional
+layout)</a></li>
+<li><a href="#grid-two-dimensional-layout"
+id="toc-grid-two-dimensional-layout">Grid (two-dimensional
+layout)</a></li>
+<li><a href="#the-dropdown-menu" id="toc-the-dropdown-menu">The dropdown
+menu</a></li>
+<li><a href="#the-carousel-no-library"
+id="toc-the-carousel-no-library">The carousel (no library)</a></li>
+<li><a href="#images" id="toc-images">Images</a></li>
+<li><a href="#result-cards" id="toc-result-cards">Result cards</a></li>
+<li><a href="#buttons" id="toc-buttons">Buttons</a></li>
+<li><a href="#visually-hidden" id="toc-visually-hidden">Visually
+hidden</a></li>
+</ul></li>
+<li><a href="#responsive-design-media-queries-explained"
+id="toc-responsive-design-media-queries-explained">4.3 Responsive design
+— Media Queries Explained</a>
+<ul>
+<li><a href="#the-concept-desktop-first-vs.-mobile-first"
+id="toc-the-concept-desktop-first-vs.-mobile-first">The concept:
+“Desktop-first” vs. “Mobile-first”</a></li>
+<li><a href="#understanding-media-syntax"
+id="toc-understanding-media-syntax">Understanding <code>@media</code>
+syntax</a></li>
+<li><a href="#practical-example-what-the-800px-query-changes"
+id="toc-practical-example-what-the-800px-query-changes">Practical
+example: What the 800px query changes</a></li>
+<li><a href="#the-600px-query-changes-phone"
+id="toc-the-600px-query-changes-phone">The 600px query changes
+(phone)</a></li>
+<li><a href="#complete-breakdown-of-all-media-query-changes"
+id="toc-complete-breakdown-of-all-media-query-changes">Complete
+breakdown of all media query changes</a></li>
+<li><a href="#why-later-media-queries-override-earlier-ones"
+id="toc-why-later-media-queries-override-earlier-ones">Why later media
+queries override earlier ones</a></li>
+<li><a href="#relative-units-why-rem-and-percentages-matter"
+id="toc-relative-units-why-rem-and-percentages-matter">Relative units:
+Why <code>rem</code> and percentages matter</a></li>
+<li><a href="#how-to-test-responsive-design"
+id="toc-how-to-test-responsive-design">How to test responsive
+design</a></li>
+<li><a href="#common-mistakes-to-avoid"
+id="toc-common-mistakes-to-avoid">Common mistakes to avoid</a></li>
+<li><a
+href="#the-critical-line-you-must-have-in-every-responsive-html-file"
+id="toc-the-critical-line-you-must-have-in-every-responsive-html-file">The
+critical line you must have in every responsive HTML file</a></li>
+</ul></li>
+<li><a href="#checkpoint-do-you-understand-css-and-media-queries"
+id="toc-checkpoint-do-you-understand-css-and-media-queries">4.4
+Checkpoint: Do you understand CSS and media queries?</a></li>
+</ul></li>
+<li><a href="#part-5-javascript" id="toc-part-5-javascript">Part 5 —
+JavaScript</a>
+<ul>
+<li><a href="#why-javascript-is-loaded-the-way-it-is"
+id="toc-why-javascript-is-loaded-the-way-it-is">5.1 Why JavaScript is
+loaded the way it is</a></li>
+<li><a href="#carousel.js" id="toc-carousel.js">5.2
+<code>carousel.js</code></a>
+<ul>
+<li><a href="#part-a-the-carousel" id="toc-part-a-the-carousel">Part A —
+the carousel</a></li>
+<li><a href="#part-b-remembering-the-audience"
+id="toc-part-b-remembering-the-audience">Part B — remembering the
+audience</a></li>
+<li><a href="#part-c-form-validation"
+id="toc-part-c-form-validation">Part C — form validation</a></li>
+</ul></li>
+<li><a href="#search.js-the-search-engine"
+id="toc-search.js-the-search-engine">5.3 <code>search.js</code> — the
+search engine</a>
+<ul>
+<li><a href="#constants-and-state"
+id="toc-constants-and-state">Constants and state</a></li>
+<li><a href="#safety-helpers" id="toc-safety-helpers">Safety
+helpers</a></li>
+<li><a href="#building-cards" id="toc-building-cards">Building
+cards</a></li>
+<li><a href="#renderdata"
+id="toc-renderdata"><code>render(data)</code></a></li>
+<li><a href="#the-vector-maths" id="toc-the-vector-maths">5.4 The vector
+maths</a></li>
+<li><a href="#runsearch-the-main-flow"
+id="toc-runsearch-the-main-flow">5.5 <code>runSearch()</code> — the main
+flow</a></li>
+<li><a href="#fallbacks-graceful-degradation"
+id="toc-fallbacks-graceful-degradation">5.6 Fallbacks (graceful
+degradation)</a></li>
+</ul></li>
+<li><a href="#scope-note" id="toc-scope-note">5.7 Scope note</a></li>
+</ul></li>
+<li><a href="#part-6-the-server-ask.php"
+id="toc-part-6-the-server-ask.php">Part 6 — The server:
+<code>ask.php</code></a>
+<ul>
+<li><a href="#the-request-in-one-picture"
+id="toc-the-request-in-one-picture">6.1 The request in one
+picture</a></li>
+<li><a href="#section-by-section" id="toc-section-by-section">6.2
+Section by section</a></li>
+<li><a href="#the-two-retrieval-modes"
+id="toc-the-two-retrieval-modes">6.3 The two retrieval modes</a></li>
+<li><a href="#why-a-server-step-at-all"
+id="toc-why-a-server-step-at-all">6.4 Why a server step at all?</a></li>
+<li><a href="#deployment-facts-you-may-be-asked-about"
+id="toc-deployment-facts-you-may-be-asked-about">6.5 Deployment facts
+you may be asked about</a></li>
+</ul></li>
+<li><a href="#part-7-following-one-search-end-to-end"
+id="toc-part-7-following-one-search-end-to-end">Part 7 — Following one
+search end to end</a></li>
+<li><a href="#part-8-design-decisions-and-trade-offs"
+id="toc-part-8-design-decisions-and-trade-offs">Part 8 — Design
+decisions and trade-offs</a></li>
+<li><a href="#part-9-known-issues-and-honest-caveats"
+id="toc-part-9-known-issues-and-honest-caveats">Part 9 — Known issues
+and honest caveats</a></li>
+<li><a href="#part-10-concept-glossary"
+id="toc-part-10-concept-glossary">Part 10 — Concept glossary</a></li>
+<li><a href="#part-11-self-test-questions"
+id="toc-part-11-self-test-questions">Part 11 — Self-test
+questions</a></li>
+</ul>
+</nav>
+<h1 id="how-to-use-this-guide-start-here">How to use this guide (START
+HERE)</h1>
+<p>You are probably feeling overwhelmed. That is normal. This guide has
+11 parts covering Python, PHP, JavaScript, HTML, CSS, and architecture.
+<strong>You do not need to understand everything on the first
+read.</strong> Here is a path:</p>
+<h2 id="first-visit-get-the-big-picture-part-1-only">First visit: Get
+the big picture (Part 1 only)</h2>
+<ul>
+<li>Read Part 1 (The big picture) to understand data flow</li>
+<li>Skip everything else</li>
+<li>Expected time: 15 minutes</li>
+<li>Goal: Know what the site does and how it moves data</li>
+</ul>
+<h2 id="second-visit-learn-the-site-structure-parts-23">Second visit:
+Learn the site structure (Parts 2–3)</h2>
+<ul>
+<li>Skim Part 2 (the data pipeline—you do not need to run it)</li>
+<li>Read Part 3 (HTML), focusing on <strong>3.2</strong> (the head) and
+<strong>3.3</strong> (semantic elements)</li>
+<li>Expected time: 20 minutes</li>
+<li>Goal: Understand how pages are structured</li>
+</ul>
+<h2 id="third-visit-learn-the-css-part-4">Third visit: Learn the CSS
+(Part 4)</h2>
+<ul>
+<li>Read <strong>4.1</strong> (the <code>:root</code> and CSS variables)
+— this is the hardest concept, but worth understanding</li>
+<li>Read <strong>4.3</strong> (media queries) — do not skip the visual
+diagrams</li>
+<li>Expected time: 25 minutes</li>
+<li>Goal: Understand colors and responsive design</li>
+</ul>
+<h2 id="fourth-visit-learn-the-javascript-part-5">Fourth visit: Learn
+the JavaScript (Part 5)</h2>
+<ul>
+<li>Read <strong>5.1</strong> and <strong>5.2</strong> (carousel)—this
+is simpler than CSS</li>
+<li>Read <strong>5.3</strong> (search)—this is conceptually hard but the
+code is straightforward</li>
+<li>Expected time: 30 minutes</li>
+<li>Goal: Understand how the search works</li>
+</ul>
+<h2 id="fifth-visit-everything-else-parts-611">Fifth visit: Everything
+else (Parts 6–11)</h2>
+<ul>
+<li>Part 6 (the server and PHP) — you can skim this</li>
+<li>Part 7 (following one search end to end) — read this once you
+understand Parts 3–5</li>
+<li>Parts 8–11 (design decisions, issues, glossary, self-test) —
+reference as needed</li>
+<li>Expected time: 30 minutes</li>
+<li>Goal: Fill in gaps and prepare for exams</li>
+</ul>
+<p><strong>Total time:</strong> About 2 hours spread across 5 days, not
+2 hours in one sitting (which causes overwhelm).</p>
+<p><strong>What to do if you feel stuck:</strong> 1. Stop reading. Close
+the browser. 2. Come back tomorrow. 3. If a concept is still hard,
+search the glossary (Part 10) or ask the instructor. 4. <strong>You will
+understand CSS and media queries better after you edit the code and test
+it in the browser.</strong> Theory alone is not enough.</p>
+<hr />
+<p><strong>Project:</strong> Museum of Science (MOS) Boston educator
+portal — LIS 467 Assignment 3 <strong>Company:</strong> Agentic
+Curriculum Designers, Inc. <strong>Live site:</strong>
+http://web.simmons.edu/~colek/ <strong>Written:</strong> 2026-11-04;
+<strong>last updated:</strong> 2026-11-18, from the code as it exists in
+<code>assignment3/webserver/</code></p>
+<p>This guide explains every piece of code in the site, why it is
+written the way it is, and what each language feature does, so you can
+study it and answer questions about it. Where I found a bug or weak spot
+while reading, it is listed honestly in Part 9.</p>
+<h1 id="part-1-the-big-picture">Part 1 — The big picture</h1>
+<h2 id="what-the-site-does">1.1 What the site does</h2>
+<p>A visitor chooses an audience (Students, Parents or Educators), types
+a question into the “Ask LLM” box, and gets back:</p>
+<ol type="1">
+<li>a short AI-written answer, grounded only in the museum’s own
+content;</li>
+<li>exhibit and YES-unit cards in the left column;</li>
+<li>standards and research-document links in the right sidebar.</li>
+</ol>
+<h2 id="checkpoint-do-you-understand-part-1">1.1.5 Checkpoint: Do you
+understand Part 1?</h2>
+<p>After reading Part 1, you should be able to answer these questions.
+If not, re-read the section.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>What does the site
+do?</strong> (Hint: User picks audience → types question → gets answer +
+cards + links)</label></li>
+<li><label><input type="checkbox" /><strong>Why does the search run in
+the browser, not the server?</strong> (Hint: Simmons server has PHP but
+no Node.js)</label></li>
+<li><label><input type="checkbox" /><strong>Why does the AI answer come
+from the server, not the browser?</strong> (Hint: API key
+security)</label></li>
+<li><label><input type="checkbox" /><strong>What is a “hybrid”
+design?</strong> (Hint: Browser decides <em>which</em>, server decides
+<em>what</em>)</label></li>
+<li><label><input type="checkbox" /><strong>What is the data
+flow?</strong> Can you trace a question from the home page to the
+answer?</label></li>
+</ul>
+<p><strong>If you answered yes to all 5:</strong> Great! Move to Part 2.
+<strong>If you answered no to any:</strong> Re-read that section and ask
+for clarification.</p>
+<hr />
+<h2 id="the-three-layers">1.2 The three layers</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Files</th>
+<th>Runs where</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pages and design</strong></td>
+<td><code>index.html</code>, <code>search-results.html</code>,
+<code>css/colors.css</code>, <code>css/layout.css</code></td>
+<td>Browser</td>
+<td>Structure, look, responsive layout</td>
+</tr>
+<tr>
+<td><strong>Behaviour</strong></td>
+<td><code>js/carousel.js</code>, <code>js/search.js</code></td>
+<td>Browser</td>
+<td>Carousel, remembering the audience, running the search</td>
+</tr>
+<tr>
+<td><strong>Server</strong></td>
+<td><code>ask.php</code></td>
+<td>Simmons Apache + PHP 8.4</td>
+<td>Holds the secret API key, calls Claude, returns JSON</td>
+</tr>
+<tr>
+<td><strong>Data</strong></td>
+<td><code>data/index.json</code> (built offline)</td>
+<td>Downloaded by the browser, also read by PHP</td>
+<td>206 documents, each with a 384-number embedding</td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-it-is-split-this-way">1.3 Why it is split this way</h2>
+<ul>
+<li><strong>The browser does the vector search</strong> because the
+Simmons server has PHP but no Node.js, so it cannot run the embedding
+model. The browser can (WebAssembly, through Transformers.js).</li>
+<li><strong>The server does the AI call</strong> because the Anthropic
+API key must never be sent to a browser. PHP keeps it in a file outside
+the web pages and only returns the answer.</li>
+<li><strong>The index is built ahead of time</strong> on a laptop.
+Embedding 206 documents takes minutes; doing it per visitor would be
+impossible.</li>
+</ul>
+<p>This split is called a <strong>hybrid</strong> design: the browser
+decides <em>which documents are relevant</em>, the server decides
+<em>what to say about them</em>.</p>
+<h2 id="data-flow-for-one-search">1.4 Data flow for one search</h2>
+<pre><code>HOME PAGE (index.html)
+  carousel.js saves the chosen audience in localStorage
+  the search form submits by GET
+        |
+        v
+search-results.html?audience=educators&amp;q=earthquake
+  search.js reads the URL parameters
+        |
+        |-- fetch data/index.json       (206 docs + vectors)
+        |-- import Transformers.js      (from the jsDelivr CDN)
+        v
+load the MiniLM model, embed the question  -&gt;  384 numbers
+        |
+        v
+dot product with every document (filtered by audience)
+        |
+        v
+top 6 document IDs
+        |
+        |  POST {query, persona, doc_ids}
+        v
+ask.php (server)
+  validates the IDs, builds a context block, calls Claude Haiku
+        |
+        |  {answer, persona, results[6]}   (JSON)
+        v
+render() in search.js: answer text + cards + sidebar links</code></pre>
+<p>If any step in the browser fails, <code>search.js</code> falls back
+to server-only keyword search (Section 5.6). If the server call fails,
+the browser still shows the vector results without an AI answer.</p>
+<h1 id="part-2-the-data-pipeline-built-offline">Part 2 — The data
+pipeline (built offline)</h1>
+<p>None of this runs on the web server. It produces
+<code>data/documents.json</code> (readable text) and
+<code>data/index.json</code> (the same plus vectors).</p>
+<h2 id="source-files-datasources">2.1 Source files
+(<code>data/sources/</code>)</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YES Curricula List.md</td>
+<td>Youth Engineering Solutions units by section, with grade bands</td>
+</tr>
+<tr>
+<td>Exhibits … Alignment.md</td>
+<td>26 exhibits, the YES activity each matches, the MA STE standard, and
+the rationale</td>
+</tr>
+<tr>
+<td>MA STE Standards … Alignment.md</td>
+<td>20 standards, their curriculum category, YES units, and
+descriptions</td>
+</tr>
+<tr>
+<td>STEM Research Documents Directory.md</td>
+<td>The 100 curated PDF links</td>
+</tr>
+<tr>
+<td>Information_Architecture_MOS_Ed_portal.xlsx</td>
+<td>The IA: every link, its level in the menu, and its category</td>
+</tr>
+<tr>
+<td><code>site_links.json</code>, <code>site_pages.json</code></td>
+<td>The real mos.org / yes.mos.org page for each unit, exhibit and
+standard, and its official description</td>
+</tr>
+<tr>
+<td><code>link_replacements.json</code></td>
+<td>A working URL for each of 78 dead research-document links</td>
+</tr>
+<tr>
+<td><code>pdf_extracts.json</code></td>
+<td>The opening text of each linked document</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fetch_site_pages.py">2.2 <code>fetch_site_pages.py</code></h2>
+<p>Visits every mos.org / yes.mos.org URL and records its status, title,
+meta description and the first 1,500 characters of body text.</p>
+<ul>
+<li><code>ThreadPoolExecutor(max_workers=8)</code> fetches 8 pages at a
+time instead of one after another. This is I/O-bound work (waiting on
+the network), so threads help.</li>
+<li><code>BeautifulSoup</code> parses the HTML. It removes
+<code>script</code>, <code>style</code>, <code>nav</code>,
+<code>header</code> and <code>footer</code> tags so only content is
+left.</li>
+<li>The result is saved keyed by URL, so later scripts can look up a
+page’s description by its URL.</li>
+</ul>
+<h2 id="fetch_extracts.py">2.3 <code>fetch_extracts.py</code></h2>
+<p>Downloads each research document and extracts its opening text.</p>
+<ul>
+<li><code>open_url()</code> tries two User-Agent strings (a browser one,
+then <code>curl/8.7.1</code>) because some hosts block one kind or the
+other. Fema.gov was one of them.</li>
+<li>PDFs are saved to a temp file and run through the command-line tool
+<code>pdftotext -l 3</code> (first three pages only).</li>
+<li>HTML pages are parsed with BeautifulSoup the same way as above.</li>
+<li>If the extracted text is under 80 characters, the status is
+<code>"no text"</code>. These are scanned PDFs with no machine-readable
+text. Two of the 99 are like this.</li>
+<li>Errors are caught and recorded in the result instead of crashing the
+whole run. That pattern (“record the failure, keep going”) is what makes
+a 100-URL job practical.</li>
+</ul>
+<h2 id="build_documents.py">2.4 <code>build_documents.py</code></h2>
+<p>Reads all the sources and writes <code>documents.json</code>. Each
+document has <code>id</code>, <code>type</code>, <code>title</code>,
+<code>category</code>, <code>text</code> and <code>url</code>. The
+<code>text</code> field is what gets embedded, so it is where the search
+quality comes from.</p>
+<p><strong>Helper functions</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>strip_md()</code></td>
+<td>Removes Markdown links, bold and underline markup so text is
+plain</td>
+</tr>
+<tr>
+<td><code>table_rows()</code></td>
+<td>Parses a Markdown table into lists of cells (skipping the header and
+<code>---</code> rows)</td>
+</tr>
+<tr>
+<td><code>norm()</code></td>
+<td>Normalises a unit name: lower-case, drops bracketed text and stop
+words like “engineering” and “yes”, so “Engineering Earthquake-Resistant
+Buildings” can match “Earthquake-Resistant Buildings” in another
+table</td>
+</tr>
+<tr>
+<td><code>matches()</code></td>
+<td>True if a unit name equals, or ends with, one of the names in an
+“activity” cell</td>
+</tr>
+<tr>
+<td><code>activity_names()</code></td>
+<td>Splits a cell like
+<code>Wee Engineer Units (A, B) / Engineering C</code> into separate
+normalised names</td>
+</tr>
+<tr>
+<td><code>parse_yes()</code></td>
+<td>Reads the YES list into sections, each with its units</td>
+</tr>
+<tr>
+<td><code>parse_directory()</code></td>
+<td>Reads the 100 numbered research links with their section
+heading</td>
+</tr>
+<tr>
+<td><code>xlsx_categories()</code></td>
+<td>Maps each PDF URL to its Level 4 category in the spreadsheet</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Document types produced (206 in total)</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Type</th>
+<th>Count</th>
+<th>How its <code>text</code> is built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>yes-unit</code></td>
+<td>53</td>
+<td>Unit name + section + official description + grade band + matched MA
+STE standards + related exhibits</td>
+</tr>
+<tr>
+<td><code>yes-overview</code></td>
+<td>7</td>
+<td>One per YES section: its description and unit list</td>
+</tr>
+<tr>
+<td><code>exhibit</code></td>
+<td>26</td>
+<td>Alignment rationale + official mos.org description + matched YES
+activity (or “curriculum gap”) + primary standard</td>
+</tr>
+<tr>
+<td><code>ste-standard</code></td>
+<td>20</td>
+<td>Standard description + category + YES units + exhibits that share
+the standard</td>
+</tr>
+<tr>
+<td><code>ste-overview</code></td>
+<td>1</td>
+<td>The framework objectives</td>
+</tr>
+<tr>
+<td><code>research-document</code></td>
+<td>99</td>
+<td>Title + publisher + category + the first 700 characters of the
+document</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The research-document step in detail:</strong> for each of
+the 100 directory entries it looks up a replacement URL (78 were dead),
+drops the one whose replacement duplicated <code>doc-001</code>, and
+skips any link whose extract status is not <code>ok</code> or
+<code>no text</code>. That leaves 99. The ID is <code>doc-001</code>,
+<code>doc-002</code> and so on.</p>
+<p><strong>Why cross-linking matters:</strong> a YES unit’s text lists
+its aligned standards and related exhibits, and an exhibit’s text lists
+its YES activity. That means a query about a <em>standard</em> can
+surface the <em>exhibit</em> too, even though the words differ, because
+the vector for the exhibit already “contains” the standard’s
+meaning.</p>
+<h2 id="srcembeddings.js-and-scriptsbuildindex.js-node.js">2.5
+<code>src/embeddings.js</code> and <code>scripts/buildIndex.js</code>
+(Node.js)</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> embedderPromise <span class="op">=</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">getEmbedder</span>() {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>embedderPromise)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    embedderPromise <span class="op">=</span> <span class="fu">pipeline</span>(<span class="st">&quot;feature-extraction&quot;</span><span class="op">,</span> <span class="st">&quot;Xenova/all-MiniLM-L6-v2&quot;</span>)<span class="op">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> embedderPromise<span class="op">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">async</span> <span class="kw">function</span> <span class="fu">embedText</span>(text) {</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> embedder <span class="op">=</span> <span class="cf">await</span> <span class="fu">getEmbedder</span>()<span class="op">;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> output <span class="op">=</span> <span class="cf">await</span> <span class="fu">embedder</span>(text<span class="op">,</span> { <span class="dt">pooling</span><span class="op">:</span> <span class="st">&quot;mean&quot;</span><span class="op">,</span> <span class="dt">normalize</span><span class="op">:</span> <span class="kw">true</span> })<span class="op">;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>(output<span class="op">.</span><span class="at">data</span>)<span class="op">;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<ul>
+<li><strong>Lazy singleton:</strong> the model is loaded the first time
+it is needed, and the same Promise is reused. This pattern avoids
+loading a 23 MB model 206 times.</li>
+<li><strong><code>pooling: "mean"</code>:</strong> the model outputs one
+vector per word-piece; averaging them gives one vector for the whole
+text.</li>
+<li><strong><code>normalize: true</code>:</strong> scales the 384-number
+vector to length 1. This is the key to the search maths (Section
+5.4).</li>
+<li><code>buildIndex.js</code> loops over <code>documents.json</code>,
+embeds <code>`${doc.title}. ${doc.text}`</code> for each, and writes
+<code>index.json</code> = each document plus an <code>embedding</code>
+array. The file is about 2.4 MB.</li>
+</ul>
+<h2 id="build_nav.py-the-navigation-from-the-ia-spreadsheet">2.6
+<code>build_nav.py</code> — the navigation, from the IA spreadsheet</h2>
+<p>The navigation is the only HTML that is <strong>generated</strong>.
+It reads the IA spreadsheet and rewrites the block between
+<code>&lt;!-- NAV:START --&gt;</code> and
+<code>&lt;!-- NAV:END --&gt;</code> in both pages.</p>
+<ul>
+<li><code>read_tree()</code> finds the header row (“Level 1 …”), then
+for each row walks Level 1 → Level 5, creating nested <code>Node</code>
+objects. <code>Node.child()</code> uses <code>dict.setdefault</code> so
+repeated labels reuse the same node.</li>
+<li><code>Node.href</code> picks a link: one shared URL becomes the
+target; several URLs (a category) become <code>#</code>.</li>
+<li><code>render_item()</code> / <code>render_list()</code> recursively
+produce nested <code>&lt;ul&gt;</code> lists. A menu made only of leaf
+links gets the class <code>menu-scroll</code> (26 exhibits is long),
+while a menu that contains flyouts must not scroll or the flyouts would
+be clipped.</li>
+<li><code>render_nav()</code> forces the persona order <strong>Students,
+Parents, Educators, About</strong> (the wireframe’s order, not the
+spreadsheet’s) and relabels them “For Students” and so on.</li>
+<li><code>inject()</code> does a regex replace between the two comment
+markers (<code>re.S</code> lets <code>.</code> match newlines).
+Everything outside the markers is untouched, so hand edits survive
+re-running the script.</li>
+<li><code>--depth</code> and <code>--dry-run</code> options let you
+shorten the menu or preview it.</li>
+</ul>
+<p><strong>Design idea:</strong> the spreadsheet is the single source of
+truth for site navigation. Change the IA, re-run the script, and the
+menus update. This is “generate, don’t hand-write” for repetitive
+markup.</p>
+<h1 id="part-3-page-design-and-html">Part 3 — Page design and HTML</h1>
+<h2 id="from-wireframe-to-markup">3.1 From wireframe to markup</h2>
+<p>The A2 wireframes drew two pages. Each wireframe block became one
+semantic element:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Wireframe block</th>
+<th>HTML</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Navigation bar with logo</td>
+<td><code>&lt;header&gt;</code> containing
+<code>&lt;nav class="site-nav"&gt;</code></td>
+<td>both</td>
+</tr>
+<tr>
+<td>Hero with “Featured Exhibit” button</td>
+<td><code>&lt;section class="hero"&gt;</code></td>
+<td>home</td>
+</tr>
+<tr>
+<td>Ask LLM panel with 3 audience radios</td>
+<td><code>&lt;section class="ask-llm"&gt;</code> with a
+<code>&lt;form&gt;</code></td>
+<td>both</td>
+</tr>
+<tr>
+<td>Upcoming Exhibits carousel and dots</td>
+<td><code>&lt;section class="exhibits"&gt;</code></td>
+<td>home</td>
+</tr>
+<tr>
+<td>Calendar widget and Event Info</td>
+<td><code>&lt;section class="events"&gt;</code></td>
+<td>home</td>
+</tr>
+<tr>
+<td>Search query, restated question and AI answer</td>
+<td><code>&lt;section class="query"&gt;</code></td>
+<td>results</td>
+</tr>
+<tr>
+<td>Exhibit result cards</td>
+<td><code>&lt;article class="exhibit-result"&gt;</code></td>
+<td>results</td>
+</tr>
+<tr>
+<td>Resource Results sidebar</td>
+<td><code>&lt;aside class="results-side"&gt;</code> containing
+<code>&lt;section class="resource-results"&gt;</code></td>
+<td>results</td>
+</tr>
+<tr>
+<td>FAQ, social icons, map</td>
+<td><code>&lt;footer class="site-footer"&gt;</code></td>
+<td>both</td>
+</tr>
+</tbody>
+</table>
+<p>The wireframe was turned into HTML on the Linux machine. The markup
+was written, not generated, apart from the navigation.</p>
+<h2 id="anatomy-of-index.html-line-by-line">3.2 Anatomy of
+<code>index.html</code> — Line by Line</h2>
+<p>Before diving in, understand that <strong>every line in the HTML
+<code>&lt;head&gt;</code> has a job</strong>. Missing even one can break
+the site or hurt accessibility.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;!DOCTYPE</span> html<span class="dt">&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">html</span><span class="ot"> lang</span><span class="op">=</span><span class="st">&quot;en&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> charset</span><span class="op">=</span><span class="st">&quot;UTF-8&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;viewport&quot;</span><span class="ot"> content</span><span class="op">=</span><span class="st">&quot;width=device-width, initial-scale=1&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">title</span><span class="dt">&gt;</span>Museum of Science Education Portal<span class="dt">&lt;/</span><span class="kw">title</span><span class="dt">&gt;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> rel</span><span class="op">=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> href</span><span class="op">=</span><span class="st">&quot;css/colors.css&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> rel</span><span class="op">=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> href</span><span class="op">=</span><span class="st">&quot;css/layout.css&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">head</span><span class="dt">&gt;</span></span></code></pre></div>
+<h3 id="breaking-down-each-line">Breaking down each line</h3>
+<p><strong>Line 1: <code>&lt;!DOCTYPE html&gt;</code></strong> - Tells
+the browser “This is a modern HTML5 document.” - Must be the very first
+line. No HTML is valid without it.</p>
+<p><strong>Line 2: <code>&lt;html lang="en"&gt;</code></strong> - Opens
+the document and declares the language is English. -
+<code>lang="en"</code> helps: - Screen readers pick the correct
+pronunciation - Browsers offer correct translation (Chrome’s “Translate
+to…” feature) - Search engines know what language you are using</p>
+<p><strong>Line 3: <code>&lt;head&gt;</code></strong> - Not displayed on
+the page. Contains metadata and instructions. - Think of it as “setup
+and configuration.”</p>
+<p><strong>Line 4: <code>&lt;meta charset="UTF-8"&gt;</code></strong> -
+Declares the text encoding: UTF-8 (which handles all world languages and
+symbols). - <strong>What breaks without this:</strong> The page may
+display the em dash (—), accented letters like ñ, or emoji as gibberish.
+- <strong>This line must come first</strong> among the meta tags because
+the browser needs to know the encoding before reading anything else.</p>
+<p><strong>Line 5:
+<code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></strong>
+- <strong>This is THE most important line for mobile.</strong> - Tells
+phones: “Use your real screen width (device width), not 980px.” -
+Without this line: - Phones render as if the screen were 980px wide -
+Your page shrinks to fit - Media queries never trigger (because the
+browser is lying about the width) - <code>initial-scale=1</code> =
+“Start at 100% zoom, not zoomed out.”</p>
+<p><strong>Line 6:
+<code>&lt;title&gt;Museum of Science Education Portal&lt;/title&gt;</code></strong>
+- Appears in the browser tab and in search results. - Makes
+accessibility better (screen readers announce it when the page loads). -
+If you do not have a title, browsers show the URL.</p>
+<p><strong>Line 7–8:
+<code>&lt;link rel="stylesheet" href="..."</code></strong> - Loads CSS
+files. Order matters: - <code>colors.css</code> first (defines the CSS
+variables in <code>:root</code>) - <code>layout.css</code> second (uses
+those variables) - If reversed, <code>layout.css</code> would try to use
+<code>var(--blue-dark)</code> before it is defined. Modern browsers are
+forgiving, but it is a bad practice.</p>
+<h3 id="why-this-structure-matters">Why this structure matters</h3>
+<pre><code>Your HTML document structure:
+
+&lt;html lang=&quot;en&quot;&gt;
+  ├─ &lt;head&gt;
+  │  ├─ &lt;meta charset&gt;      ← Encoding
+  │  ├─ &lt;meta viewport&gt;     ← Mobile setup
+  │  ├─ &lt;title&gt;             ← Page title
+  │  ├─ &lt;link rel=&quot;stylesheet&quot;&gt;  ← CSS files (in order!)
+  │  └─ (other invisible stuff)
+  │
+  └─ &lt;body&gt;
+     └─ (everything visible on the page)</code></pre>
+<p>The <code>&lt;head&gt;</code> is <strong>instructions to the
+browser</strong>. The <code>&lt;body&gt;</code> is <strong>content the
+visitor sees</strong>.</p>
+<h2 id="semantic-html-why-these-elements-matter">3.3 Semantic HTML — Why
+These Elements Matter</h2>
+<p><strong>What you need to know first:</strong> “Semantic” means
+“having meaning beyond just the visual look.” A semantic element tells
+both the browser and assistive technology (screen readers) <em>what the
+content is</em>, not just how it looks.</p>
+<p><strong>The wrong way (old-school, still seen in legacy
+code):</strong></p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;header&quot;</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;sidebar&quot;</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;article&quot;</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span></code></pre></div>
+<p>Problem: A screen reader sees <code>&lt;div&gt;</code> repeated 100
+times and cannot understand the structure.</p>
+<p><strong>The right way (semantic, what this site uses):</strong></p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">header</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">header</span><span class="dt">&gt;</span>      ← &quot;This is the top of the page&quot;</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">nav</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">nav</span><span class="dt">&gt;</span>            ← &quot;This is navigation&quot;</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">article</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">article</span><span class="dt">&gt;</span>    ← &quot;This is a self-contained piece of content&quot;</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">aside</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">aside</span><span class="dt">&gt;</span>        ← &quot;This is related but separate&quot;</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">footer</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">footer</span><span class="dt">&gt;</span>      ← &quot;This is the bottom of the page&quot;</span></code></pre></div>
+<h3 id="key-semantic-elements-and-what-they-mean">Key semantic elements
+and what they mean</h3>
+<h4 id="landmarks-screen-readers-can-jump-between-these">Landmarks
+(screen readers can jump between these)</h4>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">header</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">header</span><span class="dt">&gt;</span></span></code></pre></div>
+<ul>
+<li>Typically the top of the page or section</li>
+<li>Contains the site logo, main title, tagline</li>
+<li>Use <code>&lt;header&gt;</code> once per page at the top, though it
+can appear inside sections too</li>
+</ul>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">nav</span><span class="ot"> aria-label</span><span class="op">=</span><span class="st">&quot;Main&quot;</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">nav</span><span class="dt">&gt;</span></span></code></pre></div>
+<ul>
+<li>Contains navigation links</li>
+<li>Multiple <code>&lt;nav&gt;</code> can exist (e.g., main nav, footer
+nav)</li>
+<li><code>aria-label="Main"</code> names it so screen readers can say
+“Jump to Main Navigation”</li>
+<li><strong>Without the label:</strong> “Jump to Navigation” (unclear if
+it is main, footer, etc.)</li>
+</ul>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">main</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">main</span><span class="dt">&gt;</span></span></code></pre></div>
+<ul>
+<li>The <em>primary</em> content of the page</li>
+<li>Screen readers jump here to skip repetitive headers/nav</li>
+<li>Only one <code>&lt;main&gt;</code> per page, usually</li>
+</ul>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">footer</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">footer</span><span class="dt">&gt;</span></span></code></pre></div>
+<ul>
+<li>Typically the bottom of the page or section</li>
+<li>Use for copyright, secondary links, social media</li>
+</ul>
+<h4 id="content-structure">Content structure</h4>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">section</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">section</span><span class="dt">&gt;</span></span></code></pre></div>
+<ul>
+<li>A themed group of content, usually with a heading</li>
+<li>Example: <code>&lt;section class="hero"&gt;</code>,
+<code>&lt;section class="ask-llm"&gt;</code>,
+<code>&lt;section class="exhibits"&gt;</code></li>
+<li>Tells screen readers “This is a logical group”</li>
+</ul>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">article</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">article</span><span class="dt">&gt;</span></span></code></pre></div>
+<ul>
+<li>A self-contained piece of content that <em>could stand on its
+own</em></li>
+<li>Each search result is an <code>&lt;article&gt;</code> because you
+could display it separately</li>
+<li>Inside a blog or news site, each post is an
+<code>&lt;article&gt;</code></li>
+<li>Example: <code>&lt;article class="exhibit-result"&gt;</code></li>
+</ul>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">aside</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">aside</span><span class="dt">&gt;</span></span></code></pre></div>
+<ul>
+<li>Content related to, but separate from, the main flow</li>
+<li>Typically a sidebar with supplementary information</li>
+<li>Example: the results sidebar with links to research documents</li>
+</ul>
+<h4 id="media">Media</h4>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">figure</span><span class="dt">&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">img</span><span class="ot"> src</span><span class="op">=</span><span class="st">&quot;photo.jpg&quot;</span><span class="ot"> alt</span><span class="op">=</span><span class="st">&quot;A description&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">figcaption</span><span class="dt">&gt;</span>This is what the photo shows<span class="dt">&lt;/</span><span class="kw">figcaption</span><span class="dt">&gt;</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">figure</span><span class="dt">&gt;</span></span></code></pre></div>
+<ul>
+<li>Groups an image with its caption</li>
+<li>The <code>&lt;figcaption&gt;</code> explains the image (alternative
+to <code>alt</code> text)</li>
+<li>Tells screen readers “This photo and caption belong together”</li>
+</ul>
+<h4 id="emphasis-affects-meaning-not-just-looks">Emphasis (affects
+meaning, not just looks)</h4>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">em</span><span class="dt">&gt;</span>important point<span class="dt">&lt;/</span><span class="kw">em</span><span class="dt">&gt;</span>    <span class="co">&lt;!-- Emphasis; screen readers may emphasize it --&gt;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">strong</span><span class="dt">&gt;</span>critical warning<span class="dt">&lt;/</span><span class="kw">strong</span><span class="dt">&gt;</span>  <span class="co">&lt;!-- Strong importance --&gt;</span></span></code></pre></div>
+<p><strong>vs. the wrong way:</strong></p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">i</span><span class="dt">&gt;</span>italic text<span class="dt">&lt;/</span><span class="kw">i</span><span class="dt">&gt;</span>     <span class="co">&lt;!-- Just visual; means nothing --&gt;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>bold text<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span>       <span class="co">&lt;!-- Just visual; means nothing --&gt;</span></span></code></pre></div>
+<ul>
+<li><code>&lt;em&gt;</code> and <code>&lt;strong&gt;</code> carry
+<em>semantic meaning</em> (the content is emphasized or important)</li>
+<li><code>&lt;i&gt;</code> and <code>&lt;b&gt;</code> are visual-only
+and should not be used for text with meaning</li>
+<li>This site uses <code>&lt;em&gt;</code> on line 223 and
+<code>&lt;strong&gt;</code> on lines 296, 318, etc.</li>
+</ul>
+<h3 id="how-this-site-applies-semantics">How this site applies
+semantics</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Wireframe block</th>
+<th>HTML element</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Navigation bar with logo</td>
+<td><code>&lt;header&gt;</code> with <code>&lt;nav&gt;</code></td>
+<td>“Top of page, contains navigation”</td>
+</tr>
+<tr>
+<td>Main search and results</td>
+<td><code>&lt;main&gt;</code> or just the content flow</td>
+<td>“Primary content goes here”</td>
+</tr>
+<tr>
+<td>Each exhibit card</td>
+<td><code>&lt;article class="exhibit-result"&gt;</code></td>
+<td>“This is a complete result, could be used elsewhere”</td>
+</tr>
+<tr>
+<td>Resource sidebar</td>
+<td><code>&lt;aside class="results-side"&gt;</code></td>
+<td>“Related info, not the main show”</td>
+</tr>
+<tr>
+<td>Photo with caption</td>
+<td><code>&lt;figure&gt;</code> with
+<code>&lt;figcaption&gt;</code></td>
+<td>“Image and caption are a unit”</td>
+</tr>
+<tr>
+<td>Footer</td>
+<td><code>&lt;footer&gt;</code></td>
+<td>“Bottom of page”</td>
+</tr>
+</tbody>
+</table>
+<h3 id="why-semantics-matter-even-if-you-cannot-see-the-difference">Why
+semantics matter (even if you cannot see the difference)</h3>
+<ol type="1">
+<li><strong>Screen readers:</strong> A person using a screen reader can
+jump from landmark to landmark without hearing every word.</li>
+<li><strong>Search engines:</strong> Google understands your page
+structure better, improving SEO.</li>
+<li><strong>Future developers:</strong> Code is clearer.
+<code>&lt;article&gt;</code> means “result card” in one glance, while
+<code>&lt;div class="item"&gt;</code> requires reading nearby code.</li>
+<li><strong>Browser defaults:</strong> Some semantic elements get
+default styling (e.g., <code>&lt;nav&gt;</code> might get different
+spacing than a <code>&lt;div&gt;</code>).</li>
+<li><strong>Accessibility tools:</strong> Extensions that focus on page
+structure can highlight all <code>&lt;article&gt;</code> elements.</li>
+</ol>
+<h3 id="a-visual-comparison">A visual comparison</h3>
+<p><strong>Non-semantic (what not to do):</strong></p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;main-container&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;top&quot;</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;links&quot;</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;content&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;item&quot;</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;item&quot;</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;bottom&quot;</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span></code></pre></div>
+<p>↑ A screen reader user has no idea which part is the main content,
+navigation, or results.</p>
+<p><strong>Semantic (what this site does):</strong></p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">header</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">header</span><span class="dt">&gt;</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">nav</span><span class="ot"> aria-label</span><span class="op">=</span><span class="st">&quot;Main&quot;</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">nav</span><span class="dt">&gt;</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">main</span><span class="dt">&gt;</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">article</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;exhibit-result&quot;</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">article</span><span class="dt">&gt;</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">article</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;exhibit-result&quot;</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">article</span><span class="dt">&gt;</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">main</span><span class="dt">&gt;</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">footer</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">footer</span><span class="dt">&gt;</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">body</span><span class="dt">&gt;</span></span></code></pre></div>
+<p>↑ Clear structure. Screen readers can jump, search engines
+understand, developers can skim.</p>
+<h2 id="accessibility-details-worth-knowing">3.4 Accessibility details
+worth knowing</h2>
+<p><strong>What you need to know first:</strong> Accessibility is not
+optional—it is part of the job. Web content must be usable by people
+with disabilities (vision, hearing, motor, cognitive). The Web Content
+Accessibility Guidelines (WCAG) define standards; this site follows WCAG
+Level AA (industry standard).</p>
+<h3 id="aria-accessible-rich-internet-applications-attributes">ARIA
+(Accessible Rich Internet Applications) attributes</h3>
+<p>ARIA attributes provide extra meaning to screen readers when HTML
+alone is not enough.</p>
+<h4 id="aria-label"><code>aria-label</code></h4>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">nav</span><span class="ot"> aria-label</span><span class="op">=</span><span class="st">&quot;Main&quot;</span><span class="dt">&gt;</span>...<span class="dt">&lt;/</span><span class="kw">nav</span><span class="dt">&gt;</span></span></code></pre></div>
+<ul>
+<li><strong>What it does:</strong> Gives a name to a landmark</li>
+<li><strong>Without it:</strong> Screen reader says “Navigation”
+(generic)</li>
+<li><strong>With it:</strong> Screen reader says “Main Navigation”
+(specific, helpful)</li>
+<li>Use <code>aria-label</code> when the visual element has no text to
+read (like an icon button) or when you need to clarify which nav this
+is</li>
+</ul>
+<h4 id="aria-hiddentrue"><code>aria-hidden="true"</code></h4>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> aria-hidden</span><span class="op">=</span><span class="st">&quot;true&quot;</span><span class="dt">&gt;</span>•<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;</span>  <span class="co">&lt;!-- A carousel dot --&gt;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> aria-hidden</span><span class="op">=</span><span class="st">&quot;true&quot;</span><span class="dt">&gt;</span>♥<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;</span>  <span class="co">&lt;!-- A social icon --&gt;</span></span></code></pre></div>
+<ul>
+<li><strong>What it does:</strong> Tells the screen reader “Skip this
+element; it is decorative.”</li>
+<li><strong>Why it matters:</strong> Carousel dots and social icons are
+visual indicators, not content. Reading “dot dot dot dot dot dot” is
+noise for a screen reader user. This site hides them with
+<code>aria-hidden="true"</code>.</li>
+</ul>
+<h3 id="radio-buttons-and-labels">Radio buttons and labels</h3>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">&quot;radio&quot;</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;audience&quot;</span><span class="ot"> value</span><span class="op">=</span><span class="st">&quot;students&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  Students</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span></code></pre></div>
+<p><strong>What it does:</strong> - The <code>&lt;label&gt;</code> wraps
+the input, so the entire text “Students” is clickable, not just the tiny
+radio button. - Clicking the text toggles the radio. - Screen readers
+announce “Students, radio button” (the text tells you what it is).</p>
+<p><strong>Without the label (bad):</strong></p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">&quot;radio&quot;</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;audience&quot;</span><span class="ot"> value</span><span class="op">=</span><span class="st">&quot;students&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">span</span><span class="dt">&gt;</span>Students<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;</span>  <span class="co">&lt;!-- Separate; only the dot is clickable; screen reader reads them as unrelated --&gt;</span></span></code></pre></div>
+<h3 id="visually-hidden-content-for-screen-readers-only">Visually hidden
+content (for screen readers only)</h3>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">h2</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;visually-hidden&quot;</span><span class="dt">&gt;</span>Search Results<span class="dt">&lt;/</span><span class="kw">h2</span><span class="dt">&gt;</span></span></code></pre></div>
+<p><strong>What it does:</strong> - The heading is <em>not visible</em>
+on screen (hidden by CSS) - But screen readers <em>do announce it</em>
+(kept in the accessibility tree) - <strong>Why this site uses
+it:</strong> Heading levels matter. <code>index.html</code> has an
+<code>&lt;h1&gt;</code>, and skipping to <code>&lt;h3&gt;</code> (or
+having no heading on the results page) confuses screen readers. The
+<code>.visually-hidden</code> heading keeps the outline correct without
+cluttering the visual design.</p>
+<p><strong>The CSS:</strong></p>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.visually-hidden</span> {</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">position</span><span class="ch">:</span> <span class="dv">absolute</span><span class="op">;</span>        <span class="co">/* Remove from flow */</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">width</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">px</span><span class="op">;</span>                <span class="co">/* Shrink to 1 pixel */</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">height</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">margin</span><span class="ch">:</span> <span class="dv">-1</span><span class="dt">px</span><span class="op">;</span>              <span class="co">/* Move off-screen */</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">overflow</span><span class="ch">:</span> <span class="dv">hidden</span><span class="op">;</span>          <span class="co">/* Hide overflow */</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>  clip<span class="ch">:</span> rect<span class="fu">(</span><span class="dv">0</span><span class="op">,</span><span class="dv">0</span><span class="op">,</span><span class="dv">0</span><span class="op">,</span><span class="dv">0</span><span class="fu">)</span><span class="op">;</span>       <span class="co">/* Clip the content */</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">white-space</span><span class="ch">:</span> <span class="dv">nowrap</span><span class="op">;</span>       <span class="co">/* Keep on one line */</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>  <span class="kw">border</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span>                 <span class="co">/* No border */</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>This is different from <code>display: none</code>, which hides it
+from <em>everyone</em>, including screen readers.</p>
+<h3 id="image-alt-text-the-most-important-accessibility-feature">Image
+alt text (the most important accessibility feature)</h3>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">img</span><span class="ot"> src</span><span class="op">=</span><span class="st">&quot;exhibits/exploring-ai.jpg&quot;</span><span class="ot"> alt</span><span class="op">=</span><span class="st">&quot;Visitors interact with AI artwork at the museum&quot;</span><span class="dt">&gt;</span></span></code></pre></div>
+<p><strong>What alt text does:</strong> - Displays as text if the image
+fails to load - Read by screen readers to describe the image - Indexed
+by search engines - <strong>This site has alt text on every exhibit
+image</strong> (line 223 in index.html, throughout the results)</p>
+<p><strong>Good alt text:</strong> - Describes what is in the image,
+what it means - Is concise (not a sentence, not a novel) - Does not
+start with “Image of…” or “Picture of…” (screen readers already say
+that)</p>
+<p><strong>Bad alt text:</strong></p>
+<div class="sourceCode" id="cb26"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">img</span><span class="ot"> src</span><span class="op">=</span><span class="st">&quot;photo.jpg&quot;</span><span class="ot"> alt</span><span class="op">=</span><span class="st">&quot;&quot;</span><span class="dt">&gt;</span>              <span class="co">&lt;!-- Empty; image is ignored --&gt;</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">img</span><span class="ot"> src</span><span class="op">=</span><span class="st">&quot;photo.jpg&quot;</span><span class="ot"> alt</span><span class="op">=</span><span class="st">&quot;photo123&quot;</span><span class="dt">&gt;</span>      <span class="co">&lt;!-- Generic; useless --&gt;</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">img</span><span class="ot"> src</span><span class="op">=</span><span class="st">&quot;photo.jpg&quot;</span><span class="ot"> alt</span><span class="op">=</span><span class="st">&quot;A photo&quot;</span><span class="dt">&gt;</span>       <span class="co">&lt;!-- Vague; screen reader already said &quot;image&quot; --&gt;</span></span></code></pre></div>
+<p><strong>Good alt text:</strong></p>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">img</span><span class="ot"> src</span><span class="op">=</span><span class="st">&quot;photo.jpg&quot;</span><span class="ot"> alt</span><span class="op">=</span><span class="st">&quot;Group of students measuring earthquake-resistant building model&quot;</span><span class="dt">&gt;</span></span></code></pre></div>
+<h3 id="keyboard-navigation">Keyboard navigation</h3>
+<p>Screen reader users and many others navigate with the keyboard, not
+the mouse. This site supports:</p>
+<ul>
+<li><strong>Tab key:</strong> Moves focus between links, buttons, form
+fields</li>
+<li><strong>Arrow keys:</strong> In the carousel, right/left arrows
+scroll by one card</li>
+<li><strong>Enter key:</strong> Activates focused button or link</li>
+<li><strong>Space key:</strong> Toggles radio buttons</li>
+</ul>
+<p>The CSS for focus is important:</p>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>a<span class="in">:focus</span><span class="op">,</span> button<span class="in">:focus</span> { <span class="kw">outline</span><span class="ch">:</span> <span class="dv">2</span><span class="dt">px</span> <span class="dv">solid</span> <span class="fu">var(</span><span class="va">--blue-bright</span><span class="fu">)</span><span class="op">;</span> }</span></code></pre></div>
+<ul>
+<li>Shows a visible outline when an element receives focus</li>
+<li>Essential for keyboard users to see where they are</li>
+</ul>
+<h3 id="the-form-radio-group-and-legend-and-a-known-issue">The form
+radio group and legend (and a known issue)</h3>
+<div class="sourceCode" id="cb29"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">fieldset</span><span class="dt">&gt;</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">legend</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;visually-hidden&quot;</span><span class="ot"> hidden</span><span class="dt">&gt;</span>I am a<span class="dt">&lt;/</span><span class="kw">legend</span><span class="dt">&gt;</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">label</span><span class="dt">&gt;&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">&quot;radio&quot;</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;audience&quot;</span><span class="ot"> value</span><span class="op">=</span><span class="st">&quot;students&quot;</span><span class="dt">&gt;</span> Students<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  ...</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">fieldset</span><span class="dt">&gt;</span></span></code></pre></div>
+<p><strong>What it does:</strong> - <code>&lt;fieldset&gt;</code> groups
+related form inputs - <code>&lt;legend&gt;</code> names the group: “I am
+a [student/parent/educator]” - The legend is visually hidden
+(<code>.visually-hidden</code>) but announced by screen readers -
+<strong>Screen readers say:</strong> “Radio group: I am a. Options:
+Students, Parents, Educators”</p>
+<p><strong>Known issue (Part 9, item 12):</strong> The
+<code>hidden</code> attribute on <code>&lt;legend&gt;</code> causes the
+legend to be hidden from screen readers too (because <code>hidden</code>
+is <code>display: none</code>). The <code>.visually-hidden</code> class
+becomes pointless. The fix is to remove <code>hidden</code> and rely
+only on <code>.visually-hidden</code>. This is on the known issues list
+and you should know about it for exams.</p>
+<h3 id="carousel-accessibility">Carousel accessibility</h3>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>carousel<span class="op">.</span><span class="fu">setAttribute</span>(<span class="st">&quot;role&quot;</span><span class="op">,</span> <span class="st">&quot;region&quot;</span>)<span class="op">;</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>carousel<span class="op">.</span><span class="fu">setAttribute</span>(<span class="st">&quot;aria-label&quot;</span><span class="op">,</span> <span class="st">&quot;Featured Exhibits&quot;</span>)<span class="op">;</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>carousel<span class="op">.</span><span class="fu">setAttribute</span>(<span class="st">&quot;tabindex&quot;</span><span class="op">,</span> <span class="st">&quot;0&quot;</span>)<span class="op">;</span></span></code></pre></div>
+<p>The JavaScript adds: - <code>role="region"</code>: Tells screen
+readers “This is a landmark-like region” -
+<code>aria-label="Featured Exhibits"</code>: Names the region -
+<code>tabindex="0"</code>: Makes it focusable so keyboard users can
+reach it - Arrow keys: Scroll left/right</p>
+<p><strong>Why this matters:</strong> Without these attributes, keyboard
+users cannot focus the carousel; screen readers cannot name it; it is
+invisible to assistive tech.</p>
+<h2 id="checkpoint-do-you-understand-html-and-semantic-markup">3.5
+Checkpoint: Do you understand HTML and semantic markup?</h2>
+<p>After reading Part 3, you should be able to answer these questions
+without looking back.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>What does <code>:root</code>
+do in CSS?</strong> (Hint: It is the <code>&lt;html&gt;</code> element;
+variables defined there are global)</label></li>
+<li><label><input type="checkbox" /><strong>Why is the
+<code>&lt;meta viewport&gt;</code> tag critical?</strong> (Hint: Without
+it, phones pretend to be 980px wide)</label></li>
+<li><label><input type="checkbox" /><strong>What is the difference
+between <code>&lt;em&gt;</code> and <code>&lt;i&gt;</code>?</strong>
+(Hint: Meaning vs. looks)</label></li>
+<li><label><input type="checkbox" /><strong>Why do we use
+<code>&lt;article&gt;</code> for each search result?</strong> (Hint:
+Self-contained content)</label></li>
+<li><label><input type="checkbox" /><strong>What does
+<code>aria-hidden="true"</code> do?</strong> (Hint: Tells screen readers
+to skip decorative elements)</label></li>
+<li><label><input type="checkbox" /><strong>Why wrap an
+<code>&lt;input&gt;</code> in a <code>&lt;label&gt;</code>?</strong>
+(Hint: Makes the whole label text clickable)</label></li>
+<li><label><input type="checkbox" /><strong>What is the
+<code>visually-hidden</code> CSS class for?</strong> (Hint: Content that
+is hidden visually but announced by screen readers)</label></li>
+</ul>
+<p><strong>If you answered yes to 6+ questions:</strong> Excellent! You
+understand HTML structure. Move to Part 4. <strong>If you answered no to
+3+ questions:</strong> These are important for accessibility. Re-read
+<strong>3.3 and 3.4</strong> and ask questions.</p>
+<hr />
+<div class="sourceCode" id="cb31"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">form</span><span class="ot"> action</span><span class="op">=</span><span class="st">&quot;search-results.html&quot;</span><span class="ot"> method</span><span class="op">=</span><span class="st">&quot;get&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  ...radios name=&quot;audience&quot;...</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">&quot;search&quot;</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;q&quot;</span><span class="ot"> </span><span class="er">...</span><span class="dt">&gt;</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">form</span><span class="dt">&gt;</span></span></code></pre></div>
+<p>Submitting navigates to
+<code>search-results.html?audience=educators&amp;q=earthquake+proof+buildings</code>.
+The browser builds that query string from each field’s <code>name</code>
+and value. No JavaScript is needed for the hand-off, so it works even if
+the scripts fail. <code>search.js</code> then reads the same URL.</p>
+<h2 id="the-carousel-markup">3.6 The carousel markup</h2>
+<p>Twenty-six <code>&lt;figure class="card"&gt;</code> elements sit
+inside <code>&lt;div class="carousel"&gt;</code>. Eighteen exhibits have
+a photo; eight use <code>&lt;div class="placeholder-img"&gt;</code> with
+the exhibit name because no photo was provided. The six
+<code>&lt;span&gt;</code>s inside <code>.dots</code> are the pagination
+dots.</p>
+<h2 id="the-results-page-has-placeholder-content">3.7 The results page
+has placeholder content</h2>
+<p><code>search-results.html</code> ships with three static example
+articles, six “Document Title” resource rows, and lorem ipsum text. This
+is the wireframe, made real. When <code>search.js</code> runs,
+<code>render()</code> removes those placeholders and substitutes the
+real results. If JavaScript is disabled, the visitor sees the static
+example.</p>
+<h1 id="part-4-the-css">Part 4 — The CSS</h1>
+<h2 id="colors.css-the-design-tokens">4.1 <code>colors.css</code> — the
+design tokens</h2>
+<p><strong>What you need to know first:</strong> CSS variables are like
+containers that hold colors, sizes, and fonts. They make it easy to
+change the look everywhere at once.</p>
+<div class="sourceCode" id="cb32"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="in">:root</span> {</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">--blue-dark</span><span class="ch">:</span> <span class="cn">#00205C</span><span class="op">;</span>   <span class="va">--blue-mid</span><span class="ch">:</span> <span class="cn">#00318E</span><span class="op">;</span>   <span class="va">--blue-bright</span><span class="ch">:</span> <span class="cn">#0042BC</span><span class="op">;</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">--gray-dark</span><span class="ch">:</span> <span class="cn">#575757</span><span class="op">;</span>   <span class="va">--gray-mid</span><span class="ch">:</span> <span class="cn">#898989</span><span class="op">;</span>   <span class="va">--gray-light</span><span class="ch">:</span> <span class="cn">#BCBCBC</span><span class="op">;</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  <span class="va">--purple-dark</span><span class="ch">:</span> <span class="cn">#57007F</span><span class="op">;</span> <span class="va">--purple-mid</span><span class="ch">:</span> <span class="cn">#7900B2</span><span class="op">;</span> <span class="va">--purple-bright</span><span class="ch">:</span> <span class="cn">#9C00E5</span><span class="op">;</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="va">--font-heading</span><span class="ch">:</span> <span class="st">&quot;Cascadia Code&quot;</span><span class="op">,</span> <span class="dv">monospace</span><span class="op">;</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  <span class="va">--font-body</span><span class="ch">:</span> <span class="dv">Verdana</span><span class="op">,</span> <span class="dv">Geneva</span><span class="op">,</span> <span class="dv">sans-serif</span><span class="op">;</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h3 id="understanding-root">Understanding <code>:root</code></h3>
+<ul>
+<li><code>:root</code> is a CSS selector that targets the <strong>entire
+document</strong> — the <code>&lt;html&gt;</code> element itself.</li>
+<li>Any CSS variables (custom properties) defined inside
+<code>:root { }</code> are available <strong>everywhere on the
+page</strong>.</li>
+<li>Think of <code>:root</code> as a “global settings panel” at the top
+of your CSS file.</li>
+</ul>
+<h3 id="how-css-variables-work">How CSS variables work</h3>
+<p>A <strong>CSS variable</strong> (called a “custom property”) starts
+with <code>--</code> and is used with <code>var()</code>:</p>
+<div class="sourceCode" id="cb33"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* Define a variable */</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="in">:root</span> { <span class="va">--blue-dark</span><span class="ch">:</span> <span class="cn">#00205C</span><span class="op">;</span> }</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="co">/* Use it anywhere */</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>h1 { <span class="kw">color</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--blue-dark</span><span class="fu">)</span><span class="op">;</span> }</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>button { <span class="kw">background-color</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--blue-dark</span><span class="fu">)</span><span class="op">;</span> }</span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="fu">.sidebar</span> { <span class="kw">border</span><span class="ch">:</span> <span class="dv">2</span><span class="dt">px</span> <span class="dv">solid</span> <span class="fu">var(</span><span class="va">--blue-dark</span><span class="fu">)</span><span class="op">;</span> }</span></code></pre></div>
+<p><strong>Why this is powerful:</strong> If the design changes from
+blue to teal, you edit <code>:root</code> once and every element updates
+automatically. Without variables, you would have to find and edit
+<code>#00205C</code> in a hundred places — error-prone and slow.</p>
+<h3 id="about-the-validator-warning">About the validator warning</h3>
+<p>The W3C CSS validator sometimes prints a warning saying “CSS
+variables are not statically checked”. <strong>This is not an
+error.</strong> The validator simply cannot know what value
+<code>var(--blue-dark)</code> will have at runtime (it depends on the
+browser loading your CSS). You can safely ignore this warning.</p>
+<h3 id="utility-classes">Utility classes</h3>
+<p>The file also defines utility classes like
+<code>.bg-purple-dark</code>, <code>.text-blue-mid</code>, and others.
+Most are not used yet on this site — they are “ready-made vocabulary”
+for Assignment 4. This is a best practice: define all your brand colors
+once so other CSS files can reuse them without repeating color
+values.</p>
+<h3 id="base-rules-applied-to-everything">Base rules (applied to
+everything)</h3>
+<p>After the <code>:root</code> variables, <code>colors.css</code> sets
+the defaults for the whole page:</p>
+<ul>
+<li><strong>Body text:</strong> Verdana font in <code>--gray-dark</code>
+(a dark gray)</li>
+<li><strong>All headings:</strong> Cascadia Code font in
+<code>--blue-dark</code> (the brand blue)</li>
+<li><strong>Links:</strong> <code>--blue-bright</code> by default,
+changing to <code>--purple-bright</code> on hover</li>
+</ul>
+<p>This “base layer” means you do not have to repeat the colors
+everywhere; they are inherited from these defaults.</p>
+<h3
+id="font-fallback-what-if-the-visitor-does-not-have-that-font-installed">Font
+fallback: “What if the visitor does not have that font installed?”</h3>
+<div class="sourceCode" id="cb34"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>--font-heading<span class="in">:</span> &quot;Cascadia Code&quot;<span class="op">,</span> monospace;</span></code></pre></div>
+<p>This line says: <em>“Use Cascadia Code if installed; otherwise use
+any monospace font.”</em> The browser tries them left-to-right until it
+finds one available.</p>
+<p><strong>Why no downloaded fonts?</strong> This site does not download
+fonts from Google Fonts or similar. That choice keeps the site
+<strong>fast</strong> (no extra network requests) but means the heading
+font may vary between visitors’ devices. This is an acceptable trade-off
+for speed.</p>
+<h2 id="layout.css-concept-by-concept">4.2 <code>layout.css</code> —
+concept by concept</h2>
+<h3 id="reset">Reset</h3>
+<div class="sourceCode" id="cb35"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="op">*</span> { <span class="kw">box-sizing</span><span class="ch">:</span> <span class="dv">border-box</span><span class="op">;</span> }</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>body { <span class="kw">margin</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span> }</span></code></pre></div>
+<p>By default, <code>width: 100%</code> plus padding makes an element
+<em>wider</em> than 100%. <code>border-box</code> includes padding and
+border in the width, which makes layout arithmetic predictable. Almost
+every modern stylesheet starts with this.</p>
+<h3 id="flexbox-one-dimensional-layout">Flexbox (one-dimensional
+layout)</h3>
+<div class="sourceCode" id="cb36"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.site-nav</span> { <span class="kw">display</span><span class="ch">:</span> <span class="dv">flex</span><span class="op">;</span> <span class="kw">align-items</span><span class="ch">:</span> <span class="dv">center</span><span class="op">;</span> <span class="kw">gap</span><span class="ch">:</span> <span class="dv">2.5</span><span class="dt">rem</span><span class="op">;</span> ... }</span></code></pre></div>
+<p><code>display: flex</code> lays children out in a row.
+<code>align-items: center</code> centres them vertically.
+<code>gap</code> is the space between them. Flexbox is used for: the nav
+bar, the radios row, the carousel, the events row
+(<code>flex-wrap: wrap</code> lets it fold onto two lines), the footer
+(<code>justify-content: space-between</code> pushes the two halves
+apart), and the <code>.doc</code> rows.</p>
+<h3 id="grid-two-dimensional-layout">Grid (two-dimensional layout)</h3>
+<div class="sourceCode" id="cb37"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.results-layout</span> { <span class="kw">display</span><span class="ch">:</span> <span class="dv">grid</span><span class="op">;</span> <span class="kw">grid-template-columns</span><span class="ch">:</span> <span class="dv">3</span><span class="dt">fr</span> <span class="dv">2</span><span class="dt">fr</span><span class="op">;</span> <span class="kw">gap</span><span class="ch">:</span> <span class="dv">0.75</span><span class="dt">rem</span><span class="op">;</span> }</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.exhibit-result</span> { <span class="kw">display</span><span class="ch">:</span> <span class="dv">grid</span><span class="op">;</span> <span class="kw">grid-template-columns</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">fr</span> <span class="dv">1</span><span class="dt">fr</span><span class="op">;</span> }</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="fu">.calendar-grid</span>  { <span class="kw">display</span><span class="ch">:</span> <span class="dv">grid</span><span class="op">;</span> <span class="kw">grid-template-columns</span><span class="ch">:</span> <span class="fu">repeat(</span><span class="dv">6</span><span class="op">,</span> <span class="dv">1</span><span class="dt">fr</span><span class="fu">)</span><span class="op">;</span> }</span></code></pre></div>
+<p><code>fr</code> means “fraction of the leftover space”.
+<code>3fr 2fr</code> gives the results column 60% and the sidebar 40%.
+This is the assignment’s <strong>two columns</strong> requirement, and
+it appears at three levels (page, card, calendar).</p>
+<h3 id="the-dropdown-menu">The dropdown menu</h3>
+<div class="sourceCode" id="cb38"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.site-nav</span> li { <span class="kw">position</span><span class="ch">:</span> <span class="dv">relative</span><span class="op">;</span> }</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.site-nav</span> <span class="fu">.sub</span> { <span class="kw">display</span><span class="ch">:</span> <span class="dv">none</span><span class="op">;</span> <span class="kw">position</span><span class="ch">:</span> <span class="dv">absolute</span><span class="op">;</span> <span class="kw">top</span><span class="ch">:</span> <span class="dv">100</span><span class="dt">%</span><span class="op">;</span> <span class="kw">left</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span> <span class="kw">z-index</span><span class="ch">:</span> <span class="dv">10</span><span class="op">;</span> ... }</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="fu">.site-nav</span> <span class="fu">.sub</span> <span class="fu">.sub</span> { <span class="kw">top</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span> <span class="kw">left</span><span class="ch">:</span> <span class="dv">100</span><span class="dt">%</span><span class="op">;</span> }</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="fu">.site-nav</span> li<span class="in">:hover</span> <span class="op">&gt;</span> <span class="fu">.sub</span><span class="op">,</span></span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a><span class="fu">.site-nav</span> li<span class="in">:focus-within</span> <span class="op">&gt;</span> <span class="fu">.sub</span> { <span class="kw">display</span><span class="ch">:</span> <span class="dv">block</span><span class="op">;</span> }</span></code></pre></div>
+<ul>
+<li>Each <code>&lt;li&gt;</code> is <code>position: relative</code>,
+which makes it the reference point for its child.</li>
+<li>The submenu is <code>position: absolute; top: 100%</code> so it sits
+directly below its parent, without pushing other content around.
+<code>z-index: 10</code> keeps it above the page.</li>
+<li>A second-level menu is <code>top: 0; left: 100%</code>: beside its
+parent, forming a flyout.</li>
+<li><code>li:hover &gt; .sub</code> shows a menu on mouse hover. The
+<code>&gt;</code> means “direct child only”, so hovering “Students” does
+not open every nested menu at once.</li>
+<li><code>:focus-within</code> does the same job for keyboard users (and
+for taps on a phone): the menu stays open while any link inside it has
+focus. This is a CSS-only dropdown with no JavaScript.</li>
+<li><code>.menu-scroll { max-height: 70vh; overflow-y: auto; }</code>
+lets a long list (26 exhibits) scroll within 70% of the screen
+height.</li>
+<li><code>.has-sub &gt; a::after { content: "\25B8"; }</code> adds a
+small ▸ arrow with a pseudo-element, so no extra HTML is needed.</li>
+</ul>
+<h3 id="the-carousel-no-library">The carousel (no library)</h3>
+<div class="sourceCode" id="cb39"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.carousel</span> { <span class="kw">display</span><span class="ch">:</span> <span class="dv">flex</span><span class="op">;</span> <span class="kw">gap</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">rem</span><span class="op">;</span> <span class="kw">overflow-x</span><span class="ch">:</span> <span class="bu">auto</span><span class="op">;</span> <span class="kw">scroll-snap-type</span><span class="ch">:</span> <span class="dv">x mandatory</span><span class="op">;</span> }</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.carousel</span> <span class="fu">.card</span> { <span class="kw">flex</span><span class="ch">:</span> <span class="dv">0</span> <span class="dv">0</span> <span class="fu">min(</span><span class="dv">300</span><span class="dt">px</span><span class="op">,</span> <span class="dv">70</span><span class="dt">%</span><span class="fu">)</span><span class="op">;</span> <span class="kw">scroll-snap-align</span><span class="ch">:</span> <span class="dv">start</span><span class="op">;</span> }</span></code></pre></div>
+<ul>
+<li><code>overflow-x: auto</code> makes the row scroll sideways when it
+is wider than the screen. On a phone this is native swipe
+scrolling.</li>
+<li><code>scroll-snap-type: x mandatory</code> plus
+<code>scroll-snap-align: start</code> makes cards “click” into
+place.</li>
+<li><code>flex: 0 0 min(300px, 70%)</code> means <em>do not grow, do not
+shrink, base width = the smaller of 300 px or 70% of the container</em>.
+<code>min()</code> lets one rule handle both wide and narrow
+screens.</li>
+</ul>
+<h3 id="images">Images</h3>
+<div class="sourceCode" id="cb40"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.card</span> img<span class="op">,</span> <span class="fu">.exhibit-result</span> img { <span class="kw">display</span><span class="ch">:</span> <span class="dv">block</span><span class="op">;</span> <span class="kw">width</span><span class="ch">:</span> <span class="dv">100</span><span class="dt">%</span><span class="op">;</span> <span class="kw">aspect-ratio</span><span class="ch">:</span> <span class="dv">16</span> / <span class="dv">9</span><span class="op">;</span> <span class="kw">object-fit</span><span class="ch">:</span> <span class="dv">cover</span><span class="op">;</span> }</span></code></pre></div>
+<ul>
+<li><code>aspect-ratio: 16 / 9</code> reserves the right height before
+the image loads, which prevents the page from jumping.</li>
+<li><code>object-fit: cover</code> crops rather than stretches an image
+that does not match the box.</li>
+<li>The source files are also resized to 1200×675 pixels. CSS only
+controls display size; shrinking the actual file is what saves bandwidth
+(the assignment’s image-manipulation point).</li>
+</ul>
+<h3 id="result-cards">Result cards</h3>
+<p><code>.exhibit-result</code> is a two-column grid: <code>.info</code>
+(grey panel with title, snippet, standard, button) next to the
+<code>&lt;figure&gt;</code>. <code>.yes-card .yes-media</code> replaces
+the photo with a dark-blue panel with a purple <code>YES UNIT</code>
+badge (<code>.yes-badge</code>), because YES units have no photo.
+<code>border-radius: 999px</code> makes a pill shape.</p>
+<h3 id="buttons">Buttons</h3>
+<p><code>.btn</code> is a link styled as a pill
+(<code>display: inline-block</code> so padding works,
+<code>border-radius: 999px</code>). <code>.btn-dark</code> flips the
+colours.</p>
+<h3 id="visually-hidden">Visually hidden</h3>
+<div class="sourceCode" id="cb41"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.visually-hidden</span> { <span class="kw">position</span><span class="ch">:</span> <span class="dv">absolute</span><span class="op">;</span> <span class="kw">width</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">px</span><span class="op">;</span> <span class="kw">height</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">px</span><span class="op">;</span> <span class="kw">margin</span><span class="ch">:</span> <span class="dv">-1</span><span class="dt">px</span><span class="op">;</span> <span class="kw">overflow</span><span class="ch">:</span> <span class="dv">hidden</span><span class="op">;</span> clip<span class="ch">:</span> rect<span class="fu">(</span><span class="dv">0</span><span class="op">,</span><span class="dv">0</span><span class="op">,</span><span class="dv">0</span><span class="op">,</span><span class="dv">0</span><span class="fu">)</span><span class="op">;</span> <span class="kw">white-space</span><span class="ch">:</span> <span class="dv">nowrap</span><span class="op">;</span> <span class="kw">border</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span> }</span></code></pre></div>
+<p>Shrinks an element to nothing and moves it off-flow without removing
+it from the accessibility tree. This is different from
+<code>display: none</code>, which hides it from everyone.</p>
+<h2 id="responsive-design-media-queries-explained">4.3 Responsive design
+— Media Queries Explained</h2>
+<p><strong>What you need to know first:</strong> Media queries are “if
+statements for CSS”. They let you write rules that only apply at certain
+screen sizes. This is how one website looks good on a phone <em>and</em>
+a desktop.</p>
+<h3 id="the-concept-desktop-first-vs.-mobile-first">The concept:
+“Desktop-first” vs. “Mobile-first”</h3>
+<p>This site uses <strong>desktop-first design</strong>: 1. Write the
+base CSS rules for wide screens (desktops) 2. Add media queries that
+<em>override</em> those rules for smaller screens</p>
+<p><strong>Desktop-first flow:</strong></p>
+<pre><code>Wide screen (1200+ px):
+  ↓ [Base CSS — full layout, big text, sidebars visible]
+  
+Tablet (600–800 px):
+  ↓ [Media query @media (max-width: 800px) — reduces heading sizes, stacks sidebar]
+  
+Phone (&lt; 600 px):
+  ↓ [Media query @media (max-width: 600px) — vertical nav, full-width buttons]</code></pre>
+<h3 id="understanding-media-syntax">Understanding <code>@media</code>
+syntax</h3>
+<div class="sourceCode" id="cb43"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="im">@media</span> <span class="fu">(</span><span class="kw">max-width</span><span class="ch">:</span> <span class="dv">800</span><span class="dt">px</span><span class="fu">)</span> {</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">/* These rules apply ONLY when the screen is 800 px wide or narrower */</span></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.results-layout</span> {</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">grid-template-columns</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">fr</span><span class="op">;</span>  <span class="co">/* Change from 2 columns to 1 */</span></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><strong>Breaking it down:</strong> - <code>@media</code> = “Start a
+conditional rule” - <code>(max-width: 800px)</code> = “Only apply this
+if the viewport is 800 pixels or less” - Inside the <code>{ }</code> are
+normal CSS rules that override the base rules above them</p>
+<h3 id="practical-example-what-the-800px-query-changes">Practical
+example: What the 800px query changes</h3>
+<p><strong>Tablet screen (≤ 800px):</strong></p>
+<p>Before (desktop):</p>
+<pre><code>┌────────────────────────────────────┐
+│          Results (3fr)             │  Sidebar
+│                                    │   (2fr)
+│                                    │
+└────────────────────────────────────┘</code></pre>
+<p>After (tablet, from media query):</p>
+<pre><code>┌────────────────────────────────────┐
+│      Results (1fr — full width)    │
+├────────────────────────────────────┤
+│      Sidebar (now below)           │
+└────────────────────────────────────┘</code></pre>
+<p>The CSS that does this:</p>
+<div class="sourceCode" id="cb46"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* Base (desktop) */</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.results-layout</span> { </span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">display</span><span class="ch">:</span> <span class="dv">grid</span><span class="op">;</span> </span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">grid-template-columns</span><span class="ch">:</span> <span class="dv">3</span><span class="dt">fr</span> <span class="dv">2</span><span class="dt">fr</span><span class="op">;</span>  <span class="co">/* Side by side: results take 60%, sidebar 40% */</span></span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">gap</span><span class="ch">:</span> <span class="dv">0.75</span><span class="dt">rem</span><span class="op">;</span> </span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a><span class="co">/* At 800px and below (tablet) */</span></span>
+<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a><span class="im">@media</span> <span class="fu">(</span><span class="kw">max-width</span><span class="ch">:</span> <span class="dv">800</span><span class="dt">px</span><span class="fu">)</span> {</span>
+<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.results-layout</span> {</span>
+<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">grid-template-columns</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">fr</span><span class="op">;</span>  <span class="co">/* Only one column now */</span></span>
+<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h3 id="the-600px-query-changes-phone">The 600px query changes
+(phone)</h3>
+<p><strong>Phone screen (≤ 600px):</strong></p>
+<p>Stacking changes: - Navigation: from horizontal row → vertical stack
+- Audience radios: from row → stacked vertically - Exhibit cards: from
+side-by-side → one on top of the other - Footer: from row → stacked</p>
+<p><strong>Code example for navigation:</strong></p>
+<div class="sourceCode" id="cb47"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* Desktop (default) */</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.site-nav</span> {</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">display</span><span class="ch">:</span> <span class="dv">flex</span><span class="op">;</span>        <span class="co">/* Row by default */</span></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">gap</span><span class="ch">:</span> <span class="dv">2.5</span><span class="dt">rem</span><span class="op">;</span></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a><span class="co">/* Tablet */</span></span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a><span class="im">@media</span> <span class="fu">(</span><span class="kw">max-width</span><span class="ch">:</span> <span class="dv">800</span><span class="dt">px</span><span class="fu">)</span> {</span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.site-nav</span> {</span>
+<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">flex-wrap</span><span class="ch">:</span> <span class="dv">wrap</span><span class="op">;</span>    <span class="co">/* Wrap to next line if needed */</span></span>
+<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb47-13"><a href="#cb47-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-14"><a href="#cb47-14" aria-hidden="true" tabindex="-1"></a><span class="co">/* Phone */</span></span>
+<span id="cb47-15"><a href="#cb47-15" aria-hidden="true" tabindex="-1"></a><span class="im">@media</span> <span class="fu">(</span><span class="kw">max-width</span><span class="ch">:</span> <span class="dv">600</span><span class="dt">px</span><span class="fu">)</span> {</span>
+<span id="cb47-16"><a href="#cb47-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.site-nav</span> {</span>
+<span id="cb47-17"><a href="#cb47-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">flex-direction</span><span class="ch">:</span> <span class="dv">column</span><span class="op">;</span>  <span class="co">/* Stack vertically */</span></span>
+<span id="cb47-18"><a href="#cb47-18" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb47-19"><a href="#cb47-19" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h3 id="complete-breakdown-of-all-media-query-changes">Complete
+breakdown of all media query changes</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Breakpoint</th>
+<th>What changes</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Desktop (1000+px)</strong></td>
+<td>Nothing — these are the base rules</td>
+<td>Designed for desktop first</td>
+</tr>
+<tr>
+<td><strong>Tablet (≤800px)</strong></td>
+<td>Results sidebar stacks below results; nav wraps; headings shrink
+(2.5rem → 2rem, 2rem → 1.75rem)</td>
+<td>Tablet screens are narrower; stacking saves vertical space and keeps
+readable column widths</td>
+</tr>
+<tr>
+<td><strong>Phone (≤600px)</strong></td>
+<td>Nav stacks vertically; dropdowns become full-width instead of
+floating; carousel cards grow to 90% width; radios stack; exhibit result
+becomes 1 column (photo moves above text with <code>order: -1</code>);
+footer stacks</td>
+<td>Phones are very narrow; stacking is the only readable layout;
+full-width controls are easier to tap</td>
+</tr>
+</tbody>
+</table>
+<h3 id="why-later-media-queries-override-earlier-ones">Why later media
+queries override earlier ones</h3>
+<div class="sourceCode" id="cb48"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* Base desktop rule (applies everywhere) */</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.nav</span> { <span class="kw">gap</span><span class="ch">:</span> <span class="dv">2.5</span><span class="dt">rem</span><span class="op">;</span> }</span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a><span class="co">/* Tablet rule (applies at 800px and below, overriding the base) */</span></span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a><span class="im">@media</span> <span class="fu">(</span><span class="kw">max-width</span><span class="ch">:</span> <span class="dv">800</span><span class="dt">px</span><span class="fu">)</span> {</span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.nav</span> { <span class="kw">gap</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">rem</span><span class="op">;</span> }  <span class="co">/* ← Narrower spacing */</span></span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a><span class="co">/* Phone rule (applies at 600px and below, overriding both above) */</span></span>
+<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a><span class="im">@media</span> <span class="fu">(</span><span class="kw">max-width</span><span class="ch">:</span> <span class="dv">600</span><span class="dt">px</span><span class="fu">)</span> {</span>
+<span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.nav</span> { <span class="kw">gap</span><span class="ch">:</span> <span class="dv">0.5</span><span class="dt">rem</span><span class="op">;</span> }  <span class="co">/* ← Even narrower */</span></span>
+<span id="cb48-12"><a href="#cb48-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><strong>The key insight:</strong> In CSS, <strong>later rules
+win</strong> when they have the same specificity. That is why the media
+queries are at the <em>bottom</em> of the file. If you moved them to the
+top, the base rules below them would override them, breaking
+everything.</p>
+<p><strong>Visual timeline:</strong></p>
+<pre><code>Viewport width:     1200px → 800px → 600px → 300px
+                    Desktop    Tablet   Phone   Small Phone
+Applied rules:      
+  .nav { gap: 2.5rem }  (base, never overridden on this screen size)
+              ↓ When ≤800px:
+         .nav { gap: 1rem }  (overrides the base)
+                      ↓ When ≤600px:
+                 .nav { gap: 0.5rem }  (overrides both above)</code></pre>
+<h3 id="relative-units-why-rem-and-percentages-matter">Relative units:
+Why <code>rem</code> and percentages matter</h3>
+<div class="sourceCode" id="cb50"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>h1 { <span class="kw">font-size</span><span class="ch">:</span> <span class="dv">2.5</span><span class="dt">rem</span><span class="op">;</span> }   <span class="co">/* ← Scales if user increases browser font size */</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>p  { <span class="kw">width</span><span class="ch">:</span> <span class="dv">90</span><span class="dt">%</span><span class="op">;</span> }          <span class="co">/* ← Adapts to screen width */</span></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>button { <span class="kw">padding</span><span class="ch">:</span> <span class="dv">0.5</span><span class="dt">rem</span><span class="op">;</span> } <span class="co">/* ← Scales with other text */</span></span></code></pre></div>
+<ul>
+<li><strong><code>rem</code></strong> (root em) = relative to the base
+font size (usually 16px). If a user increases their browser’s font size,
+<code>2.5rem</code> scales up.</li>
+<li><strong><code>%</code></strong> (percentage) = relative to parent
+width. <code>90%</code> means “90% of my container’s width”.</li>
+<li><strong><code>fr</code></strong> (fraction) = “portion of leftover
+space in a grid”. <code>3fr 2fr</code> means “first gets 60%, second
+gets 40%”.</li>
+</ul>
+<p><strong>Fixed pixels are used only for small decorative
+things:</strong> - Carousel dots: <code>8px</code> - Logo height:
+<code>48px</code> - Thin borders: <code>1px</code></p>
+<p>These do not change because they represent precise visual details,
+not text or layout.</p>
+<h3 id="how-to-test-responsive-design">How to test responsive
+design</h3>
+<p><strong>Method 1: Browser DevTools</strong> 1. Right-click →
+“Inspect” 2. Click the device toolbar icon (phone/tablet icon) 3. Choose
+a device or type a custom width 4. Watch the layout respond</p>
+<p><strong>Method 2: Automated screenshot (what I did)</strong> - Used
+Playwright to take a screenshot at exactly 390px wide (iPhone-sized) -
+Verified the layout is readable and buttons are tappable</p>
+<h3 id="common-mistakes-to-avoid">Common mistakes to avoid</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Why it breaks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@media (max-width: 800px)</code> placed <em>above</em> the
+base rules</td>
+<td>Later rules override earlier ones, so the base rules (below) win,
+breaking the mobile layout</td>
+</tr>
+<tr>
+<td>Mixing fixed units (<code>px</code>) everywhere</td>
+<td>The layout does not adapt; text does not scale; phone users see tiny
+text</td>
+</tr>
+<tr>
+<td><code>@media (min-width: 800px)</code> for mobile-first without a
+full base layer</td>
+<td>Assumes everything below 800px is handled; forgets that “default” is
+0px up</td>
+</tr>
+<tr>
+<td>Forgetting the <code>meta viewport</code> tag</td>
+<td>Phones pretend to be 980px wide and shrink everything; media queries
+apply to the fake width, not the real one</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="the-critical-line-you-must-have-in-every-responsive-html-file">The
+critical line you must have in every responsive HTML file</h3>
+<div class="sourceCode" id="cb51"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;viewport&quot;</span><span class="ot"> content</span><span class="op">=</span><span class="st">&quot;width=device-width, initial-scale=1&quot;</span><span class="dt">&gt;</span></span></code></pre></div>
+<p><strong>Without this line:</strong> Phones will render at 980px and
+shrink the whole page. Your media queries will never trigger because the
+browser is lying about the screen width.</p>
+<p><strong>With this line:</strong> Phones use their real width (390px,
+412px, etc.), and media queries work as intended.</p>
+<h2 id="checkpoint-do-you-understand-css-and-media-queries">4.4
+Checkpoint: Do you understand CSS and media queries?</h2>
+<p>After reading Part 4, you should be able to answer these questions
+without looking back.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>What is a CSS variable
+(custom property) and how do you use it?</strong> (Hint: Defined with
+<code>--name:</code> value, used with
+<code>var(--name)</code>)</label></li>
+<li><label><input type="checkbox" /><strong>Why is <code>:root</code>
+important for CSS variables?</strong> (Hint: Makes variables available
+globally)</label></li>
+<li><label><input type="checkbox" /><strong>What is a media query and
+when does it apply?</strong> (Hint:
+<code>@media (max-width: 800px)</code> applies at that width or
+narrower)</label></li>
+<li><label><input type="checkbox" /><strong>Why are media queries placed
+<em>after</em> base rules in the file?</strong> (Hint: Later rules
+override earlier ones)</label></li>
+<li><label><input type="checkbox" /><strong>What is the difference
+between <code>rem</code> and <code>px</code> units?</strong> (Hint:
+<code>rem</code> scales with font size, <code>px</code> is
+fixed)</label></li>
+<li><label><input type="checkbox" /><strong>What is
+<code>grid-template-columns: 3fr 2fr</code>?</strong> (Hint: Divides
+space into two columns, 60% and 40%)</label></li>
+<li><label><input type="checkbox" /><strong>Why do you need
+<code>&lt;meta name="viewport"...</code> for media queries to work on
+phones?</strong> (Hint: Without it, phones lie about their screen
+width)</label></li>
+<li><label><input type="checkbox" /><strong>What is
+<code>flex: 0 0 min(300px, 70%)</code>?</strong> (Hint: Do not
+grow/shrink, base width is 300px or 70%, whichever is
+smaller)</label></li>
+</ul>
+<p><strong>If you answered yes to 7+ questions:</strong> Excellent! CSS
+is hard; you have passed. Move to Part 5. <strong>If you answered no to
+4+ questions:</strong> These are critical for responsive design. Re-read
+<strong>4.1 and 4.3</strong> and test in the browser.</p>
+<hr />
+<h1 id="part-5-javascript">Part 5 — JavaScript</h1>
+<h2 id="why-javascript-is-loaded-the-way-it-is">5.1 Why JavaScript is
+loaded the way it is</h2>
+<div class="sourceCode" id="cb52"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">script</span><span class="ot"> src</span><span class="op">=</span><span class="st">&quot;js/carousel.js&quot;</span><span class="ot"> defer</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span></code></pre></div>
+<p><code>defer</code> downloads the script while the page is parsing and
+runs it only after the HTML is fully parsed, so
+<code>document.querySelector</code> always finds its elements.
+<code>index.html</code> loads only <code>carousel.js</code>;
+<code>search-results.html</code> loads <code>carousel.js</code> and
+<code>search.js</code>, in that order.</p>
+<h2 id="carousel.js">5.2 <code>carousel.js</code></h2>
+<p>The file has two <strong>IIFEs</strong> (Immediately Invoked Function
+Expressions): <code>(function () { ... })();</code>. The function runs
+once, and its variables are private. This stops
+<code>const carousel</code> from leaking into other scripts.</p>
+<h3 id="part-a-the-carousel">Part A — the carousel</h3>
+<div class="sourceCode" id="cb53"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> carousel <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&quot;.carousel&quot;</span>)<span class="op">;</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="op">!</span>carousel) <span class="cf">return</span><span class="op">;</span></span></code></pre></div>
+<p>The guard is important: <code>carousel.js</code> also loads on the
+results page, which has no carousel. Returning early avoids errors.</p>
+<div class="sourceCode" id="cb54"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">updateDots</span>() {</span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> idx <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(carousel<span class="op">.</span><span class="at">scrollLeft</span> <span class="op">/</span> carousel<span class="op">.</span><span class="at">scrollWidth</span> <span class="op">*</span> dots<span class="op">.</span><span class="at">length</span>)<span class="op">;</span></span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>  dots<span class="op">.</span><span class="fu">forEach</span>((d<span class="op">,</span> i) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">classList</span><span class="op">.</span><span class="fu">toggle</span>(<span class="st">&quot;active&quot;</span><span class="op">,</span> i <span class="op">===</span> idx))<span class="op">;</span></span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<ul>
+<li><code>scrollLeft</code> is how far the row has scrolled;
+<code>scrollWidth</code> is the total width of all 26 cards. Their ratio
+times 6 gives which of the 6 dots to highlight. Each dot therefore
+stands for a <em>region</em> of the strip, not a single card.</li>
+<li><code>classList.toggle("active", condition)</code> adds the class
+when the condition is true and removes it when false. One line does the
+whole highlight.</li>
+<li><code>carousel.addEventListener("scroll", updateDots, { passive: true })</code>:
+<code>passive: true</code> promises the handler will not call
+<code>preventDefault()</code>, so the browser can keep scrolling
+smooth.</li>
+</ul>
+<div class="sourceCode" id="cb55"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>dot<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">&quot;click&quot;</span><span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> target <span class="op">=</span> (carousel<span class="op">.</span><span class="at">scrollWidth</span> <span class="op">/</span> dots<span class="op">.</span><span class="at">length</span>) <span class="op">*</span> i<span class="op">;</span></span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>  carousel<span class="op">.</span><span class="fu">scrollTo</span>({ <span class="dt">left</span><span class="op">:</span> target<span class="op">,</span> <span class="dt">behavior</span><span class="op">:</span> <span class="st">&quot;smooth&quot;</span> })<span class="op">;</span></span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
+<p>Clicking dot <em>i</em> scrolls to the start of region <em>i</em>,
+animated.</p>
+<p>Keyboard support: <code>ArrowRight</code> / <code>ArrowLeft</code>
+call <code>scrollBy</code> by one card width plus the 16 px gap.</p>
+<h3 id="part-b-remembering-the-audience">Part B — remembering the
+audience</h3>
+<div class="sourceCode" id="cb56"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> KEY <span class="op">=</span> <span class="st">&quot;mos-audience&quot;</span><span class="op">;</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> saved <span class="op">=</span> localStorage<span class="op">.</span><span class="fu">getItem</span>(KEY)<span class="op">;</span></span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (saved) <span class="bu">document</span><span class="op">.</span><span class="fu">querySelectorAll</span>(<span class="vs">`input[name=&quot;audience&quot;][value=&quot;</span><span class="sc">${</span>saved<span class="sc">}</span><span class="vs">&quot;]`</span>)</span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>                    <span class="op">.</span><span class="fu">forEach</span>((r) <span class="kw">=&gt;</span> { r<span class="op">.</span><span class="at">checked</span> <span class="op">=</span> <span class="kw">true</span><span class="op">;</span> })<span class="op">;</span></span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>radio<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">&quot;change&quot;</span><span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>  localStorage<span class="op">.</span><span class="fu">setItem</span>(KEY<span class="op">,</span> radio<span class="op">.</span><span class="at">value</span>)<span class="op">;</span></span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a>  <span class="co">// On the results page, switching audience re-runs the current question</span></span>
+<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (form <span class="op">&amp;&amp;</span> q<span class="op">.</span><span class="at">value</span><span class="op">.</span><span class="fu">trim</span>() <span class="op">&amp;&amp;</span> location<span class="op">.</span><span class="at">pathname</span><span class="op">.</span><span class="fu">endsWith</span>(<span class="st">&quot;search-results.html&quot;</span>)) form<span class="op">.</span><span class="fu">requestSubmit</span>()<span class="op">;</span></span>
+<span id="cb56-9"><a href="#cb56-9" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
+<p><code>localStorage</code> stores small strings in the browser, per
+site, forever. When the visitor picks “Educators” on the home page, it
+is saved; any page that loads later pre-selects it. The template literal
+<code>`...${saved}...`</code> builds a CSS attribute selector. On the
+results page, clicking a different audience also <strong>re-submits the
+form</strong> (<code>requestSubmit()</code>), so the same question is
+searched again for the new audience.</p>
+<h3 id="part-c-form-validation">Part C — form validation</h3>
+<div class="sourceCode" id="cb57"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>form<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">&quot;submit&quot;</span><span class="op">,</span> (e) <span class="kw">=&gt;</span> {</span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> q <span class="op">=</span> form<span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&#39;input[name=&quot;q&quot;]&#39;</span>)<span class="op">;</span></span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (q <span class="op">&amp;&amp;</span> <span class="op">!</span>q<span class="op">.</span><span class="at">value</span><span class="op">.</span><span class="fu">trim</span>()) {</span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>    e<span class="op">.</span><span class="fu">preventDefault</span>()<span class="op">;</span></span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>    q<span class="op">.</span><span class="fu">focus</span>()<span class="op">;</span></span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a>    q<span class="op">.</span><span class="fu">setCustomValidity</span>(<span class="st">&quot;Please enter a question.&quot;</span>)<span class="op">;</span></span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a>    q<span class="op">.</span><span class="fu">reportValidity</span>()<span class="op">;</span></span>
+<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> <span class="cf">if</span> (q) { q<span class="op">.</span><span class="fu">setCustomValidity</span>(<span class="st">&quot;&quot;</span>)<span class="op">;</span> }</span>
+<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
+<p><code>e.preventDefault()</code> cancels the navigation.
+<code>setCustomValidity</code> + <code>reportValidity()</code> shows the
+browser’s native speech-bubble error. Clearing the custom message
+afterwards is essential, or the field would stay invalid forever.</p>
+<h2 id="search.js-the-search-engine">5.3 <code>search.js</code> — the
+search engine</h2>
+<h3 id="constants-and-state">Constants and state</h3>
+<div class="sourceCode" id="cb58"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> params   <span class="op">=</span> <span class="kw">new</span> <span class="fu">URLSearchParams</span>(location<span class="op">.</span><span class="at">search</span>)<span class="op">;</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> query    <span class="op">=</span> (params<span class="op">.</span><span class="fu">get</span>(<span class="st">&quot;q&quot;</span>) <span class="op">||</span> <span class="st">&quot;&quot;</span>)<span class="op">.</span><span class="fu">trim</span>()<span class="op">;</span></span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> KNOWN_AUDIENCES <span class="op">=</span> <span class="bu">Object</span><span class="op">.</span><span class="fu">keys</span>(PERSONA_TYPES)<span class="op">;</span></span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> urlAudience   <span class="op">=</span> (params<span class="op">.</span><span class="fu">get</span>(<span class="st">&quot;audience&quot;</span>) <span class="op">||</span> <span class="st">&quot;&quot;</span>)<span class="op">.</span><span class="fu">toLowerCase</span>()<span class="op">;</span></span>
+<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> savedAudience <span class="op">=</span> localStorage<span class="op">.</span><span class="fu">getItem</span>(<span class="st">&quot;mos-audience&quot;</span>)<span class="op">;</span></span>
+<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> audience <span class="op">=</span> [urlAudience<span class="op">,</span> savedAudience<span class="op">,</span> <span class="st">&quot;educators&quot;</span>]<span class="op">.</span><span class="fu">find</span>((a) <span class="kw">=&gt;</span> KNOWN_AUDIENCES<span class="op">.</span><span class="fu">includes</span>(a))<span class="op">;</span></span>
+<span id="cb58-7"><a href="#cb58-7" aria-hidden="true" tabindex="-1"></a>localStorage<span class="op">.</span><span class="fu">setItem</span>(<span class="st">&quot;mos-audience&quot;</span><span class="op">,</span> audience)<span class="op">;</span></span></code></pre></div>
+<p><code>URLSearchParams</code> parses
+<code>?audience=...&amp;q=...</code> for you. The audience comes from
+the URL first, then the saved localStorage value, then “educators”, and
+it must be one of the three known personas (<code>.find()</code> returns
+the first candidate that passes <code>includes</code>). The chosen
+audience is saved back to localStorage, so the URL always wins over a
+stale memory. <em>(Earlier versions used <code>||</code> and accepted
+any string; combined with a results-page radio list that had no
+“Parents” button, an old “parents” choice silently stuck to new
+searches.)</em></p>
+<div class="sourceCode" id="cb59"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> PERSONA_TYPES <span class="op">=</span> {</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">students</span><span class="op">:</span>  [<span class="st">&quot;exhibit&quot;</span><span class="op">,</span> <span class="st">&quot;yes-unit&quot;</span><span class="op">,</span> <span class="st">&quot;yes-overview&quot;</span><span class="op">,</span> <span class="st">&quot;research-document&quot;</span>]<span class="op">,</span></span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">parents</span><span class="op">:</span>   [<span class="st">&quot;exhibit&quot;</span>]<span class="op">,</span></span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">educators</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span></span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> STUDENT_EXHIBIT_SLOTS <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
+<span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> STUDENT_PAPER_SLOTS   <span class="op">=</span> TOP_K <span class="op">-</span> STUDENT_EXHIBIT_SLOTS<span class="op">;</span></span></code></pre></div>
+<p>The persona filter: students see exhibits, YES units and research
+PDFs but not standards; parents see only exhibits; <code>null</code>
+means no filter. The <strong>student use case</strong> is “I have to
+write a paper on one of the exhibits”, so a query like “I need to write
+a paper on AI” must return the exhibit <em>and</em> sources to cite. If
+students were ranked in one pool, the top 6 could be all exhibits or all
+PDFs, so <code>STUDENT_EXHIBIT_SLOTS</code> reserves 3 slots for
+exhibits/YES material and the other 3 for research documents. PHP has
+the same table and the same 3 + 3 split in its keyword fallback (the
+type table is enforced a second time on the server).</p>
+<h3 id="safety-helpers">Safety helpers</h3>
+<div class="sourceCode" id="cb60"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">esc</span>(str) { <span class="cf">return</span> str<span class="op">.</span><span class="fu">replace</span>(<span class="ss">/&amp;/g</span><span class="op">,</span><span class="st">&quot;&amp;amp;&quot;</span>)<span class="op">.</span><span class="fu">replace</span>(<span class="ss">/&lt;/g</span><span class="op">,</span><span class="st">&quot;&amp;lt;&quot;</span>)<span class="op">.</span><span class="fu">replace</span>(<span class="op">/&gt;/</span>g<span class="op">,</span><span class="st">&quot;&amp;gt;&quot;</span>)<span class="op">.</span><span class="fu">replace</span>(<span class="ss">/&quot;/g</span><span class="op">,</span><span class="st">&quot;&amp;quot;&quot;</span>)<span class="op">;</span> }</span></code></pre></div>
+<p>Every piece of data that goes inside an HTML string passes through
+<code>esc()</code>. Without it, a document title containing
+<code>&lt;script&gt;</code> would run as code. This is called
+<strong>XSS (cross-site scripting)</strong> prevention.</p>
+<div class="sourceCode" id="cb61"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">mdToHtml</span>(text) {</span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">esc</span>(text)</span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">\*\*([^*]+)\*\*</span><span class="ss">/g</span><span class="op">,</span> <span class="st">&quot;&lt;strong&gt;$1&lt;/strong&gt;&quot;</span>)</span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">\*([^*]+)\*</span><span class="ss">/g</span><span class="op">,</span>     <span class="st">&quot;&lt;em&gt;$1&lt;/em&gt;&quot;</span>)<span class="op">;</span></span>
+<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>The order matters: <strong>escape first, then add tags</strong>. If
+you converted markdown first and escaped afterwards, the
+<code>&lt;strong&gt;</code> tags would be escaped too. The regexes turn
+<code>**bold**</code> and <code>*italic*</code> into real tags. This was
+added because the model sometimes replied with markdown asterisks, which
+showed as literal <code>**</code>. The server prompt now asks for plain
+prose, and this function is the safety net.</p>
+<h3 id="building-cards">Building cards</h3>
+<p><code>buildExhibitCard(r)</code> returns an HTML string using a
+<strong>template literal</strong> (back-ticks with
+<code>${...}</code>).</p>
+<ul>
+<li>For an <code>exhibit</code>, it works out the image path with
+<code>exhibitImgSrc(url)</code>: take the last segment of the exhibit’s
+mos.org URL (strip any <code>?query</code>/<code>#hash</code> and
+trailing slashes).
+<code>https://www.mos.org/visit/exhibits/exploring-ai-making-invisible-visible</code>
+→
+<code>images/exhibits/exploring-ai-making-invisible-visible.jpg</code>.
+<strong>This works because the photos were saved under the URL
+slug</strong> (a naming convention, not a lookup table). Exhibits
+without a photo fall back to the grey placeholder via
+<code>onerror</code>. <em>(An earlier version slugified the title
+instead, which matched only 6 of 18 photos; the URL slug matches all
+18.)</em></li>
+<li>The image has
+<code>onerror="this.closest('figure').innerHTML='&lt;div class=placeholder-img&gt;...&lt;/div&gt;'"</code>,
+so a missing photo is replaced by a grey placeholder instead of a
+broken-image icon. This is how exhibits without photos still look
+fine.</li>
+<li>For a YES unit or overview it builds the blue
+<code>.yes-media</code> panel with a badge (“YES Unit” or “YES
+Overview”) instead.</li>
+<li><code>target="_blank" rel="noopener"</code> opens external links in
+a new tab; <code>noopener</code> stops the new page from controlling the
+old one.</li>
+</ul>
+<p><code>buildDocCard(r)</code> builds the sidebar row: a “PDF” icon box
+for research documents (or an emoji from <code>typeIcon()</code> for
+other types), a linked title and a snippet.</p>
+<h3 id="renderdata"><code>render(data)</code></h3>
+<div class="sourceCode" id="cb62"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> exhibits <span class="op">=</span> results<span class="op">.</span><span class="fu">filter</span>((r) <span class="kw">=&gt;</span> r<span class="op">.</span><span class="at">type</span> <span class="op">===</span> <span class="st">&quot;exhibit&quot;</span> <span class="op">||</span> r<span class="op">.</span><span class="at">type</span> <span class="op">===</span> <span class="st">&quot;yes-unit&quot;</span>)<span class="op">;</span></span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> docs     <span class="op">=</span> results<span class="op">.</span><span class="fu">filter</span>((r) <span class="kw">=&gt;</span> <span class="op">!</span>exhibits<span class="op">.</span><span class="fu">includes</span>(r))<span class="op">;</span></span></code></pre></div>
+<p>Exhibits and YES units go in the main column; everything else
+(standards, overviews, research documents) goes in the sidebar.
+Then:</p>
+<ul>
+<li>the old static <code>&lt;article&gt;</code>s are removed
+(<code>querySelectorAll(...).forEach(el =&gt; el.remove())</code>);</li>
+<li>new cards are built; each string is turned into a DOM node via a
+throw-away <code>&lt;div&gt;</code> and <code>innerHTML</code>,
+collected into a <strong>DocumentFragment</strong>, and appended once.
+Appending a fragment causes a single page re-layout instead of one per
+card;</li>
+<li>if a group is empty, a friendly “No … results” message is
+added;</li>
+<li>the AI answer is placed in the paragraph with
+<code>innerHTML = mdToHtml(answer)</code>.</li>
+</ul>
+<h3 id="the-vector-maths">5.4 The vector maths</h3>
+<div class="sourceCode" id="cb63"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">dot</span>(a<span class="op">,</span> b) { <span class="kw">let</span> s <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> a<span class="op">.</span><span class="at">length</span><span class="op">;</span> i<span class="op">++</span>) s <span class="op">+=</span> a[i] <span class="op">*</span> b[i]<span class="op">;</span> <span class="cf">return</span> s<span class="op">;</span> }</span></code></pre></div>
+<p>Each text is turned into a point in 384-dimensional space, and texts
+with similar meaning end up pointing the same way. The <strong>cosine
+similarity</strong> of two vectors measures the angle between them. When
+both vectors have length 1 (which <code>normalize: true</code>
+guarantees), cosine similarity equals the <strong>dot product</strong>:
+multiply matching numbers and add them up. The result is between −1 and
+1; larger means more similar.</p>
+<div class="sourceCode" id="cb64"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">vectorSearch</span>(queryVec<span class="op">,</span> docs<span class="op">,</span> persona) {</span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> allowed <span class="op">=</span> PERSONA_TYPES[persona] <span class="op">||</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> ranked <span class="op">=</span> docs</span>
+<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">filter</span>((d) <span class="kw">=&gt;</span> allowed <span class="op">===</span> <span class="kw">null</span> <span class="op">||</span> allowed<span class="op">.</span><span class="fu">includes</span>(d<span class="op">.</span><span class="at">type</span>))</span>
+<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">map</span>((d) <span class="kw">=&gt;</span> ({ <span class="dt">doc</span><span class="op">:</span> d<span class="op">,</span> <span class="dt">score</span><span class="op">:</span> <span class="fu">dot</span>(queryVec<span class="op">,</span> d<span class="op">.</span><span class="at">embedding</span>) }))</span>
+<span id="cb64-6"><a href="#cb64-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span> b) <span class="kw">=&gt;</span> b<span class="op">.</span><span class="at">score</span> <span class="op">-</span> a<span class="op">.</span><span class="at">score</span>)<span class="op">;</span></span>
+<span id="cb64-7"><a href="#cb64-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-8"><a href="#cb64-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (persona <span class="op">!==</span> <span class="st">&quot;students&quot;</span>) <span class="cf">return</span> ranked<span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> TOP_K)<span class="op">;</span></span>
+<span id="cb64-9"><a href="#cb64-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-10"><a href="#cb64-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> papers   <span class="op">=</span> ranked<span class="op">.</span><span class="fu">filter</span>((r) <span class="kw">=&gt;</span> r<span class="op">.</span><span class="at">doc</span><span class="op">.</span><span class="at">type</span> <span class="op">===</span> <span class="st">&quot;research-document&quot;</span>)<span class="op">;</span></span>
+<span id="cb64-11"><a href="#cb64-11" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> exhibits <span class="op">=</span> ranked<span class="op">.</span><span class="fu">filter</span>((r) <span class="kw">=&gt;</span> r<span class="op">.</span><span class="at">doc</span><span class="op">.</span><span class="at">type</span> <span class="op">!==</span> <span class="st">&quot;research-document&quot;</span>)<span class="op">;</span></span>
+<span id="cb64-12"><a href="#cb64-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> [</span>
+<span id="cb64-13"><a href="#cb64-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">...</span>exhibits<span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> STUDENT_EXHIBIT_SLOTS)<span class="op">,</span></span>
+<span id="cb64-14"><a href="#cb64-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">...</span>papers<span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> STUDENT_PAPER_SLOTS)<span class="op">,</span></span>
+<span id="cb64-15"><a href="#cb64-15" aria-hidden="true" tabindex="-1"></a>  ]<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span> b) <span class="kw">=&gt;</span> b<span class="op">.</span><span class="at">score</span> <span class="op">-</span> a<span class="op">.</span><span class="at">score</span>)<span class="op">;</span></span>
+<span id="cb64-16"><a href="#cb64-16" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>A pipeline: <strong>filter</strong> by audience →
+<strong>map</strong> each document to a score → <strong>sort</strong>
+highest first → <strong>slice</strong> the top 6. Students get a
+variation: split the ranked list into exhibits and research papers, take
+the best 3 of each, then re-sort by score. 206 documents × 384 numbers
+is about 80,000 multiplications, which is trivial for a browser.</p>
+<p><strong>Why this beats keyword search:</strong> a search for
+“earthquake proof buildings for kids” returns “Engineering
+Earthquake-Resistant Buildings” even though “proof” and “resistant” are
+different words. The model learned during training that they mean
+similar things. That is what “semantic” means.</p>
+<h3 id="runsearch-the-main-flow">5.5 <code>runSearch()</code> — the main
+flow</h3>
+<div class="sourceCode" id="cb65"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>[indexDocs<span class="op">,</span> lib] <span class="op">=</span> <span class="cf">await</span> <span class="bu">Promise</span><span class="op">.</span><span class="fu">all</span>([</span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fetch</span>(INDEX_URL)<span class="op">.</span><span class="fu">then</span>((r) <span class="kw">=&gt;</span> { <span class="cf">if</span> (<span class="op">!</span>r<span class="op">.</span><span class="at">ok</span>) <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="op">...</span>)<span class="op">;</span> <span class="cf">return</span> r<span class="op">.</span><span class="fu">json</span>()<span class="op">;</span> })<span class="op">,</span></span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a>  <span class="im">import</span>(TRANSFORMERS_URL)<span class="op">,</span></span>
+<span id="cb65-4"><a href="#cb65-4" aria-hidden="true" tabindex="-1"></a>])<span class="op">;</span></span></code></pre></div>
+<ul>
+<li><code>async</code> / <code>await</code> lets asynchronous code read
+top-to-bottom. <code>await</code> pauses <em>this function</em> (not the
+whole page) until a Promise resolves.</li>
+<li><code>Promise.all([a, b])</code> runs both jobs <strong>at the same
+time</strong> and waits for both. Downloading the 2.4 MB index and the
+Transformers.js library in parallel saves time.</li>
+<li><code>import(url)</code> is a <strong>dynamic import</strong>: it
+loads a JavaScript module from a URL at runtime. That is how the library
+comes from the jsDelivr CDN without a build step. It works in a plain
+(non-module) script.</li>
+<li><code>fetch(...).then(...)</code> is the older Promise style;
+<code>await</code> is the newer one. Both appear in this file.</li>
+<li><code>lib.env.allowLocalModels = false;</code> tells the library to
+download the model from Hugging Face instead of looking on the local
+disk.</li>
+</ul>
+<div class="sourceCode" id="cb66"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>embedder <span class="op">=</span> <span class="cf">await</span> lib<span class="op">.</span><span class="fu">pipeline</span>(<span class="st">&quot;feature-extraction&quot;</span><span class="op">,</span> MODEL<span class="op">,</span> { <span class="dt">progress_callback</span><span class="op">:</span> <span class="op">...</span> })<span class="op">;</span></span></code></pre></div>
+<p>Downloads and starts <code>Xenova/all-MiniLM-L6-v2</code> (about 23
+MB, runs on WebAssembly). <code>progress_callback</code> updates the
+status text (“Loading model: model.onnx 42%”). After the first visit the
+browser may serve it from cache, but see Part 9, item 8.</p>
+<div class="sourceCode" id="cb67"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> output <span class="op">=</span> <span class="cf">await</span> <span class="fu">embedder</span>(query<span class="op">,</span> { <span class="dt">pooling</span><span class="op">:</span> <span class="st">&quot;mean&quot;</span><span class="op">,</span> <span class="dt">normalize</span><span class="op">:</span> <span class="kw">true</span> })<span class="op">;</span></span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> queryVec <span class="op">=</span> <span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>(output<span class="op">.</span><span class="at">data</span>)<span class="op">;</span></span></code></pre></div>
+<p><strong>Critical detail:</strong> the browser must use
+<em>exactly</em> the same settings (mean pooling, normalised) as the
+Node script that built <code>index.json</code>. If they differed, the
+numbers would not be comparable. I checked that vectors built in Node
+and in the browser match with a similarity of 1.0000.</p>
+<div class="sourceCode" id="cb68"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>body<span class="op">:</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>({ query<span class="op">,</span> <span class="dt">persona</span><span class="op">:</span> audience<span class="op">,</span> doc_ids })<span class="op">,</span></span></code></pre></div>
+<p>Only the <em>IDs</em> of the top 6 documents are sent, not the whole
+documents or vectors. The server already has the data.</p>
+<h3 id="fallbacks-graceful-degradation">5.6 Fallbacks (graceful
+degradation)</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>If this fails</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fetching <code>index.json</code> or the library (network, CDN
+blocked)</td>
+<td><code>serverFallback()</code>: POST just
+<code>{query, persona}</code>; PHP does keyword search and the AI
+answer</td>
+</tr>
+<tr>
+<td>Loading the model</td>
+<td>Same: <code>serverFallback()</code></td>
+</tr>
+<tr>
+<td>The POST to <code>ask.php</code> (server down, key missing)</td>
+<td>Shows the six vector results with the message “(AI answer
+unavailable — showing search results only)”</td>
+</tr>
+<tr>
+<td><code>serverFallback()</code> also fails</td>
+<td><code>renderError("Search failed: ...")</code></td>
+</tr>
+<tr>
+<td>Empty query</td>
+<td>“No query provided” message</td>
+</tr>
+</tbody>
+</table>
+<p>A site that has several independent ways to produce <em>some</em>
+answer is more robust than a site with one perfect path.</p>
+<h2 id="scope-note">5.7 Scope note</h2>
+<p><code>search.js</code> is a classic script, so every top-level
+<code>const</code> and <code>function</code> is global. That is
+acceptable for a one-page-per-script site but would collide if two
+scripts used the same name. Wrapping it in an IIFE like
+<code>carousel.js</code>, or converting to an ES module, would fix
+that.</p>
+<h1 id="part-6-the-server-ask.php">Part 6 — The server:
+<code>ask.php</code></h1>
+<h2 id="the-request-in-one-picture">6.1 The request in one picture</h2>
+<pre><code>POST ask.php   { &quot;query&quot;: &quot;...&quot;, &quot;persona&quot;: &quot;educators&quot;, &quot;doc_ids&quot;: [&quot;exh-004&quot;, ...] }
+  -&gt; checks the request, loads the key and index, picks documents, asks Claude
+  &lt;- { &quot;answer&quot;: &quot;...&quot;, &quot;persona&quot;: &quot;...&quot;, &quot;results&quot;: [ {id,title,category,type,url,score,snippet} x6 ] }</code></pre>
+<h2 id="section-by-section">6.2 Section by section</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Section</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Headers</strong></td>
+<td><code>Content-Type: application/json</code> tells the browser what
+is coming. <code>Access-Control-Allow-*</code> are CORS headers; an
+<code>OPTIONS</code> pre-flight request is answered with 204 and no
+body.</td>
+</tr>
+<tr>
+<td><strong>Config</strong></td>
+<td><code>define()</code> constants for the key path, index path, model
+name, <code>TOP_K = 6</code> and <code>MAX_TOKENS = 350</code>.
+<code>MAX_TOKENS</code> caps the length (and cost) of the answer.</td>
+</tr>
+<tr>
+<td><strong><code>PERSONA_TYPES</code></strong></td>
+<td>Same table as JavaScript. The server re-checks it, so a tampered
+browser cannot request types it should not see.</td>
+</tr>
+<tr>
+<td><strong><code>json_error()</code></strong></td>
+<td>Sends an HTTP status code and a JSON error, then
+<code>exit</code>s.</td>
+</tr>
+<tr>
+<td><strong>Parse request</strong></td>
+<td><code>file_get_contents('php://input')</code> reads the raw POST
+body. PHP’s normal <code>$_POST</code> is empty for JSON requests, so
+you read the raw stream and <code>json_decode</code> it. <code>??</code>
+is the null-coalescing operator: “use this, or the default if missing”.
+An unknown persona silently becomes <code>educators</code>.</td>
+</tr>
+<tr>
+<td><strong>Load key</strong></td>
+<td>Reads <code>/users/c/colek/.anthropic_key</code> (one level
+<em>above</em> the web folder, so it cannot be downloaded by URL), trims
+it, and checks that it starts with <code>sk-</code>.</td>
+</tr>
+<tr>
+<td><strong>Load index</strong></td>
+<td><code>json_decode(..., true)</code> turns the JSON file into PHP
+arrays.</td>
+</tr>
+<tr>
+<td><strong>Retrieval</strong></td>
+<td>Two modes (below).</td>
+</tr>
+<tr>
+<td><strong>Context</strong></td>
+<td>Builds a numbered text block: type, title, category, the first 400
+characters of text (700 for exhibits, so their closing “Matched YES
+learning activity” line is never cut off), and the link.</td>
+</tr>
+<tr>
+<td><strong>System prompt</strong></td>
+<td>A PHP heredoc (<code>&lt;&lt;&lt;SYSTEM ... SYSTEM</code>), which is
+a multi-line string. It tells Claude to answer in 2–4 sentences, cite
+only the given titles, end with one suggestion, never invent resources,
+and use plain prose with no markdown. It also says that an exhibit’s
+“Matched YES learning activity” is a direct curriculum link, so a
+Parents search for earthquakes recommends Engineering Design Workshop
+(matched to <em>Engineering Earthquake-Resistant Buildings</em>) instead
+of answering “no match”.</td>
+</tr>
+<tr>
+<td><strong>Claude call</strong></td>
+<td>cURL: POST JSON to
+<code>https://api.anthropic.com/v1/messages</code> with headers
+<code>x-api-key</code> and <code>anthropic-version</code>. SSL
+verification is on. 30-second timeout.</td>
+</tr>
+<tr>
+<td><strong>Response</strong></td>
+<td>If cURL or HTTP failed, a readable placeholder answer is used.
+Otherwise it reads <code>content[0].text</code>. The results array is
+rebuilt with only the fields the browser needs, plus a 200-character
+<code>snippet</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-two-retrieval-modes">6.3 The two retrieval modes</h2>
+<p><strong>Hybrid mode</strong> (when <code>doc_ids</code> is
+present):</p>
+<div class="sourceCode" id="cb70"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="cf">foreach</span> (<span class="fu">array_slice</span>(<span class="va">$doc_ids</span><span class="ot">,</span> <span class="dv">0</span><span class="ot">,</span> <span class="cn">TOP_K</span> <span class="op">*</span> <span class="dv">2</span>) <span class="kw">as</span> <span class="va">$id</span>) {</span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="op">!</span><span class="fu">preg_match</span>(<span class="st">&#39;/^(yes|exh|ste|doc)-\d{3}$/&#39;</span><span class="ot">,</span> <span class="va">$id</span>)) <span class="cf">continue</span><span class="ot">;</span></span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="op">!</span><span class="kw">isset</span>(<span class="va">$id_map</span>[<span class="va">$id</span>])) <span class="cf">continue</span><span class="ot">;</span></span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="va">$allowed</span> <span class="op">!==</span> <span class="kw">null</span> <span class="op">&amp;&amp;</span> <span class="op">!</span><span class="fu">in_array</span>(<span class="va">$doc</span>[<span class="st">&#39;type&#39;</span>]<span class="ot">,</span> <span class="va">$allowed</span><span class="ot">,</span> <span class="kw">true</span>)) <span class="cf">continue</span><span class="ot">;</span></span>
+<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">$top</span>[] <span class="op">=</span> [<span class="st">&#39;doc&#39;</span> =&gt; <span class="va">$doc</span><span class="ot">,</span> <span class="st">&#39;score&#39;</span> =&gt; <span class="fl">1.0</span>]<span class="ot">;</span></span>
+<span id="cb70-6"><a href="#cb70-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">count</span>(<span class="va">$top</span>) <span class="op">&gt;=</span> <span class="cn">TOP_K</span>) <span class="cf">break</span><span class="ot">;</span></span>
+<span id="cb70-7"><a href="#cb70-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Treat anything from the browser as untrusted: take at most 12 IDs,
+require each to match a strict pattern, exist in the index, and be an
+allowed type. The browser’s ranking order is kept. The score is a
+placeholder <code>1.0</code> because PHP did not compute it.</p>
+<p><strong>Keyword fallback</strong> (no <code>doc_ids</code>):</p>
+<ul>
+<li>Split the query into words, lower-case.</li>
+<li>For each allowed document, count how many query words longer than 2
+letters appear in its title, category and text
+(<code>str_contains</code>).</li>
+<li>Score = hits ÷ number of terms; sort high to low (<code>usort</code>
+with an arrow function and the spaceship operator
+<code>&lt;=&gt;</code>); keep the top 6.</li>
+<li>If nothing matched at all, return the first 6 allowed documents so
+the page is never empty.</li>
+</ul>
+<p>This is crude: “building” will not match “buildings” semantically,
+only by substring. That is why the vector path is the primary one.</p>
+<h2 id="why-a-server-step-at-all">6.4 Why a server step at all?</h2>
+<ul>
+<li><strong>Secrecy:</strong> a key in JavaScript is visible to anyone
+using View Source. A key in a PHP file that is never output stays on the
+server.</li>
+<li><strong>RAG (retrieval-augmented generation):</strong> the model is
+<em>only</em> shown six retrieved documents and told to use only those.
+It cannot cite a resource that is not in the index, which sharply
+reduces made-up answers.</li>
+<li><strong>Cost:</strong> Claude Haiku 4.5 costs a fraction of a cent
+per search (roughly $0.0003).</li>
+</ul>
+<h2 id="deployment-facts-you-may-be-asked-about">6.5 Deployment facts
+you may be asked about</h2>
+<ul>
+<li>Simmons serves plain HTTP only from this network, and runs Apache
+with PHP 8.4. There is no Node.</li>
+<li>Apache’s <code>$_SERVER['HOME']</code> is
+<code>/usr/share/httpd</code>, not your home folder, so the key path is
+hard-coded.</li>
+<li>The key file needed <code>chmod 604</code> so that the Apache user
+could read it (see Part 9, item 6).</li>
+<li>The index is read from <code>__DIR__ . '/data/index.json'</code>,
+meaning “the data folder next to this script”.</li>
+</ul>
+<h1 id="part-7-following-one-search-end-to-end">Part 7 — Following one
+search end to end</h1>
+<p>Query: <strong>“earthquake proof buildings for kids”</strong>,
+audience <strong>students</strong>.</p>
+<ol type="1">
+<li>On the home page the student radio is saved into
+<code>localStorage</code> (carousel.js, Part B). The form submits
+(carousel.js checks the box is not empty) to
+<code>search-results.html?audience=students&amp;q=earthquake+proof+buildings+for+kids</code>.</li>
+<li><code>search-results.html</code> loads, carousel.js restores the
+radio, and search.js runs. <code>query</code> and <code>audience</code>
+come from the URL. Both text inputs are filled with the query.</li>
+<li>The status line reads “⏳ Loading search index…”.
+<code>Promise.all</code> fetches <code>index.json</code> and imports
+Transformers.js in parallel.</li>
+<li>The model loads, with progress shown. The query is embedded to 384
+numbers.</li>
+<li><code>vectorSearch</code> keeps only <code>exhibit</code>,
+<code>yes-unit</code>, <code>yes-overview</code> and
+<code>research-document</code> documents (students), scores them, and
+keeps the best 3 exhibit/YES items plus the best 3 research papers. The
+first is “Engineering Earthquake-Resistant Buildings”.</li>
+<li>The six IDs go to <code>ask.php</code>. PHP validates them, builds
+the context text, and calls Claude with the persona “students”.</li>
+<li>Claude returns 2–4 sentences. PHP returns JSON.</li>
+<li><code>render()</code> removes the placeholders, shows the answer,
+builds the cards (blue YES cards for units, photo cards for exhibits)
+and the sidebar.</li>
+</ol>
+<h1 id="part-8-design-decisions-and-trade-offs">Part 8 — Design
+decisions and trade-offs</h1>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Reason</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser-side embeddings</td>
+<td>Simmons has no Node</td>
+<td>First visit downloads about 23 MB model and 2.4 MB index</td>
+</tr>
+<tr>
+<td>Server-side Claude call</td>
+<td>Keeps the key secret</td>
+<td>Needs PHP, and spending is tied to your account</td>
+</tr>
+<tr>
+<td>Index built offline</td>
+<td>Fast, repeatable</td>
+<td>Must be rebuilt when documents change</td>
+</tr>
+<tr>
+<td>Pure CSS carousel and dropdowns</td>
+<td>No libraries; fast; accessible</td>
+<td>Dots are approximate (6 dots for 26 cards)</td>
+</tr>
+<tr>
+<td>Colours as CSS variables</td>
+<td>One-place palette changes</td>
+<td>Validator warnings</td>
+</tr>
+<tr>
+<td>Persona filter in both JS and PHP</td>
+<td>Defence in depth</td>
+<td>Two copies to keep in sync</td>
+</tr>
+<tr>
+<td>Static placeholder content kept in the HTML</td>
+<td>Matches the wireframe; works without JS</td>
+<td>Placeholders show briefly before results load</td>
+</tr>
+<tr>
+<td>Replace 78 dead links</td>
+<td>Every search result opens</td>
+<td>The links differ from the spreadsheet’s originals</td>
+</tr>
+<tr>
+<td>Desktop-first media queries</td>
+<td>Wireframes were designed for desktop</td>
+<td>Mobile styles are overrides, which is more CSS than
+mobile-first</td>
+</tr>
+</tbody>
+</table>
+<h1 id="part-9-known-issues-and-honest-caveats">Part 9 — Known issues
+and honest caveats</h1>
+<p>I found these while reading the code for this guide. None stops the
+site from working, but you should know about them before you are asked
+about them.</p>
+<ol type="1">
+<li><strong>CSS selector typo.</strong> In the 600 px block,
+<code>.ask-llm.compact .fieldset { flex-direction: column; }</code>
+targets a class named <code>fieldset</code>, but the element is a
+<code>&lt;fieldset&gt;</code> tag. It should be
+<code>.ask-llm.compact fieldset</code>. The radios on the results page
+still stack because the earlier rule <code>.ask-llm fieldset</code>
+already does it, so you do not see the effect.</li>
+<li><strong><del>“Caretakers” does not match a persona</del>
+(fixed).</strong> The results-page wireframe labels the third radio
+“Caretakers”, but the home-page wireframe (the reference) and the nav
+say “Parents”. The first build used <code>caretakers</code> with no
+Parents radio, so a <code>?audience=parents</code> URL left every radio
+unchecked, and the next search sent no audience and silently reused the
+saved “parents”. Now the results page offers Students / Parents /
+Educators like the home page, the URL audience wins over the saved one,
+unknown values become educators, and clicking a radio re-runs the
+search.</li>
+<li><strong>First carousel dot is always purple.</strong> The rule
+<code>.dots span:first-child</code> colours it unconditionally, so after
+scrolling it stays purple alongside the active dot.</li>
+<li><strong>YES cards on a phone.</strong>
+<code>figure { order: -1 }</code> puts photos above text, but YES cards
+use a <code>div</code>, not a <code>figure</code>, so their blue panel
+stays below the text. It still looks acceptable.</li>
+<li><strong>Stale comments in <code>ask.php</code>.</strong> The header
+says the key is in <code>~/.anthropic_key</code> and the index in
+<code>../data/index.json</code>, and that it accepts only
+<code>query</code> and <code>persona</code>. In reality the key is at
+<code>/users/c/colek/.anthropic_key</code>, the index is
+<code>data/index.json</code>, and it also accepts
+<code>doc_ids</code>.</li>
+<li><strong>The key file is readable by other accounts.</strong>
+<code>chmod 604</code> means the owner can read/write and <em>everyone
+else can read</em>. On a shared university server another user could in
+principle read it. It was needed to let Apache read the file. Keep the
+Anthropic spending cap low (a few dollars) and delete or rotate the key
+after the course.</li>
+<li><strong><code>ask.php</code> can be called by anyone.</strong>
+<code>Access-Control-Allow-Origin: *</code> and no rate limiting mean
+someone who finds the URL could run up your Claude usage. The
+<code>MAX_TOKENS</code> cap and a spending limit are the only
+protection. A production site would add rate limiting and restrict the
+allowed origin.</li>
+<li><strong>The model is not “kept loaded” between searches.</strong>
+Each search is a full page load, so the model is re-initialised every
+time. Whether it must be <em>re-downloaded</em> depends on browser
+caching, and the Cache Storage API that Transformers.js relies on needs
+a secure context (HTTPS or localhost). The site is served over plain
+HTTP, so caching may not work. I have not measured this. Using HTTPS if
+Simmons allows it, or turning the results into a single page that does
+not reload, would keep the model in memory.</li>
+<li><strong><code>ask.php</code> parses the whole 2.4 MB index per
+request,</strong> including the vectors it does not use. A slimmer copy
+without embeddings would be faster.</li>
+<li><strong><code>search.js</code> has global variables</strong>
+(Section 5.7).</li>
+<li><strong>Exhibit images depend on a naming convention.</strong> If an
+exhibit’s mos.org URL changes, its image will silently fall back to the
+grey placeholder. (Fixed once already: the code originally slugified the
+<em>title</em>, which matched only 6 of 18 photos; it now uses the URL
+slug.)</li>
+<li><strong><code>&lt;legend class="visually-hidden" hidden&gt;</code>.</strong>
+The <code>hidden</code> attribute is display:none, so the legend is
+hidden from screen readers too, making the <code>visually-hidden</code>
+class pointless. Removing <code>hidden</code> (and keeping the class)
+would name the radio group for assistive technology.</li>
+<li><strong>Placeholder content is visible to visitors without
+JavaScript</strong> (the lorem ipsum cards).</li>
+<li><strong>Hybrid-mode score is always 1.0</strong> in the PHP
+response. The real score exists only in the browser.</li>
+<li><strong>Documentation drift.</strong> <code>DOCUMENTATION.md</code>
+still describes the pages as having “no JavaScript yet” and lists 260
+documents. This guide supersedes it.</li>
+</ol>
+<h1 id="part-10-concept-glossary">Part 10 — Concept glossary</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Semantic search</strong></td>
+<td>Finding by meaning, not by matching words</td>
+</tr>
+<tr>
+<td><strong>Embedding</strong></td>
+<td>A list of numbers (here 384) representing the meaning of a text</td>
+</tr>
+<tr>
+<td><strong>MiniLM (all-MiniLM-L6-v2)</strong></td>
+<td>A small sentence-embedding model</td>
+</tr>
+<tr>
+<td><strong>Transformers.js</strong></td>
+<td>A library that runs such models in the browser</td>
+</tr>
+<tr>
+<td><strong>Cosine similarity / dot product</strong></td>
+<td>The score for how close two embeddings are</td>
+</tr>
+<tr>
+<td><strong>RAG</strong></td>
+<td>Retrieval-augmented generation: retrieve relevant documents, then
+have an LLM answer using only those</td>
+</tr>
+<tr>
+<td><strong>LLM</strong></td>
+<td>Large language model; here Claude Haiku 4.5</td>
+</tr>
+<tr>
+<td><strong>Persona</strong></td>
+<td>The audience (student, parent, educator) that decides what is
+shown</td>
+</tr>
+<tr>
+<td><strong>CDN</strong></td>
+<td>Content delivery network; a public server that hosts libraries
+(jsDelivr)</td>
+</tr>
+<tr>
+<td><strong>CORS</strong></td>
+<td>Browser rules about which origins may call a server</td>
+</tr>
+<tr>
+<td><strong>XSS</strong></td>
+<td>Injecting script into a page; prevented by escaping</td>
+</tr>
+<tr>
+<td><strong>IIFE</strong></td>
+<td>Function that runs immediately and keeps its variables private</td>
+</tr>
+<tr>
+<td><strong>Promise / async / await</strong></td>
+<td>Tools for code that waits for something (network, files)</td>
+</tr>
+<tr>
+<td><strong>Flexbox / Grid</strong></td>
+<td>One-dimensional and two-dimensional CSS layout systems</td>
+</tr>
+<tr>
+<td><strong>Media query</strong></td>
+<td>A CSS rule that applies only at certain screen sizes</td>
+</tr>
+<tr>
+<td><strong>Viewport meta tag</strong></td>
+<td>Tells phones to use the real screen width</td>
+</tr>
+<tr>
+<td><strong>Semantic HTML</strong></td>
+<td>Elements chosen for meaning (<code>article</code>, <code>nav</code>)
+rather than looks</td>
+</tr>
+<tr>
+<td><strong>Graceful degradation</strong></td>
+<td>Still providing a useful result when part of the system fails</td>
+</tr>
+</tbody>
+</table>
+<h1 id="part-11-self-test-questions">Part 11 — Self-test questions</h1>
+<ol type="1">
+<li>Why does the search run in the browser, while the AI answer is made
+on the server?</li>
+<li>What would break if the browser used <code>normalize: false</code>
+but the index was built with <code>normalize: true</code>?</li>
+<li>Why must <code>esc()</code> run before the markdown-to-HTML
+replacements?</li>
+<li>What does <code>Promise.all</code> buy you in
+<code>runSearch()</code>?</li>
+<li>What is the difference between <code>display: none</code> and the
+<code>.visually-hidden</code> class?</li>
+<li>How does the CSS-only dropdown work on both hover and keyboard
+focus?</li>
+<li>Why is <code>max-width: 600px</code> placed <em>after</em> the base
+rules in <code>layout.css</code>?</li>
+<li>What do <code>scroll-snap-type</code> and
+<code>flex: 0 0 min(300px, 70%)</code> do on the carousel?</li>
+<li>Why does the viewport meta tag matter?</li>
+<li>What attack does the <code>/^(yes|exh|ste|doc)-\d{3}$/</code> check
+help prevent, and why is the persona filter repeated in PHP?</li>
+<li>What happens if the Transformers.js CDN is unreachable?</li>
+<li>Name two reasons an exhibit card might show a grey placeholder
+instead of a photo.</li>
+<li>Which parts of the navigation are generated, and how do you
+regenerate them?</li>
+<li>Why does a query about a <em>standard</em> sometimes return an
+<em>exhibit</em>?</li>
+</ol>
+<p><strong>Short answers.</strong> (1) Simmons has no Node, so the
+browser runs the model; PHP keeps the API key secret. (2) Dot product
+would no longer equal cosine similarity, so rankings would be skewed by
+vector length. (3) Otherwise the generated tags would be escaped and
+shown as text. (4) Downloads the index and library at the same time. (5)
+The first removes the element from layout and from screen readers; the
+second hides it visually only. (6) <code>li:hover &gt; .sub</code> and
+<code>li:focus-within &gt; .sub</code> both set
+<code>display: block</code>. (7) Equal specificity resolves in favour of
+later rules. (8) Cards click into position as you scroll, and each card
+is the smaller of 300 px or 70% of the width. (9) Without it phones
+render at about 980 px wide and shrink the page. (10) Tampered IDs; the
+browser is not trusted. (11) <code>serverFallback()</code> runs keyword
+search on the server. (12) No image file named after the URL’s last
+segment, or it failed to load (<code>onerror</code>). (13) The
+navigation between the NAV markers; run
+<code>python3 scripts/build_nav.py</code>. (14) The exhibit’s embedded
+text lists its matched standard and YES activity.</p>
+</body>
+</html>

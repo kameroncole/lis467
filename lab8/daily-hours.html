@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Lab 8: DOM, PHP form handler, red devil</title></head>
+<body>
+<script>
+let hours = [
+    "Monday: 9a - 9p",
+    "Tuesday: 9a - 9p",
+    "Wednesday: 9a - 9p",
+    "Thursday: 9a - 9p",
+    "Friday: 9a - 5p",
+    "Saturday: 9a - 5p",
+    "Sunday: closed"
+];
+function dailyHours(hours) {
+    for (let i = 0; i < hours.length; i++) {
+        let parts = hours[i].split(": ");
+        if (parts[1] === "closed") {
+            document.write("On " + parts[0] + " we are closed<br>");
+            continue;
+        }
+        document.write("On " + parts[0] + " we are open " + parts[1] + "<br>");
+    }
+}
+
+dailyHours(hours);
+</script>
+</body>
+</html>

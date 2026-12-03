@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS3 Lab</title>
+  <link rel="stylesheet" href="css3.css">
+</head>
+<body>
+  <h1>CSS3 Lab</h1>
+
+  <section class="board">
+    <h2>Sort the cards</h2>
+    <p>Drag each card into the category it belongs to. Drop a card on another card to place it before that one.</p>
+    <ul class="cards pool dropzone" aria-label="Unsorted cards">
+      <li draggable="true">Official state dog of South Carolina</li>
+      <li draggable="true">Official state cat of Maine</li>
+      <li draggable="true">Usually 25 to 40 pounds</li>
+      <li draggable="true">Often 13 to 18 pounds</li>
+      <li draggable="true">Friendly and sociable</li>
+      <li draggable="true">Needs regular grooming</li>
+      <li draggable="true">Bred to flush game birds</li>
+      <li draggable="true">Tufted ears and bushy tail</li>
+      <li draggable="true">Gets along with active families</li>
+    </ul>
+    <div class="boxes">
+      <div class="box">
+        <h3>Boykin</h3>
+        <ul class="cards dropzone" aria-label="Boykin cards"></ul>
+      </div>
+      <div class="box">
+        <h3>Maine Coon</h3>
+        <ul class="cards dropzone" aria-label="Maine Coon cards"></ul>
+      </div>
+      <div class="box">
+        <h3>Commonalities</h3>
+        <ul class="cards dropzone" aria-label="Commonalities cards"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="float-layout">
+    <img class="left-column" src="images/boykin-spaniel.jpg" alt="Close-up portrait of a chocolate-brown Boykin Spaniel">
+    <h2>Boykin Spaniels</h2>
+    <p>The Boykin Spaniel is the official state dog of South Carolina. The breed began in the early 1900s near Camden, where a stray spaniel was adopted by Alexander White and later trained by his friend Whit Boykin to flush wild turkeys and ducks in the Wateree River swamps.</p>
+    <p>Boykins are compact, usually 25 to 40 pounds, with a wavy, liver-brown coat and amber eyes. They were bred to fit in a small boat, which is why they are sturdy but not large.</p>
+    <p>Friendly, eager to please and energetic, they do well with active families. They need daily exercise, regular brushing to keep the coat free of burrs and tangles, and most of them love to swim.</p>
+  </section>
+
+  <section class="float-layout">
+    <img class="right-column" src="images/maine-coon.jpg" alt="Black tabby Maine Coon cat with its mouth open mid-meow">
+    <h2>Maine Coon Cats</h2>
+    <p>The Maine Coon is one of the largest domestic cat breeds. It is native to the state of Maine, where it is the official state cat, and it is thought to have developed from long-haired cats that lived on farms and ships in the northeastern United States.</p>
+    <p>Adult males often weigh 13 to 18 pounds. Recognizable features include tufted ears, a long bushy tail, a rectangular body and a shaggy, water-resistant coat that is thicker around the neck and belly.</p>
+    <p>Despite their size, Maine Coons are known as gentle giants. They are sociable and playful, they chirp and trill rather than meow loudly, and they need regular grooming to prevent mats in their long fur.</p>
+    <p><small>Photo: "Maine Coon Meowing" by Nortlio, <a href="https://commons.wikimedia.org/wiki/File:Maine_Coon_Meowing.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</small></p>
+  </section>
+  <script src="sort.js"></script>
+</body>
+</html>

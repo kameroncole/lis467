@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//LIS467 Additional Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+SUMMARY:Week 6 - Kameron Cole - Forum moderation
+DTSTART;VALUE=DATE:20261019
+DTEND;VALUE=DATE:20261026
+DESCRIPTION:Daily forum moderation for the entire week (Week 6).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Week 8 - Kameron Cole - Vector Search & Semantic Indexing in Full-Stack Apps
+DTSTART;VALUE=DATE:20261102
+DTEND;VALUE=DATE:20261109
+DESCRIPTION:Presentation / workshop topic: Vector Search & Semantic Indexing in Full-Stack Apps (all week).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Relevant materials due: Vector Search & Semantic Indexing
+DTSTART;TZID=America/New_York:20261101T235900
+DTEND;TZID=America/New_York:20261102T000000
+DESCRIPTION:Due: Day 7 of Week 7 at 11:59 PM EDT. Submit relevant materials (slides/exercises + VoiceThread/video link).
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

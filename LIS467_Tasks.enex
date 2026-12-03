@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE en-export SYSTEM "http://xml.evernote.com/pub/evernote-export3.dtd">
+<en-export export-date="20200914T000000Z" application="Evernote" version="10.0">
+  <note>
+    <title>LIS467 - Course Schedule &amp; Task Deadlines</title>
+    <content>
+      <![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+      <!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/en-note.dtd">
+      <en-note>
+        <h2>LIS467 Master Schedule &amp; Deadlines</h2>
+
+        <div><h3>Week 1 (Sep 14 - Sep 20)</h3></div>
+        <div>Overview, Client/Server, HTTP, Internet/WWW History</div>
+        <div><en-todo checked="false"/> Attend Live Session (Sep 14, 6:00 - 7:15pm ET)</div>
+        <div><en-todo checked="false"/> Complete Skills Survey</div>
+        <div><en-todo checked="false"/> Brainstorm possible sites</div>
+        <div><en-todo checked="false"/> Review Assignment 1 prompt (Project Plan &amp; Needs Assessment)</div>
+        <div><en-todo checked="false"/> Review Workshop / Demo / Presentation guidelines</div>
+        <br/>
+
+        <div><h3>Week 2 (Sep 21 - Sep 27)</h3></div>
+        <div>Site Design, Responsiveness, Proj Mgmt</div>
+        <div><en-todo checked="false"/> Review Assignment 4 prompt (Final Website &amp; Usability Evaluation)</div>
+        <div><en-todo checked="false"/> Work on Assignment 1</div>
+        <br/>
+
+        <div><h3>Week 3 (Sep 28 - Oct 04)</h3></div>
+        <div>Audience, Design, Web Dev Tools, HTML5</div>
+        <div><en-todo checked="false"/> Review Assignment 2 prompt (Wireframe &amp; Mood Board)</div>
+        <div><en-todo checked="false"/> Finalize Assignment 1</div>
+        <br/>
+
+        <div><h3>Week 4 (Oct 05 - Oct 11)</h3></div>
+        <div>Info Architecture, Test/Prod Sites, CSS3, Bootstrap</div>
+        <div><en-todo checked="false"/> <strong>DEADLINE: Assignment 1 due Day 1 (Oct 5)</strong></div>
+        <div><en-todo checked="false"/> Review Assignment 3 prompt (HTML + CSS / Responsive Design + JS)</div>
+        <br/>
+
+        <div><h3>Week 5 (Oct 12 - Oct 18)</h3></div>
+        <div>Usability, Look &amp; Feel, CSS3 Positioning</div>
+        <div><en-todo checked="false"/> Work on Assignment 2 (Wireframe &amp; Mood Board)</div>
+        <div><em>Note: Oct 12 Indigenous Peoples' Day</em></div>
+        <br/>
+
+        <div><h3>Week 6 (Oct 19 - Oct 25)</h3></div>
+        <div>Responsive Web Design, Media Queries, CSS Flexbox</div>
+        <div><en-todo checked="false"/> Finalize Assignment 2</div>
+        <br/>
+
+        <div><h3>Week 7 (Oct 26 - Nov 01)</h3></div>
+        <div>Developing Content, Animation, JS Programming, CSS Grid</div>
+        <div><en-todo checked="false"/> <strong>DEADLINE: Assignment 2 due Day 1 (Oct 26)</strong></div>
+        <div><en-todo checked="false"/> Complete Formative Course Evaluation</div>
+        <br/>
+
+        <div><h3>Week 8 (Nov 02 - Nov 08)</h3></div>
+        <div>JavaScript HTML DOM, Visual Interface, CMS</div>
+        <div><en-todo checked="false"/> Attend Live Session (Nov 2, 6:00 - 7:15pm ET)</div>
+        <div><en-todo checked="false"/> Work on Assignment 3</div>
+        <br/>
+
+        <div><h3>Week 9 (Nov 09 - Nov 15)</h3></div>
+        <div>JavaScript vs jQuery, Web APIs, Color Theory</div>
+        <div><en-todo checked="false"/> Attend Live Session (Nov 3 / scheduled session)</div>
+        <div><en-todo checked="false"/> Finalize Assignment 3</div>
+        <div><em>Note: Nov 11 Veterans Day</em></div>
+        <br/>
+
+        <div><h3>Week 10 (Nov 16 - Nov 22)</h3></div>
+        <div>Usability Testing</div>
+        <div><en-todo checked="false"/> <strong>DEADLINE: Assignment 3 due Day 1 (Nov 16)</strong></div>
+        <div><en-todo checked="false"/> Begin draft for Assignment 4</div>
+        <br/>
+
+        <div><h3>Week 11 (Nov 23 - Nov 29)</h3></div>
+        <div>Free Week: Final Project Work</div>
+        <div><en-todo checked="false"/> Catch up on coursework &amp; complete main parts of Assignment 4</div>
+        <div><em>Note: Nov 25-27 Thanksgiving</em></div>
+        <br/>
+
+        <div><h3>Week 12 (Nov 30 - Dec 06)</h3></div>
+        <div>Diversity &amp; Inclusion, Accessibility, Security &amp; Privacy</div>
+        <div><en-todo checked="false"/> Prepare Assignment 4 draft for peer review</div>
+        <br/>
+
+        <div><h3>Week 13 (Dec 07 - Dec 13)</h3></div>
+        <div>SEO, Promotion, Usage &amp; Analytics</div>
+        <div><en-todo checked="false"/> <strong>DEADLINE: Assignment 4 draft due for peer review on Day 1 (Dec 7)</strong></div>
+        <div><en-todo checked="false"/> <strong>DEADLINE: Peer review comments to 2 peers due Day 4 (Dec 10)</strong></div>
+        <br/>
+
+        <div><h3>Week 14 (Dec 14)</h3></div>
+        <div>Website Presentations &amp; Wrap-up</div>
+        <div><en-todo checked="false"/> <strong>DEADLINE: Assignment 4 final package due Day 1 (Dec 14)</strong></div>
+        <div><en-todo checked="false"/> Submit recorded presentation &amp; final evaluation</div>
+      </en-note>
+      ]]>
+    </content>
+  </note>
+</en-export>

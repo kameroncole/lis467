@@ -1,0 +1,119 @@
+.cards {
+  display: flex;
+  gap: 24px;
+}
+.cards li {
+  list-style: none;
+  flex: 1 1 200px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+.float-layout::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.left-column {
+  float: left;
+  width: 60%;
+}
+.right-column {
+  float: right;
+  width: 35%;
+}
+.float-layout img {
+  height: auto;
+}
+img.left-column {
+  width: 20%;
+  max-width: 200px;
+  margin: 0 24px 16px 0;
+}
+img.right-column {
+  width: 20%;
+  max-width: 200px;
+  margin: 0 0 16px 24px;
+}
+.board {
+  margin: 24px 0;
+}
+.pool {
+  flex-wrap: wrap;
+  padding: 0;
+}
+.boxes {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+.box {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-height: 160px;
+  padding: 16px;
+  background: #fff;
+  border: 2px dashed #94a3b8;
+  border-radius: 12px;
+}
+.box .cards {
+  flex-direction: column;
+  gap: 8px;
+  min-height: 80px;
+  padding: 0;
+}
+.cards li[draggable="true"] {
+  cursor: grab;
+  background: #fff;
+}
+.dropzone.over {
+  background: #f1f5f9;
+}
+.dragging {
+  opacity: 0.4;
+}
+.box .cards li {
+  flex: 0 0 auto;
+}
+.board {
+  margin: 24px 0;
+}
+.pool {
+  flex-wrap: wrap;
+  padding: 0;
+}
+.boxes {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+.box {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-height: 160px;
+  padding: 16px;
+  background: #fff;
+  border: 2px dashed #94a3b8;
+  border-radius: 12px;
+}
+.box .cards {
+  flex-direction: column;
+  gap: 8px;
+  min-height: 80px;
+  padding: 0;
+}
+.cards li[draggable="true"] {
+  cursor: grab;
+  background: #fff;
+}
+.dropzone.over {
+  background: #f1f5f9;
+}
+.dragging {
+  opacity: 0.4;
+}
+.box .cards li {
+  flex: 0 0 auto;
+}

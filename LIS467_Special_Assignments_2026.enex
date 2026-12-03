@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE en-export SYSTEM "http://xml.evernote.com/pub/evernote-export3.dtd">
+<en-export export-date="20260918T102500Z" application="Evernote" version="10.0">
+  <note>
+    <title>LIS467 - Kameron Cole Special Responsibilities &amp; Presentation Tasks (Fall 2026)</title>
+    <content>
+      <![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+      <!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/en-note.dtd">
+      <en-note>
+        <h2>LIS467 Special Responsibilities &amp; Milestones</h2>
+
+        <div><h3>Week 6: Forum Moderation (Oct 19 - Oct 25, 2026)</h3></div>
+        <div>Role: Daily Forum Moderator</div>
+        <div><en-todo checked="false"/> Review weekly discussion prompts and rubrics</div>
+        <div><en-todo checked="false"/> Daily check-in: Read and respond to student discussion threads</div>
+        <div><en-todo checked="false"/> Synthesize major discussion themes and summarize key takeaways</div>
+        <br/>
+
+        <div><h3>Week 7: Workshop / Presentation Materials Deadline</h3></div>
+        <div>Topic: Vector Search &amp; Semantic Indexing in Full-Stack Apps</div>
+        <div><strong>DEADLINE: Day 7, Week 7 — Sunday, Nov 1, 2026 at 11:59 PM EDT</strong></div>
+        <div><en-todo checked="false"/> Prepare presentation slides and curriculum notes</div>
+        <div><en-todo checked="false"/> Prepare practical hands-on exercises / code repository</div>
+        <div><en-todo checked="false"/> Record VoiceThread presentation / generate video walkthrough link</div>
+        <div><en-todo checked="false"/> <strong>SUBMIT: Slides/exercises + VoiceThread/video link by 11:59 PM EDT</strong></div>
+        <br/>
+
+        <div><h3>Week 8: Workshop / Presentation Week (Nov 2 - Nov 8, 2026)</h3></div>
+        <div>Topic: Vector Search &amp; Semantic Indexing in Full-Stack Apps</div>
+        <div><en-todo checked="false"/> Attend Live Session (Monday, Nov 2, 6:00 - 7:15 PM ET)</div>
+        <div><en-todo checked="false"/> Lead / support discussion and field classmate questions on vector search &amp; indexing</div>
+        <div><en-todo checked="false"/> Review participant exercise submissions or forum feedback</div>
+      </en-note>
+      ]]>
+    </content>
+  </note>
+</en-export>

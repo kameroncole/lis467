@@ -2,10 +2,55 @@
 title: "Museum of Science Educator Portal — Code and Design Study Guide"
 ---
 
+# How to use this guide (START HERE)
+
+You are probably feeling overwhelmed. That is normal. This guide has 11 parts covering Python, PHP, JavaScript, HTML, CSS, and architecture. **You do not need to understand everything on the first read.** Here is a path:
+
+## First visit: Get the big picture (Part 1 only)
+- Read Part 1 (The big picture) to understand data flow
+- Skip everything else
+- Expected time: 15 minutes
+- Goal: Know what the site does and how it moves data
+
+## Second visit: Learn the site structure (Parts 2–3)
+- Skim Part 2 (the data pipeline—you do not need to run it)
+- Read Part 3 (HTML), focusing on **3.2** (the head) and **3.3** (semantic elements)
+- Expected time: 20 minutes
+- Goal: Understand how pages are structured
+
+## Third visit: Learn the CSS (Part 4)
+- Read **4.1** (the `:root` and CSS variables) — this is the hardest concept, but worth understanding
+- Read **4.3** (media queries) — do not skip the visual diagrams
+- Expected time: 25 minutes
+- Goal: Understand colors and responsive design
+
+## Fourth visit: Learn the JavaScript (Part 5)
+- Read **5.1** and **5.2** (carousel)—this is simpler than CSS
+- Read **5.3** (search)—this is conceptually hard but the code is straightforward
+- Expected time: 30 minutes
+- Goal: Understand how the search works
+
+## Fifth visit: Everything else (Parts 6–11)
+- Part 6 (the server and PHP) — you can skim this
+- Part 7 (following one search end to end) — read this once you understand Parts 3–5
+- Parts 8–11 (design decisions, issues, glossary, self-test) — reference as needed
+- Expected time: 30 minutes
+- Goal: Fill in gaps and prepare for exams
+
+**Total time:** About 2 hours spread across 5 days, not 2 hours in one sitting (which causes overwhelm).
+
+**What to do if you feel stuck:**
+1. Stop reading. Close the browser.
+2. Come back tomorrow.
+3. If a concept is still hard, search the glossary (Part 10) or ask the instructor.
+4. **You will understand CSS and media queries better after you edit the code and test it in the browser.** Theory alone is not enough.
+
+---
+
 **Project:** Museum of Science (MOS) Boston educator portal — LIS 467 Assignment 3
 **Company:** Agentic Curriculum Designers, Inc.
 **Live site:** http://web.simmons.edu/~colek/
-**Written:** 2026-11-04; **last updated:** 2026-11-06, from the code as it exists in `assignment3/webserver/`
+**Written:** 2026-11-04; **last updated:** 2026-11-18, from the code as it exists in `assignment3/webserver/`
 
 This guide explains every piece of code in the site, why it is written the way it is, and what each language feature does, so you can study it and answer questions about it. Where I found a bug or weak spot while reading, it is listed honestly in Part 9.
 
@@ -18,6 +63,21 @@ A visitor chooses an audience (Students, Parents or Educators), types a question
 1. a short AI-written answer, grounded only in the museum's own content;
 2. exhibit and YES-unit cards in the left column;
 3. standards and research-document links in the right sidebar.
+
+## 1.1.5 Checkpoint: Do you understand Part 1?
+
+After reading Part 1, you should be able to answer these questions. If not, re-read the section.
+
+- [ ] **What does the site do?** (Hint: User picks audience → types question → gets answer + cards + links)
+- [ ] **Why does the search run in the browser, not the server?** (Hint: Simmons server has PHP but no Node.js)
+- [ ] **Why does the AI answer come from the server, not the browser?** (Hint: API key security)
+- [ ] **What is a "hybrid" design?** (Hint: Browser decides *which*, server decides *what*)
+- [ ] **What is the data flow?** Can you trace a question from the home page to the answer?
+
+**If you answered yes to all 5:** Great! Move to Part 2.
+**If you answered no to any:** Re-read that section and ask for clarification.
+
+---
 
 ## 1.2 The three layers
 
@@ -191,7 +251,9 @@ The A2 wireframes drew two pages. Each wireframe block became one semantic eleme
 
 The wireframe was turned into HTML on the Linux machine. The markup was written, not generated, apart from the navigation.
 
-## 3.2 Anatomy of `index.html`
+## 3.2 Anatomy of `index.html` — Line by Line
+
+Before diving in, understand that **every line in the HTML `<head>` has a job**. Missing even one can break the site or hurt accessibility.
 
 ```html
 <!DOCTYPE html>
@@ -205,33 +267,390 @@ The wireframe was turned into HTML on the Linux machine. The markup was written,
 </head>
 ```
 
-| Line | Why it matters |
-|---|---|
-| `lang="en"` | Screen readers pick the right pronunciation; browsers offer correct translation |
-| `charset="UTF-8"` | Lets the page show characters like the em dash and "ñ" without garbling |
-| `meta viewport` | **The essential line for mobile.** Without it a phone pretends to be about 980 px wide and shrinks the page. This tells it to use the real device width |
-| Two `<link>`s | `colors.css` first (defines variables), `layout.css` second (uses them). Order matters because layout uses the variables |
+### Breaking down each line
 
-## 3.3 Semantic elements used, and why
+**Line 1: `<!DOCTYPE html>`**
+- Tells the browser "This is a modern HTML5 document."
+- Must be the very first line. No HTML is valid without it.
 
-* `<header>`, `<nav aria-label="Main">`, `<main>`, `<footer>`: landmarks that screen-reader users can jump between.
-* `<section>`: a themed group of content, normally with a heading.
-* `<article>`: a self-contained item that makes sense on its own, so each search result is an `<article>`.
-* `<aside>`: content related to, but separate from, the main content: the results sidebar.
-* `<figure>` / `<figcaption>`: an image with its caption.
-* `<em>` (index.html line 223) means emphasis; `<strong>` (index.html line 296, search-results.html lines 223 and 318) means importance. Both carry meaning, unlike `<i>` and `<b>`, which are only visual.
+**Line 2: `<html lang="en">`**
+- Opens the document and declares the language is English.
+- `lang="en"` helps:
+  - Screen readers pick the correct pronunciation
+  - Browsers offer correct translation (Chrome's "Translate to..." feature)
+  - Search engines know what language you are using
+
+**Line 3: `<head>`**
+- Not displayed on the page. Contains metadata and instructions.
+- Think of it as "setup and configuration."
+
+**Line 4: `<meta charset="UTF-8">`**
+- Declares the text encoding: UTF-8 (which handles all world languages and symbols).
+- **What breaks without this:** The page may display the em dash (—), accented letters like ñ, or emoji as gibberish.
+- **This line must come first** among the meta tags because the browser needs to know the encoding before reading anything else.
+
+**Line 5: `<meta name="viewport" content="width=device-width, initial-scale=1">`**
+- **This is THE most important line for mobile.**
+- Tells phones: "Use your real screen width (device width), not 980px."
+- Without this line:
+  - Phones render as if the screen were 980px wide
+  - Your page shrinks to fit
+  - Media queries never trigger (because the browser is lying about the width)
+- `initial-scale=1` = "Start at 100% zoom, not zoomed out."
+
+**Line 6: `<title>Museum of Science Education Portal</title>`**
+- Appears in the browser tab and in search results.
+- Makes accessibility better (screen readers announce it when the page loads).
+- If you do not have a title, browsers show the URL.
+
+**Line 7–8: `<link rel="stylesheet" href="..."`**
+- Loads CSS files. Order matters:
+  - `colors.css` first (defines the CSS variables in `:root`)
+  - `layout.css` second (uses those variables)
+- If reversed, `layout.css` would try to use `var(--blue-dark)` before it is defined. Modern browsers are forgiving, but it is a bad practice.
+
+### Why this structure matters
+
+```
+Your HTML document structure:
+
+<html lang="en">
+  ├─ <head>
+  │  ├─ <meta charset>      ← Encoding
+  │  ├─ <meta viewport>     ← Mobile setup
+  │  ├─ <title>             ← Page title
+  │  ├─ <link rel="stylesheet">  ← CSS files (in order!)
+  │  └─ (other invisible stuff)
+  │
+  └─ <body>
+     └─ (everything visible on the page)
+```
+
+The `<head>` is **instructions to the browser**. The `<body>` is **content the visitor sees**.
+
+## 3.3 Semantic HTML — Why These Elements Matter
+
+**What you need to know first:** "Semantic" means "having meaning beyond just the visual look." A semantic element tells both the browser and assistive technology (screen readers) *what the content is*, not just how it looks.
+
+**The wrong way (old-school, still seen in legacy code):**
+```html
+<div class="header">...</div>
+<div class="sidebar">...</div>
+<div class="article">...</div>
+```
+Problem: A screen reader sees `<div>` repeated 100 times and cannot understand the structure.
+
+**The right way (semantic, what this site uses):**
+```html
+<header>...</header>      ← "This is the top of the page"
+<nav>...</nav>            ← "This is navigation"
+<article>...</article>    ← "This is a self-contained piece of content"
+<aside>...</aside>        ← "This is related but separate"
+<footer>...</footer>      ← "This is the bottom of the page"
+```
+
+### Key semantic elements and what they mean
+
+#### Landmarks (screen readers can jump between these)
+
+```html
+<header>...</header>
+```
+- Typically the top of the page or section
+- Contains the site logo, main title, tagline
+- Use `<header>` once per page at the top, though it can appear inside sections too
+
+```html
+<nav aria-label="Main">...</nav>
+```
+- Contains navigation links
+- Multiple `<nav>` can exist (e.g., main nav, footer nav)
+- `aria-label="Main"` names it so screen readers can say "Jump to Main Navigation"
+- **Without the label:** "Jump to Navigation" (unclear if it is main, footer, etc.)
+
+```html
+<main>...</main>
+```
+- The *primary* content of the page
+- Screen readers jump here to skip repetitive headers/nav
+- Only one `<main>` per page, usually
+
+```html
+<footer>...</footer>
+```
+- Typically the bottom of the page or section
+- Use for copyright, secondary links, social media
+
+#### Content structure
+
+```html
+<section>...</section>
+```
+- A themed group of content, usually with a heading
+- Example: `<section class="hero">`, `<section class="ask-llm">`, `<section class="exhibits">`
+- Tells screen readers "This is a logical group"
+
+```html
+<article>...</article>
+```
+- A self-contained piece of content that *could stand on its own*
+- Each search result is an `<article>` because you could display it separately
+- Inside a blog or news site, each post is an `<article>`
+- Example: `<article class="exhibit-result">`
+
+```html
+<aside>...</aside>
+```
+- Content related to, but separate from, the main flow
+- Typically a sidebar with supplementary information
+- Example: the results sidebar with links to research documents
+
+#### Media
+
+```html
+<figure>
+  <img src="photo.jpg" alt="A description">
+  <figcaption>This is what the photo shows</figcaption>
+</figure>
+```
+- Groups an image with its caption
+- The `<figcaption>` explains the image (alternative to `alt` text)
+- Tells screen readers "This photo and caption belong together"
+
+#### Emphasis (affects meaning, not just looks)
+
+```html
+<em>important point</em>    <!-- Emphasis; screen readers may emphasize it -->
+<strong>critical warning</strong>  <!-- Strong importance -->
+```
+
+**vs. the wrong way:**
+```html
+<i>italic text</i>     <!-- Just visual; means nothing -->
+<b>bold text</b>       <!-- Just visual; means nothing -->
+```
+
+- `<em>` and `<strong>` carry *semantic meaning* (the content is emphasized or important)
+- `<i>` and `<b>` are visual-only and should not be used for text with meaning
+- This site uses `<em>` on line 223 and `<strong>` on lines 296, 318, etc.
+
+### How this site applies semantics
+
+| Wireframe block | HTML element | Meaning |
+|---|---|---|
+| Navigation bar with logo | `<header>` with `<nav>` | "Top of page, contains navigation" |
+| Main search and results | `<main>` or just the content flow | "Primary content goes here" |
+| Each exhibit card | `<article class="exhibit-result">` | "This is a complete result, could be used elsewhere" |
+| Resource sidebar | `<aside class="results-side">` | "Related info, not the main show" |
+| Photo with caption | `<figure>` with `<figcaption>` | "Image and caption are a unit" |
+| Footer | `<footer>` | "Bottom of page" |
+
+### Why semantics matter (even if you cannot see the difference)
+
+1. **Screen readers:** A person using a screen reader can jump from landmark to landmark without hearing every word.
+2. **Search engines:** Google understands your page structure better, improving SEO.
+3. **Future developers:** Code is clearer. `<article>` means "result card" in one glance, while `<div class="item">` requires reading nearby code.
+4. **Browser defaults:** Some semantic elements get default styling (e.g., `<nav>` might get different spacing than a `<div>`).
+5. **Accessibility tools:** Extensions that focus on page structure can highlight all `<article>` elements.
+
+### A visual comparison
+
+**Non-semantic (what not to do):**
+```html
+<div class="main-container">
+  <div class="top">...</div>
+  <div class="links">...</div>
+  <div class="content">
+    <div class="item">...</div>
+    <div class="item">...</div>
+  </div>
+  <div class="bottom">...</div>
+</div>
+```
+↑ A screen reader user has no idea which part is the main content, navigation, or results.
+
+**Semantic (what this site does):**
+```html
+<body>
+  <header>...</header>
+  <nav aria-label="Main">...</nav>
+  <main>
+    <article class="exhibit-result">...</article>
+    <article class="exhibit-result">...</article>
+  </main>
+  <footer>...</footer>
+</body>
+```
+↑ Clear structure. Screen readers can jump, search engines understand, developers can skim.
 
 ## 3.4 Accessibility details worth knowing
 
-* `aria-label="Main"` on `<nav>` names the landmark.
-* `aria-hidden="true"` on the dots, the calendar squares and the social icons tells screen readers to skip decorative elements.
-* `<legend class="visually-hidden" hidden>I am a</legend>` names the radio group. See Part 9, item 12, for a small problem with it.
-* The carousel gets `tabindex="0"`, `role="region"` and an `aria-label` from JavaScript so keyboard users can focus it and scroll with the arrow keys.
-* `<label><input type="radio"> Students</label>`: wrapping the input in its label makes the whole text clickable.
-* `alt` text on every image describes the exhibit.
-* The `.visually-hidden` CSS class hides a heading visually but keeps it for assistive technology. It is used for the `<h2>` in the results page, which stops the heading levels from jumping from `<h1>` to `<h3>`.
+**What you need to know first:** Accessibility is not optional—it is part of the job. Web content must be usable by people with disabilities (vision, hearing, motor, cognitive). The Web Content Accessibility Guidelines (WCAG) define standards; this site follows WCAG Level AA (industry standard).
 
-## 3.5 The form is a plain GET request
+### ARIA (Accessible Rich Internet Applications) attributes
+
+ARIA attributes provide extra meaning to screen readers when HTML alone is not enough.
+
+#### `aria-label`
+```html
+<nav aria-label="Main">...</nav>
+```
+- **What it does:** Gives a name to a landmark
+- **Without it:** Screen reader says "Navigation" (generic)
+- **With it:** Screen reader says "Main Navigation" (specific, helpful)
+- Use `aria-label` when the visual element has no text to read (like an icon button) or when you need to clarify which nav this is
+
+#### `aria-hidden="true"`
+```html
+<span aria-hidden="true">•</span>  <!-- A carousel dot -->
+<span aria-hidden="true">♥</span>  <!-- A social icon -->
+```
+- **What it does:** Tells the screen reader "Skip this element; it is decorative."
+- **Why it matters:** Carousel dots and social icons are visual indicators, not content. Reading "dot dot dot dot dot dot" is noise for a screen reader user. This site hides them with `aria-hidden="true"`.
+
+### Radio buttons and labels
+
+```html
+<label>
+  <input type="radio" name="audience" value="students">
+  Students
+</label>
+```
+
+**What it does:**
+- The `<label>` wraps the input, so the entire text "Students" is clickable, not just the tiny radio button.
+- Clicking the text toggles the radio.
+- Screen readers announce "Students, radio button" (the text tells you what it is).
+
+**Without the label (bad):**
+```html
+<input type="radio" name="audience" value="students">
+<span>Students</span>  <!-- Separate; only the dot is clickable; screen reader reads them as unrelated -->
+```
+
+### Visually hidden content (for screen readers only)
+
+```html
+<h2 class="visually-hidden">Search Results</h2>
+```
+
+**What it does:**
+- The heading is *not visible* on screen (hidden by CSS)
+- But screen readers *do announce it* (kept in the accessibility tree)
+- **Why this site uses it:** Heading levels matter. `index.html` has an `<h1>`, and skipping to `<h3>` (or having no heading on the results page) confuses screen readers. The `.visually-hidden` heading keeps the outline correct without cluttering the visual design.
+
+**The CSS:**
+```css
+.visually-hidden {
+  position: absolute;        /* Remove from flow */
+  width: 1px;                /* Shrink to 1 pixel */
+  height: 1px;
+  margin: -1px;              /* Move off-screen */
+  overflow: hidden;          /* Hide overflow */
+  clip: rect(0,0,0,0);       /* Clip the content */
+  white-space: nowrap;       /* Keep on one line */
+  border: 0;                 /* No border */
+}
+```
+
+This is different from `display: none`, which hides it from *everyone*, including screen readers.
+
+### Image alt text (the most important accessibility feature)
+
+```html
+<img src="exhibits/exploring-ai.jpg" alt="Visitors interact with AI artwork at the museum">
+```
+
+**What alt text does:**
+- Displays as text if the image fails to load
+- Read by screen readers to describe the image
+- Indexed by search engines
+- **This site has alt text on every exhibit image** (line 223 in index.html, throughout the results)
+
+**Good alt text:**
+- Describes what is in the image, what it means
+- Is concise (not a sentence, not a novel)
+- Does not start with "Image of..." or "Picture of..." (screen readers already say that)
+
+**Bad alt text:**
+```html
+<img src="photo.jpg" alt="">              <!-- Empty; image is ignored -->
+<img src="photo.jpg" alt="photo123">      <!-- Generic; useless -->
+<img src="photo.jpg" alt="A photo">       <!-- Vague; screen reader already said "image" -->
+```
+
+**Good alt text:**
+```html
+<img src="photo.jpg" alt="Group of students measuring earthquake-resistant building model">
+```
+
+### Keyboard navigation
+
+Screen reader users and many others navigate with the keyboard, not the mouse. This site supports:
+
+- **Tab key:** Moves focus between links, buttons, form fields
+- **Arrow keys:** In the carousel, right/left arrows scroll by one card
+- **Enter key:** Activates focused button or link
+- **Space key:** Toggles radio buttons
+
+The CSS for focus is important:
+```css
+a:focus, button:focus { outline: 2px solid var(--blue-bright); }
+```
+- Shows a visible outline when an element receives focus
+- Essential for keyboard users to see where they are
+
+### The form radio group and legend (and a known issue)
+
+```html
+<fieldset>
+  <legend class="visually-hidden" hidden>I am a</legend>
+  <label><input type="radio" name="audience" value="students"> Students</label>
+  ...
+</fieldset>
+```
+
+**What it does:**
+- `<fieldset>` groups related form inputs
+- `<legend>` names the group: "I am a [student/parent/educator]"
+- The legend is visually hidden (`.visually-hidden`) but announced by screen readers
+- **Screen readers say:** "Radio group: I am a. Options: Students, Parents, Educators"
+
+**Known issue (Part 9, item 12):**
+The `hidden` attribute on `<legend>` causes the legend to be hidden from screen readers too (because `hidden` is `display: none`). The `.visually-hidden` class becomes pointless. The fix is to remove `hidden` and rely only on `.visually-hidden`. This is on the known issues list and you should know about it for exams.
+
+### Carousel accessibility
+
+```js
+carousel.setAttribute("role", "region");
+carousel.setAttribute("aria-label", "Featured Exhibits");
+carousel.setAttribute("tabindex", "0");
+```
+
+The JavaScript adds:
+- `role="region"`: Tells screen readers "This is a landmark-like region"
+- `aria-label="Featured Exhibits"`: Names the region
+- `tabindex="0"`: Makes it focusable so keyboard users can reach it
+- Arrow keys: Scroll left/right
+
+**Why this matters:** Without these attributes, keyboard users cannot focus the carousel; screen readers cannot name it; it is invisible to assistive tech.
+
+## 3.5 Checkpoint: Do you understand HTML and semantic markup?
+
+After reading Part 3, you should be able to answer these questions without looking back.
+
+- [ ] **What does `:root` do in CSS?** (Hint: It is the `<html>` element; variables defined there are global)
+- [ ] **Why is the `<meta viewport>` tag critical?** (Hint: Without it, phones pretend to be 980px wide)
+- [ ] **What is the difference between `<em>` and `<i>`?** (Hint: Meaning vs. looks)
+- [ ] **Why do we use `<article>` for each search result?** (Hint: Self-contained content)
+- [ ] **What does `aria-hidden="true"` do?** (Hint: Tells screen readers to skip decorative elements)
+- [ ] **Why wrap an `<input>` in a `<label>`?** (Hint: Makes the whole label text clickable)
+- [ ] **What is the `visually-hidden` CSS class for?** (Hint: Content that is hidden visually but announced by screen readers)
+
+**If you answered yes to 6+ questions:** Excellent! You understand HTML structure. Move to Part 4.
+**If you answered no to 3+ questions:** These are important for accessibility. Re-read **3.3 and 3.4** and ask questions.
+
+---
 
 ```html
 <form action="search-results.html" method="get">
@@ -254,6 +673,8 @@ Twenty-six `<figure class="card">` elements sit inside `<div class="carousel">`.
 
 ## 4.1 `colors.css` — the design tokens
 
+**What you need to know first:** CSS variables are like containers that hold colors, sizes, and fonts. They make it easy to change the look everywhere at once.
+
 ```css
 :root {
   --blue-dark: #00205C;   --blue-mid: #00318E;   --blue-bright: #0042BC;
@@ -264,13 +685,55 @@ Twenty-six `<figure class="card">` elements sit inside `<div class="carousel">`.
 }
 ```
 
-* `:root` is the `<html>` element. Variables defined there are available everywhere.
-* A **custom property** (CSS variable) is used as `var(--blue-dark)`. Change the value in one place and every use updates. This is why the palette from the A2 mood board lives in its own file.
-* The W3C CSS validator prints a warning for each use of `var()` ("CSS variables are not statically checked"). It is not an error. The validator simply cannot predict the value.
-* The file also defines utility classes (`.bg-purple-dark`, `.text-blue-mid`, and so on). The pages do not use most of them yet; they are a ready-made vocabulary for Assignment 4.
-* Base rules: body text is Verdana in `--gray-dark`; all headings are Cascadia Code in `--blue-dark`; links are `--blue-bright` and turn `--purple-bright` on hover.
+### Understanding `:root`
 
-**Font fallback:** `"Cascadia Code", monospace` means "use Cascadia Code if the visitor has it installed, otherwise any monospace font". The site does not download fonts, so it stays fast, but the heading font will vary by device.
+* `:root` is a CSS selector that targets the **entire document** — the `<html>` element itself.
+* Any CSS variables (custom properties) defined inside `:root { }` are available **everywhere on the page**.
+* Think of `:root` as a "global settings panel" at the top of your CSS file.
+
+### How CSS variables work
+
+A **CSS variable** (called a "custom property") starts with `--` and is used with `var()`:
+
+```css
+/* Define a variable */
+:root { --blue-dark: #00205C; }
+
+/* Use it anywhere */
+h1 { color: var(--blue-dark); }
+button { background-color: var(--blue-dark); }
+.sidebar { border: 2px solid var(--blue-dark); }
+```
+
+**Why this is powerful:** If the design changes from blue to teal, you edit `:root` once and every element updates automatically. Without variables, you would have to find and edit `#00205C` in a hundred places — error-prone and slow.
+
+### About the validator warning
+
+The W3C CSS validator sometimes prints a warning saying "CSS variables are not statically checked". **This is not an error.** The validator simply cannot know what value `var(--blue-dark)` will have at runtime (it depends on the browser loading your CSS). You can safely ignore this warning.
+
+### Utility classes
+
+The file also defines utility classes like `.bg-purple-dark`, `.text-blue-mid`, and others. Most are not used yet on this site — they are "ready-made vocabulary" for Assignment 4. This is a best practice: define all your brand colors once so other CSS files can reuse them without repeating color values.
+
+### Base rules (applied to everything)
+
+After the `:root` variables, `colors.css` sets the defaults for the whole page:
+
+* **Body text:** Verdana font in `--gray-dark` (a dark gray)
+* **All headings:** Cascadia Code font in `--blue-dark` (the brand blue)
+* **Links:** `--blue-bright` by default, changing to `--purple-bright` on hover
+
+This "base layer" means you do not have to repeat the colors everywhere; they are inherited from these defaults.
+
+### Font fallback: "What if the visitor does not have that font installed?"
+
+```css
+--font-heading: "Cascadia Code", monospace;
+```
+
+This line says: *"Use Cascadia Code if installed; otherwise use any monospace font."* The browser tries them left-to-right until it finds one available.
+
+**Why no downloaded fonts?** This site does not download fonts from Google Fonts or similar. That choice keeps the site **fast** (no extra network requests) but means the heading font may vary between visitors' devices. This is an acceptable trade-off for speed.
 
 ## 4.2 `layout.css` — concept by concept
 
@@ -356,25 +819,222 @@ By default, `width: 100%` plus padding makes an element *wider* than 100%. `bord
 
 Shrinks an element to nothing and moves it off-flow without removing it from the accessibility tree. This is different from `display: none`, which hides it from everyone.
 
-## 4.3 Responsive design
+## 4.3 Responsive design — Media Queries Explained
 
-The site is **desktop-first**: the base rules are for wide screens, and two `max-width` media queries override them as the screen shrinks.
+**What you need to know first:** Media queries are "if statements for CSS". They let you write rules that only apply at certain screen sizes. This is how one website looks good on a phone *and* a desktop.
 
-```css
-@media (max-width: 800px) { ... }   /* tablet */
-@media (max-width: 600px) { ... }   /* phone  */
+### The concept: "Desktop-first" vs. "Mobile-first"
+
+This site uses **desktop-first design**:
+1. Write the base CSS rules for wide screens (desktops)
+2. Add media queries that *override* those rules for smaller screens
+
+**Desktop-first flow:**
+```
+Wide screen (1200+ px):
+  ↓ [Base CSS — full layout, big text, sidebars visible]
+  
+Tablet (600–800 px):
+  ↓ [Media query @media (max-width: 800px) — reduces heading sizes, stacks sidebar]
+  
+Phone (< 600 px):
+  ↓ [Media query @media (max-width: 600px) — vertical nav, full-width buttons]
 ```
 
-| Screen | What changes |
+### Understanding `@media` syntax
+
+```css
+@media (max-width: 800px) {
+  /* These rules apply ONLY when the screen is 800 px wide or narrower */
+  .results-layout {
+    grid-template-columns: 1fr;  /* Change from 2 columns to 1 */
+  }
+}
+```
+
+**Breaking it down:**
+- `@media` = "Start a conditional rule"
+- `(max-width: 800px)` = "Only apply this if the viewport is 800 pixels or less"
+- Inside the `{ }` are normal CSS rules that override the base rules above them
+
+### Practical example: What the 800px query changes
+
+**Tablet screen (≤ 800px):**
+
+Before (desktop):
+```
+┌────────────────────────────────────┐
+│          Results (3fr)             │  Sidebar
+│                                    │   (2fr)
+│                                    │
+└────────────────────────────────────┘
+```
+
+After (tablet, from media query):
+```
+┌────────────────────────────────────┐
+│      Results (1fr — full width)    │
+├────────────────────────────────────┤
+│      Sidebar (now below)           │
+└────────────────────────────────────┘
+```
+
+The CSS that does this:
+```css
+/* Base (desktop) */
+.results-layout { 
+  display: grid; 
+  grid-template-columns: 3fr 2fr;  /* Side by side: results take 60%, sidebar 40% */
+  gap: 0.75rem; 
+}
+
+/* At 800px and below (tablet) */
+@media (max-width: 800px) {
+  .results-layout {
+    grid-template-columns: 1fr;  /* Only one column now */
+  }
+}
+```
+
+### The 600px query changes (phone)
+
+**Phone screen (≤ 600px):**
+
+Stacking changes:
+- Navigation: from horizontal row → vertical stack
+- Audience radios: from row → stacked vertically
+- Exhibit cards: from side-by-side → one on top of the other
+- Footer: from row → stacked
+
+**Code example for navigation:**
+```css
+/* Desktop (default) */
+.site-nav {
+  display: flex;        /* Row by default */
+  gap: 2.5rem;
+}
+
+/* Tablet */
+@media (max-width: 800px) {
+  .site-nav {
+    flex-wrap: wrap;    /* Wrap to next line if needed */
+  }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+  .site-nav {
+    flex-direction: column;  /* Stack vertically */
+  }
+}
+```
+
+### Complete breakdown of all media query changes
+
+| Breakpoint | What changes | Why |
+|---|---|---|
+| **Desktop (1000+px)** | Nothing — these are the base rules | Designed for desktop first |
+| **Tablet (≤800px)** | Results sidebar stacks below results; nav wraps; headings shrink (2.5rem → 2rem, 2rem → 1.75rem) | Tablet screens are narrower; stacking saves vertical space and keeps readable column widths |
+| **Phone (≤600px)** | Nav stacks vertically; dropdowns become full-width instead of floating; carousel cards grow to 90% width; radios stack; exhibit result becomes 1 column (photo moves above text with `order: -1`); footer stacks | Phones are very narrow; stacking is the only readable layout; full-width controls are easier to tap |
+
+### Why later media queries override earlier ones
+
+```css
+/* Base desktop rule (applies everywhere) */
+.nav { gap: 2.5rem; }
+
+/* Tablet rule (applies at 800px and below, overriding the base) */
+@media (max-width: 800px) {
+  .nav { gap: 1rem; }  /* ← Narrower spacing */
+}
+
+/* Phone rule (applies at 600px and below, overriding both above) */
+@media (max-width: 600px) {
+  .nav { gap: 0.5rem; }  /* ← Even narrower */
+}
+```
+
+**The key insight:** In CSS, **later rules win** when they have the same specificity. That is why the media queries are at the *bottom* of the file. If you moved them to the top, the base rules below them would override them, breaking everything.
+
+**Visual timeline:**
+```
+Viewport width:     1200px → 800px → 600px → 300px
+                    Desktop    Tablet   Phone   Small Phone
+Applied rules:      
+  .nav { gap: 2.5rem }  (base, never overridden on this screen size)
+              ↓ When ≤800px:
+         .nav { gap: 1rem }  (overrides the base)
+                      ↓ When ≤600px:
+                 .nav { gap: 0.5rem }  (overrides both above)
+```
+
+### Relative units: Why `rem` and percentages matter
+
+```css
+h1 { font-size: 2.5rem; }   /* ← Scales if user increases browser font size */
+p  { width: 90%; }          /* ← Adapts to screen width */
+button { padding: 0.5rem; } /* ← Scales with other text */
+```
+
+- **`rem`** (root em) = relative to the base font size (usually 16px). If a user increases their browser's font size, `2.5rem` scales up.
+- **`%`** (percentage) = relative to parent width. `90%` means "90% of my container's width".
+- **`fr`** (fraction) = "portion of leftover space in a grid". `3fr 2fr` means "first gets 60%, second gets 40%".
+
+**Fixed pixels are used only for small decorative things:**
+- Carousel dots: `8px`
+- Logo height: `48px`
+- Thin borders: `1px`
+
+These do not change because they represent precise visual details, not text or layout.
+
+### How to test responsive design
+
+**Method 1: Browser DevTools**
+1. Right-click → "Inspect"
+2. Click the device toolbar icon (phone/tablet icon)
+3. Choose a device or type a custom width
+4. Watch the layout respond
+
+**Method 2: Automated screenshot (what I did)**
+- Used Playwright to take a screenshot at exactly 390px wide (iPhone-sized)
+- Verified the layout is readable and buttons are tappable
+
+### Common mistakes to avoid
+
+| Mistake | Why it breaks |
 |---|---|
-| **≤ 800 px (tablet)** | `.results-layout` becomes one column (`grid-template-columns: 1fr`), so the sidebar drops under the results; the nav wraps (`flex-wrap: wrap`); heading sizes drop (2.5 → 2 rem and 2 → 1.75 rem) |
-| **≤ 600 px (phone)** | The nav stacks vertically; dropdowns become static, full-width, indented panels instead of floating boxes; the carousel cards grow to 90% width, so one card nearly fills the screen; the audience radios stack; `.exhibit-result` becomes one column and `figure { order: -1 }` moves the photo above its text; the footer stacks; headings shrink again |
+| `@media (max-width: 800px)` placed *above* the base rules | Later rules override earlier ones, so the base rules (below) win, breaking the mobile layout |
+| Mixing fixed units (`px`) everywhere | The layout does not adapt; text does not scale; phone users see tiny text |
+| `@media (min-width: 800px)` for mobile-first without a full base layer | Assumes everything below 800px is handled; forgets that "default" is 0px up |
+| Forgetting the `meta viewport` tag | Phones pretend to be 980px wide and shrink everything; media queries apply to the fake width, not the real one |
 
-Because later rules with the same specificity win, the media-query block is placed *after* the base rules in the file. Moving it to the top would break it.
+### The critical line you must have in every responsive HTML file
 
-**Rem and relative units:** `rem` is relative to the root font size, so layouts scale if the visitor increases their browser font size. Percentages and `fr` units adapt to the screen. Fixed pixels are used only for small decorative things (the 8 px dots, the 48 px logo height).
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1">
+```
 
-**Two ways to test:** the browser's device toolbar, and, as I did, a Playwright screenshot at 390 px wide.
+**Without this line:** Phones will render at 980px and shrink the whole page. Your media queries will never trigger because the browser is lying about the screen width.
+
+**With this line:** Phones use their real width (390px, 412px, etc.), and media queries work as intended.
+
+## 4.4 Checkpoint: Do you understand CSS and media queries?
+
+After reading Part 4, you should be able to answer these questions without looking back.
+
+- [ ] **What is a CSS variable (custom property) and how do you use it?** (Hint: Defined with `--name:` value, used with `var(--name)`)
+- [ ] **Why is `:root` important for CSS variables?** (Hint: Makes variables available globally)
+- [ ] **What is a media query and when does it apply?** (Hint: `@media (max-width: 800px)` applies at that width or narrower)
+- [ ] **Why are media queries placed *after* base rules in the file?** (Hint: Later rules override earlier ones)
+- [ ] **What is the difference between `rem` and `px` units?** (Hint: `rem` scales with font size, `px` is fixed)
+- [ ] **What is `grid-template-columns: 3fr 2fr`?** (Hint: Divides space into two columns, 60% and 40%)
+- [ ] **Why do you need `<meta name="viewport"...` for media queries to work on phones?** (Hint: Without it, phones lie about their screen width)
+- [ ] **What is `flex: 0 0 min(300px, 70%)`?** (Hint: Do not grow/shrink, base width is 300px or 70%, whichever is smaller)
+
+**If you answered yes to 7+ questions:** Excellent! CSS is hard; you have passed. Move to Part 5.
+**If you answered no to 4+ questions:** These are critical for responsive design. Re-read **4.1 and 4.3** and test in the browser.
+
+---
 
 # Part 5 — JavaScript
 

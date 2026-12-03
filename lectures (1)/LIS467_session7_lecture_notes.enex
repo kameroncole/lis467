@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE en-export SYSTEM "http://xml.evernote.com/pub/evernote-export4.dtd">
+<en-export export-date="20261029T003925Z" application="panopto_transcribe.py" version="1.0"><note><title>LIS 467 — Review of Session 6</title><content><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/enml2.dtd">
+<en-note><h1>LIS 467 — Review of Session 6</h1>
+<p><strong>Course:</strong> LIS 467 — Web Development &amp; Information Architecture
+<strong>Topic:</strong> Session 7 preview and recap of Session 6 — responsive web design (flexible grid layouts, flexible images, media queries) and CSS Flexbox
+<strong>Source:</strong> Panopto lecture transcript — "Review of Session 6"</p>
+<hr />
+<h2>1. Preview of Session 7</h2>
+<p>This week's session covers:</p>
+<ul>
+<li><strong>Developing content</strong> (content strategy)</li>
+<li><strong>Animation and video</strong> on the web</li>
+<li><strong>JavaScript</strong> programming basics</li>
+<li><strong>CSS Grid</strong> (learned alongside this week's material)</li>
+</ul>
+<h2>2. Where You Should Be After Session 6</h2>
+<p>By now you should be comfortable with:</p>
+<ul>
+<li>Coding in <strong>HTML5</strong></li>
+<li><strong>Basic styling and positioning with CSS3</strong></li>
+<li><strong>Responsive web design using media queries</strong></li>
+<li>The concepts of a <strong>fluid grid</strong>, <strong>flexible images</strong>, and <strong>media queries</strong></li>
+<li>The <strong>CSS Flexible Box (Flexbox)</strong> layout module</li>
+</ul>
+<h2>3. Responsive Web Design</h2>
+<p><strong>Core idea:</strong> rather than creating disconnected designs for each particular device, treat all devices and browsers as part of <em>one</em> experience. The size of the page canvas can grow or shrink on the fly, so users get a seamless experience on any screen.</p>
+<p>Responsive design has three ingredients:</p>
+<ol>
+<li><strong>Flexible grid-based layout</strong></li>
+<li><strong>Flexible images and media</strong></li>
+<li><strong>Media queries</strong> (a module of the CSS3 specification)</li>
+</ol>
+<h3>3.1 Flexible (fluid) layout</h3>
+<ul>
+<li>Every aspect of the grid — rows, columns, and modules — is sized as a <strong>proportion of its containing element</strong>, not in fixed pixels.</li>
+<li>In a basic example page with several mocked-up sections, widths are specified in <strong>percentages</strong> rather than pixels.</li>
+<li>Resizing the browser window gives a quick sense of how the design performs at different resolutions.</li>
+</ul>
+<h3>3.2 Flexible images</h3>
+<ul>
+<li>Images are handled in CSS so they scale with their container.</li>
+<li>Sizes and margins are likewise expressed in <strong>percentages</strong>, not fixed units.</li>
+</ul>
+<h3>3.3 Media queries</h3>
+<p>A media query is a mechanism for applying CSS only when certain conditions are met.</p>
+<ul>
+<li>The first part of the query checks the <strong>media type</strong> (e.g., <code>screen</code>).</li>
+<li>The second part checks a <strong>condition on size</strong> — the width of the viewport, browser window, or device screen.</li>
+<li>Styles written <strong>inside</strong> the query apply only to screens matching the condition.</li>
+<li>Styles written <strong>outside</strong> the query apply to all (e.g., large) screens by default.</li>
+<li>A page can have several media queries targeting different screen-size ranges.</li>
+</ul>
+<h2>4. CSS Flexbox</h2>
+<ul>
+<li>Flexbox lets you position elements inside a container flexibly.</li>
+<li>The container gets <code>display: flex</code>; the <strong>child elements</strong> inside it (e.g., divs) are then laid out as <strong>flex items</strong> within that container.</li>
+<li>It is a convenient way to arrange elements, particularly for responsive layouts.</li>
+</ul>
+<h2>5. Study Checklist</h2>
+<ul>
+<li>[ ] Explain responsive web design in one sentence.</li>
+<li>[ ] Name the three ingredients of responsive design.</li>
+<li>[ ] Write a percentage-based layout and a <code>@media</code> query.</li>
+<li>[ ] Make a flex container with flex items.</li>
+</ul></en-note>]]></content><created>20261029T003925Z</created><updated>20261029T003925Z</updated><tag>LIS467</tag><tag>lecture-notes</tag><note-attributes><author>panopto_transcribe.py</author><source>markdown</source></note-attributes></note><note><title>LIS 467 — Session 7, Part 1: Developing Content</title><content><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/enml2.dtd">
+<en-note><h1>LIS 467 — Session 7, Part 1: Developing Content</h1>
+<p><strong>Course:</strong> LIS 467 — Web Development &amp; Information Architecture
+<strong>Topic:</strong> Web content, content strategy, content audits, content analysis tools, and the Content Strategy Quad
+<strong>Source:</strong> Panopto lecture transcript — "Session 7 Part 1 Developing Content"</p>
+<hr />
+<h2>1. What Is Content?</h2>
+<p>The lecture opens with a pause-and-reflect exercise: <em>write down what you think content is for a website, what makes it up, why it matters, and what steps keep it current and relevant.</em></p>
+<ul>
+<li><strong>Content</strong> is everything provided on a site: <strong>text, images, photos, video</strong>, and any other material users read, see, or hear.</li>
+<li>The central problem is matching <strong>what you want to say</strong> with <strong>what your users need to hear</strong>.</li>
+</ul>
+<h3>Analogy: course design</h3>
+<p>Instructors and professors face the same problem. They start from <strong>course objectives</strong> and <strong>weekly/lesson objectives</strong>, then supply content in varied forms — videos, readings, exercises, tutorials, discussion forums — so that those objectives are met. A website should likewise provide content that is most helpful to its users and lets them accomplish their goals.</p>
+<h2>2. Qualities of Good Content</h2>
+<p>Good content is:</p>
+<ul>
+<li><strong>Appropriate</strong> to the user and context</li>
+<li><strong>Useful</strong>, <strong>user-centered</strong>, and <strong>helpful</strong></li>
+<li><strong>Clear</strong>, <strong>consistent</strong>, and <strong>concise</strong></li>
+<li><strong>Updated and maintained</strong> regularly, and supported by people — not published once and forgotten for years</li>
+</ul>
+<h3>Publish less, not more</h3>
+<p>Organizations tend to publish <strong>everything they know</strong> or everything they think should go out. Instead, publish what <strong>users really need</strong>. Use surveys and usability studies to learn what content users want and why they came to the site, then put the most important content front and center so it is easy to find.</p>
+<h2>3. Content Strategy and the Publishing Workflow</h2>
+<p>A <strong>content strategy</strong> makes sure content stays relevant and works for the user. Publishing web content should "work like clockwork," like a chain reaction driven by an <strong>editorial calendar</strong>:</p>
+<ol>
+<li><strong>Editor</strong> — owns the calendar, decides what content is needed based on user needs, and assigns tasks.</li>
+<li><strong>Content creators</strong> — write copy, blog posts, social-media snippets; create photos and videos.</li>
+<li><strong>Supporting roles</strong> — technical support, <strong>search engine optimization (SEO)</strong> specialists, <strong>information architects</strong>, and <strong>user researchers</strong> who study user needs.</li>
+<li><strong>Reviewer</strong> — reviews generated content and approves it.</li>
+<li><strong>Publisher</strong> — publishes approved content to the site.</li>
+<li><strong>Back to the editor</strong> — who owns the content's life cycle and decides <strong>when it should be reviewed or renewed again</strong>.</li>
+</ol>
+<p>Content strategy simply means keeping all of these parts moving consistently and seamlessly.</p>
+<h2>4. Recommended Books</h2>
+<h3><em>Content Strategy for the Web</em> (Kristina Halvorson)</h3>
+<ul>
+<li>Explains <strong>why web content fails</strong> and how to fix it.</li>
+<li>Steps: do a <strong>content audit</strong> (what is working, what is not); analyze how content is <strong>created, generated, and maintained</strong>; make <strong>informed, achievable recommendations</strong>; plan how content will happen; plan delivery across channels and long-term maintenance.</li>
+<li>Principles: <strong>do less, not more</strong>; figure out what you have; listen to people; <strong>put someone in charge</strong>; start asking "why" about everything.</li>
+<li>Web content should support <strong>key business objectives</strong> and help the user complete a task; it should be easy to manage and user-friendly.</li>
+</ul>
+<h3><em>The Content Strategy Toolkit</em> (Meghan Casey)</h3>
+<ul>
+<li>Guidelines and <strong>templates</strong> for getting content right: budget, stakeholder buy-in, auditing, and the whole process of creating a strategy.</li>
+<li>Starts with <strong>identifying problems and opportunities</strong> by <strong>hypothesizing what is wrong</strong>. Example hypotheses:</li>
+<li>Most content on the site targets one audience, but the goal is to engage another.</li>
+<li>The content does not convey the <strong>desired voice and tone</strong> (the perception you want key audiences to have).</li>
+<li>Meta descriptions are weak, so pages are not getting the clicks you expect.</li>
+<li>Track problems in a <strong>spreadsheet</strong>.</li>
+<li><strong>Simple content usability test</strong> (paper and highlighters):</li>
+<li>Choose a few key pages and <strong>print</strong> copies for each participant (and one for yourself). Paper avoids distraction from clicking.</li>
+<li>Participants <strong>highlight in green</strong> content that makes them feel <strong>confident, smart, and ready to act</strong>.</li>
+<li>They highlight in another color (red) content that makes them feel <strong>less confident, confused, or hesitant</strong>.</li>
+<li>Combine all highlights onto a clean copy and look at the <strong>intensity of green and red</strong>.</li>
+<li>Takeaway: good content makes people feel confident and clear about how to act. Heavy red areas show what needs fixing.</li>
+</ul>
+<h3><em>Everybody Writes</em> (Ann Handley)</h3>
+<ul>
+<li>Writing rules and how to <strong>write better for different audiences</strong>.</li>
+<li>Video length by platform (rules of thumb): <strong>Instagram ≈ 1 minute or less</strong>; <strong>Facebook ≈ a few minutes</strong>; general web video <strong>≈ 10 minutes or less</strong>; longer (30–60 min) works for immersive topics.</li>
+<li>Best practice: <strong>break long videos into parts</strong> or provide <strong>timestamps</strong> so viewers can watch in chunks.</li>
+</ul>
+<h2>5. Content Analysis Tools</h2>
+<p>Automated tools help analyze existing content, but <strong>real users</strong> are still needed to judge what tools cannot.</p>
+<ul>
+<li><strong>Content Insight</strong> — summary of file types and counts; document/page screenshots; exportable results.</li>
+<li><strong>Free content analysis tools</strong> for marketing a site — e.g., page views, sessions by landing page, views by country, <strong>keyword density checkers</strong>, on-page optimization checks, and link analysis.</li>
+<li><strong>WebPageTest</strong> — analyzes pages in an automated way.</li>
+</ul>
+<h2>6. Defining Content Strategy</h2>
+<p><strong>"The Discipline of Content Strategy"</strong> (an older but still relevant article): content strategy is the <strong>planning for the creation, publication, and governance of useful, usable content</strong>. A strategist decides which content to publish <em>and why</em>, and why some should <strong>not</strong> be published. Key components:</p>
+<ul>
+<li><strong>Key themes and messages</strong> for the site</li>
+<li><strong>Recommended topics</strong></li>
+<li><strong>Purpose</strong> of content</li>
+<li><strong>Content gap analysis</strong> — the space between audience needs and business requirements: what content is needed, what is missing, and how to fill the gap</li>
+<li><strong>Metadata framework</strong> (including SEO implications)</li>
+<li>Recommendations for content <strong>creation, publication, and governance/maintenance</strong></li>
+</ul>
+<p><strong>Main goal:</strong> use <strong>words and data</strong> to create <strong>unambiguous content</strong> that supports meaningful, interactive experiences. Practitioners must be expert in all aspects of communication.</p>
+<h3>Related strategies</h3>
+<table style="border-collapse:collapse;width:100%;">
+<thead>
+<tr>
+<th style="border:1px solid #ccc;padding:4px 8px;background-color:#f0f0f0;text-align:left;">Strategy</th>
+<th style="border:1px solid #ccc;padding:4px 8px;background-color:#f0f0f0;text-align:left;">What it defines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;"><strong>Editorial strategy</strong></td>
+<td style="border:1px solid #ccc;padding:4px 8px;">Guidelines for brand/content values, <strong>voice and tone</strong>, legal and regulatory concerns, <strong>user-generated content</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;"><strong>Editorial calendar / content lifecycle</strong></td>
+<td style="border:1px solid #ccc;padding:4px 8px;">When new content is created, published, reviewed, retired</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;"><strong>Web writing</strong></td>
+<td style="border:1px solid #ccc;padding:4px 8px;">Writing useful, usable content specifically for online publication</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;"><strong>Metadata strategy</strong></td>
+<td style="border:1px solid #ccc;padding:4px 8px;">Types and structure of metadata needed</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;"><strong>SEO</strong></td>
+<td style="border:1px solid #ccc;padding:4px 8px;">Editing and organizing page and site content to increase its relevance to specific search-engine keywords, so pages rank higher</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;"><strong>Technology/platform strategy</strong></td>
+<td style="border:1px solid #ccc;padding:4px 8px;">Tools needed to capture, manage, and preserve organizational content (CMS)</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;"><strong>Distribution strategy</strong></td>
+<td style="border:1px solid #ccc;padding:4px 8px;">How content reaches users across channels</td>
+</tr>
+</tbody>
+</table>
+<p>A good resource is the <strong>Brain Traffic blog</strong>, with many current articles on content strategy.</p>
+<h2>7. The Content Strategy Quad</h2>
+<p>The <strong>Content Strategy Quad</strong> (Brain Traffic) is a four-box model. Content strategy <strong>guides the creation, delivery, and governance of useful, usable content</strong> — it helps <strong>define, prioritize, integrate, systematize, and measure</strong> content.</p>
+<table style="border-collapse:collapse;width:100%;">
+<thead>
+<tr>
+<th style="border:1px solid #ccc;padding:4px 8px;background-color:#f0f0f0;text-align:left;">Box</th>
+<th style="border:1px solid #ccc;padding:4px 8px;background-color:#f0f0f0;text-align:left;">Focus</th>
+<th style="border:1px solid #ccc;padding:4px 8px;background-color:#f0f0f0;text-align:left;">Key questions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;"><strong>Editorial strategy</strong></td>
+<td style="border:1px solid #ccc;padding:4px 8px;">Substance</td>
+<td style="border:1px solid #ccc;padding:4px 8px;">Editorial mission? Target audiences? Point of view? Voice and tone? Brand/language/legal standards to comply with?</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;"><strong>Experience design</strong></td>
+<td style="border:1px solid #ccc;padding:4px 8px;">User needs</td>
+<td style="border:1px solid #ccc;padding:4px 8px;">What do users need and prefer? What does our content ecosystem look like? What customer journeys exist? What formats and design patterns suit content on mobile and beyond?</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;"><strong>Structure (system design)</strong></td>
+<td style="border:1px solid #ccc;padding:4px 8px;">Architecture</td>
+<td style="border:1px solid #ccc;padding:4px 8px;">How is content organized for browsing and finding? What is most intuitive? How to categorize for efficient management and future reuse? What personalization and delivery requirements exist?</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;"><strong>Process</strong></td>
+<td style="border:1px solid #ccc;padding:4px 8px;">Workflow</td>
+<td style="border:1px solid #ccc;padding:4px 8px;">What is the content life cycle? What tools create, deliver, and maintain it? Who is responsible/accountable? Who is consulted/informed? When do we review existing content? Who gets to say no?</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>System design</strong> = defining architecture, modules, and interfaces so a system satisfies requirements.</li>
+<li>Editorial + experience design → <strong>content design</strong>; structure + process → <strong>system design</strong>. Together they form content strategy.</li>
+<li>The ideas connect to earlier weeks: <strong>usability</strong>, <strong>look and feel</strong>, and understanding <strong>user needs</strong>.</li>
+</ul>
+<h2>8. Usability.gov Content Strategy Components</h2>
+<p>Usability.gov describes content strategy in terms of:</p>
+<ul>
+<li><strong>Substance</strong> — identifying goals and the substance of content needed</li>
+<li><strong>Structure</strong> — how content is displayed and organized</li>
+<li><strong>Workflow / governance</strong> — policy, standards, and guidance applied across the content life cycle</li>
+<li><strong>Content audit and analysis</strong> — interviews, analysis strategies, and recommendations; then writing content and maintaining it over the medium and long term</li>
+</ul>
+<p>Meaningful content is <strong>understandable, useful, up to date and factual, accessible, consistent, findable</strong>, and aligned with organizational goals and user needs.</p>
+<h2>9. Takeaways</h2>
+<ul>
+<li>Content strategy is an <strong>ongoing process</strong>, not a one-time task. What works now may not work in a year or for a different set of users.</li>
+<li>Cycle: <strong>publish → test with users → audit → refine</strong>.</li>
+<li>For your project: decide what content users need, define who owns and reviews it, and keep a calendar for maintenance.</li>
+</ul>
+<h2>10. Study Checklist</h2>
+<ul>
+<li>[ ] Define "content" and list the qualities of good content.</li>
+<li>[ ] Describe the roles in the editorial workflow.</li>
+<li>[ ] Explain a content audit and the green/red highlighter test.</li>
+<li>[ ] Name the four boxes of the Content Strategy Quad.</li>
+<li>[ ] Differentiate editorial strategy, metadata strategy, and SEO.</li>
+</ul></en-note>]]></content><created>20261029T003925Z</created><updated>20261029T003925Z</updated><tag>LIS467</tag><tag>lecture-notes</tag><note-attributes><author>panopto_transcribe.py</author><source>markdown</source></note-attributes></note><note><title>LIS 467 — Session 7, Part 2: Incorporating Animation and Video</title><content><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/enml2.dtd">
+<en-note><h1>LIS 467 — Session 7, Part 2: Incorporating Animation and Video</h1>
+<p><strong>Course:</strong> LIS 467 — Web Development &amp; Information Architecture
+<strong>Topic:</strong> Embedding video (YouTube iframe, HTML5 <code>&lt;video&gt;</code>), CSS3 transitions and animations, SVG, the canvas element, and WebGL
+<strong>Source:</strong> Panopto lecture transcript — "Session 7 Part 2 Incorporating animation and video"</p>
+<hr />
+<h2>1. Embedding Video</h2>
+<h3>1.1 YouTube videos</h3>
+<p>Embed with the <code>&lt;iframe&gt;</code> tag, specifying <strong>width</strong>, <strong>height</strong>, and the <strong><code>src</code></strong> (the YouTube embed URL).</p>
+<h3>1.2 HTML5 native <code>&lt;video&gt;</code> element</h3>
+<ul>
+<li>Before HTML5 there was <strong>no standard way</strong> to show video; pages relied on plug-ins such as <strong>Flash</strong>, which is <strong>no longer recommended</strong>.</li>
+<li>The <code>&lt;video&gt;</code> element is now the <strong>standard</strong>.</li>
+</ul>
+<pre><code>&lt;video width=&quot;320&quot; height=&quot;240&quot; controls&gt;
+  &lt;source src=&quot;movie.mp4&quot; type=&quot;video/mp4&quot;&gt;
+  &lt;source src=&quot;movie.ogg&quot; type=&quot;video/ogg&quot;&gt;
+  Your browser does not support the video tag.
+&lt;/video&gt;
+</code></pre>
+<p>Key points:</p>
+<ul>
+<li><strong><code>width</code> / <code>height</code></strong> — always include them so the page does not flicker/reflow while the video loads.</li>
+<li><strong><code>controls</code></strong> — adds play, pause, volume (and related) controls.</li>
+<li><strong><code>&lt;source&gt;</code></strong> — lists one or more video files; the browser <strong>tries them in order</strong> and plays the first format it supports.</li>
+<li>The text inside the tag is <strong>fallback content</strong> for browsers that do not support <code>&lt;video&gt;</code>.</li>
+<li><strong><code>autoplay</code></strong> — starts playback as soon as the page loads (no controls needed).</li>
+<li>The video file must be <strong>uploaded to your server</strong> or linked from another host.</li>
+<li><strong>MP4 is the most widely supported</strong> format across browsers (Chrome, Edge/Internet Explorer, Firefox, Safari, Opera). Specify the <strong>media type</strong> (MIME type) in each <code>&lt;source&gt;</code>.</li>
+</ul>
+<h3>1.3 Controlling video with JavaScript</h3>
+<p>HTML defines the <strong>content</strong>, CSS defines <strong>styling, positioning, and layout</strong>, and <strong>JavaScript adds behavior</strong> (something happens when you click). In the W3Schools example, buttons make the video bigger or smaller and play/pause it. The <code>&lt;video&gt;</code> has an <strong><code>id</code></strong> (e.g., <code>video1</code>) that the script uses to find it; the code lives inside <code>&lt;script&gt;</code> tags as functions.</p>
+<h2>2. CSS3 Transitions</h2>
+<p>A <strong>transition</strong> smoothly changes a property value over a given <strong>duration</strong> instead of a sudden jump. Supported in current browsers.</p>
+<p>You must specify:</p>
+<ol>
+<li><strong>Which CSS property</strong> gets the effect (e.g., <code>width</code>)</li>
+<li><strong>How long</strong> the effect lasts (e.g., <code>2s</code>)</li>
+</ol>
+<pre><code>div {
+  width: 100px;
+  height: 100px;
+  background: red;
+  transition: width 2s;
+}
+div:hover {
+  width: 300px;
+}
+</code></pre>
+<ul>
+<li>The effect <strong>starts when the property value changes</strong> (here, on mouse hover).</li>
+<li>You can transition <strong>multiple properties</strong> with different durations, e.g., <code>transition: width 2s, height 4s;</code> — width and height then grow at different speeds.</li>
+<li>Other settings control the <strong>speed curve</strong> of the transition.</li>
+<li><strong><code>transform</code></strong> (e.g., <code>rotate(180deg)</code>) can be combined with a transition so the element rotates as it changes.</li>
+<li>Practice by editing examples in the W3Schools "Try it" editor.</li>
+</ul>
+<h2>3. CSS3 Animations</h2>
+<p>CSS animations let elements change gradually from one style to another <strong>without JavaScript or Flash</strong>.</p>
+<h3>3.1 <code>@keyframes</code></h3>
+<ul>
+<li>Define the animation with the <strong><code>@keyframes</code></strong> rule and <strong>name</strong> it.</li>
+<li>Inside, specify styles <code>from</code> → <code>to</code> (or at <strong>percentages</strong>); the browser animates gradually between them.</li>
+<li>Then <strong>bind</strong> the animation to an element.</li>
+</ul>
+<pre><code>div {
+  width: 100px;
+  height: 100px;
+  background-color: red;
+  animation-name: example;
+  animation-duration: 4s;
+}
+@keyframes example {
+  from { background-color: red; }
+  to   { background-color: yellow; }
+}
+</code></pre>
+<ul>
+<li><strong><code>animation-duration</code> is essential.</strong> If omitted the default is <strong>0s</strong>, so <strong>no animation occurs</strong>.</li>
+<li>Older browsers needed vendor prefixes (e.g., <code>-webkit-</code>); modern browsers use the simple form.</li>
+</ul>
+<h3>3.2 Percentage keyframes</h3>
+<p>Example over 4 seconds: <code>0%</code> red → <code>25%</code> yellow → <code>50%</code> blue → <code>100%</code> green. Changing the percentages changes <em>when</em> each change occurs.</p>
+<h3>3.3 Other animation properties</h3>
+<table style="border-collapse:collapse;width:100%;">
+<thead>
+<tr>
+<th style="border:1px solid #ccc;padding:4px 8px;background-color:#f0f0f0;text-align:left;">Property</th>
+<th style="border:1px solid #ccc;padding:4px 8px;background-color:#f0f0f0;text-align:left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;"><code>animation-delay</code></td>
+<td style="border:1px solid #ccc;padding:4px 8px;">Wait before starting (e.g., 2s)</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;"><code>animation-iteration-count</code></td>
+<td style="border:1px solid #ccc;padding:4px 8px;">How many times to run (e.g., 3, or <code>infinite</code>)</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;"><code>animation-direction</code></td>
+<td style="border:1px solid #ccc;padding:4px 8px;">Order of playback: <code>normal</code>, <code>reverse</code>, <code>alternate</code>…</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;"><code>animation-duration</code></td>
+<td style="border:1px solid #ccc;padding:4px 8px;">Time to complete one cycle (required)</td>
+</tr>
+</tbody>
+</table>
+<p>Animating <strong>position</strong> (<code>left</code>, <code>top</code>) along with color makes the element visibly <strong>move</strong> across the page.</p>
+<h2>4. SVG — Scalable Vector Graphics</h2>
+<ul>
+<li><strong>XML-based vector image format</strong> for 2D graphics, with support for <strong>interactivity and animation</strong>.</li>
+<li>An <strong>open standard</strong> developed by the <strong>W3C</strong> since <strong>1999</strong>.</li>
+<li>Used because CSS and JavaScript are powerful for animation but lack <strong>basic drawing facilities</strong>; SVG has its own drawing and animation tags.</li>
+<li>Written inside an <code>&lt;svg&gt;</code> tag in HTML. Example: a <code>&lt;circle&gt;</code> with <code>cx</code>, <code>cy</code>, <code>r</code>, <code>stroke="green"</code>, <code>stroke-width="4"</code>, <code>fill="yellow"</code>.</li>
+<li>Other shapes: <strong>rectangle, ellipse, line, polygon</strong>, plus <strong>gradients</strong> (e.g., yellow to red) and <strong>animated</strong> elements (shapes that change color, move, rotate, or scale).</li>
+<li>Vectors <strong>scale without loss of quality</strong>. Fallback text is shown for browsers that do not support SVG.</li>
+<li>Tip: you do not need to memorize this — <strong>find code that gives the effect you want and adapt it</strong>.</li>
+</ul>
+<h2>5. HTML5 <code>&lt;canvas&gt;</code></h2>
+<ul>
+<li>A <strong>container</strong> for graphics — a blank sheet of paper. The tag only creates the surface (with <code>width</code> and <code>height</code>).</li>
+<li>You must use a <strong>script (JavaScript)</strong> to draw on it (rectangles, gradients, text, images).</li>
+<li>Canvas drawings can be <strong>animated</strong>, made interactive, and used for <strong>games</strong>.</li>
+</ul>
+<h2>6. WebGL</h2>
+<ul>
+<li><strong>Web Graphics Library</strong>: a JavaScript API for rendering <strong>interactive 2D and 3D graphics</strong> in any compatible browser <strong>without plug-ins</strong>.</li>
+<li>Far more powerful than the earlier techniques. Demos shown: an <strong>interactive aquarium</strong> (adjustable number of fish, changeable view), and image filters (color negative, night-vision effect).</li>
+<li>Plenty of WebGL code is available online.</li>
+</ul>
+<h2>7. Inspiration</h2>
+<p>A "best animated websites" showcase gallery (CSS animation sites) demonstrates real-world use, for example sites with animated stories about <strong>endangered species</strong>. Search for example code matching what you want to include in your own pages.</p>
+<h2>8. Summary</h2>
+<table style="border-collapse:collapse;width:100%;">
+<thead>
+<tr>
+<th style="border:1px solid #ccc;padding:4px 8px;background-color:#f0f0f0;text-align:left;">Need</th>
+<th style="border:1px solid #ccc;padding:4px 8px;background-color:#f0f0f0;text-align:left;">Technique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;">Embed hosted video</td>
+<td style="border:1px solid #ccc;padding:4px 8px;"><code>&lt;iframe&gt;</code></td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;">Self-hosted video</td>
+<td style="border:1px solid #ccc;padding:4px 8px;"><code>&lt;video&gt;</code> + <code>&lt;source&gt;</code></td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;">Simple state change effect</td>
+<td style="border:1px solid #ccc;padding:4px 8px;">CSS <strong>transition</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;">Multi-step motion/color</td>
+<td style="border:1px solid #ccc;padding:4px 8px;">CSS <strong>@keyframes animation</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;">Resolution-independent drawings</td>
+<td style="border:1px solid #ccc;padding:4px 8px;"><strong>SVG</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;">Scripted drawing surface</td>
+<td style="border:1px solid #ccc;padding:4px 8px;"><strong><code>&lt;canvas&gt;</code></strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc;padding:4px 8px;">Rich 3D/interactive graphics</td>
+<td style="border:1px solid #ccc;padding:4px 8px;"><strong>WebGL</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>9. Study Checklist</h2>
+<ul>
+<li>[ ] Embed a YouTube video and an HTML5 video with fallback sources.</li>
+<li>[ ] Write a hover transition with <code>transition: property duration</code>.</li>
+<li>[ ] Write a <code>@keyframes</code> animation with percentages and bind it with <code>animation-duration</code>.</li>
+<li>[ ] Draw a circle and rectangle in SVG.</li>
+<li>[ ] Explain why canvas requires JavaScript.</li>
+</ul></en-note>]]></content><created>20261029T003925Z</created><updated>20261029T003925Z</updated><tag>LIS467</tag><tag>lecture-notes</tag><note-attributes><author>panopto_transcribe.py</author><source>markdown</source></note-attributes></note><note><title>LIS 467 — Session 7, Part 3: JavaScript</title><content><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/enml2.dtd">
+<en-note><h1>LIS 467 — Session 7, Part 3: JavaScript</h1>
+<p><strong>Course:</strong> LIS 467 — Web Development &amp; Information Architecture
+<strong>Topic:</strong> Introduction to JavaScript — what it is, how to include it, variables, arrays, data types, loops, functions, and when to use it
+<strong>Source:</strong> Panopto lecture transcript — "Session 7 Part 3 JavaScript"</p>
+<hr />
+<h2>1. Assignment Expectation</h2>
+<p>This week you start learning JavaScript. You are expected to <strong>complete a JavaScript tutorial</strong> from a source of your choice — <strong>W3Schools, Codecademy, LinkedIn Learning (formerly Lynda.com)</strong>, or a textbook — and then incorporate some basic JavaScript in your website.</p>
+<h2>2. What Is JavaScript?</h2>
+<ul>
+<li>A <strong>scripting language</strong> that adds <strong>dynamic behavior</strong> to websites.</li>
+<li>Contains the basic elements of programming languages: <strong>variables, logic/control (if statements), loops, and functions</strong>.</li>
+<li>Division of labor:</li>
+<li><strong>HTML</strong> — structures the content for display in a browser</li>
+<li><strong>CSS</strong> — styles content and controls layout</li>
+<li><strong>JavaScript</strong> — adds dynamic behavior (changing content, changing attribute values, changing CSS styles, showing/hiding elements)</li>
+<li><strong>JavaScript is not Java.</strong> Java is a high-level programming language; JavaScript is a scripting language used mostly for websites, originally developed by <strong>Netscape</strong>.</li>
+<li>Nearly every major website uses JavaScript (seen via <strong>View Page Source</strong> and searching for <code>&lt;script&gt;</code> on sites such as NBC, Rotten Tomatoes, and Disney).</li>
+</ul>
+<h2>3. How JavaScript Works in a Page</h2>
+<ul>
+<li>Code goes inside <strong><code>&lt;script&gt;</code> tags</strong> in the HTML file.</li>
+<li>Statements <strong>end with a semicolon</strong>.</li>
+<li>HTML-comment wrappers were once used to hide scripts from old browsers without JavaScript support.</li>
+</ul>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;title&gt;JS test&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;script type=&quot;text/javascript&quot;&gt;
+  document.write(&quot;I'm loving it! 6-7&quot;);   // prints to the page
+  alert(&quot;How about you?&quot;);                // pop-up
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<ul>
+<li><code>document.write(...)</code> prints text into the page; <code>alert(...)</code> shows a pop-up.</li>
+<li><code>//</code> begins a <strong>comment</strong>.</li>
+<li><strong>Two ways to test:</strong> (1) save as <code>.html</code> in a text editor (e.g., Notepad++) and open in a browser; (2) paste the JavaScript into the browser's <strong>Developer Tools → Console</strong> (Chrome: More tools → Developer tools).</li>
+</ul>
+<h2>4. Variables</h2>
+<p>A <strong>variable</strong> is a named <strong>memory location</strong> that stores a value. Declaring it reserves the location.</p>
+<pre><code>var numberPatrons = 25;
+var booksPerPatron = 3;
+var totalBooks = numberPatrons * booksPerPatron;   // 75
+document.write(&quot;Total number of books borrowed: &quot; + totalBooks);
+</code></pre>
+<p>Points made:</p>
+<ul>
+<li>You can <strong>declare</strong> first (<code>var numberPatrons;</code> — a blank memory cell) and <strong>assign</strong> later (<code>numberPatrons = 25;</code>).</li>
+<li>Values can be <strong>reassigned</strong> (e.g., change 25 to 5).</li>
+<li>Good practice: don't hard-code values; use <strong>user-supplied</strong> values where possible.</li>
+<li><code>totalBooks</code> is computed from the other two variables and printed: <strong>75</strong>.</li>
+</ul>
+<h2>5. Arrays</h2>
+<p>An <strong>array</strong> is a variable holding <strong>multiple values</strong> — like a <strong>train with compartments</strong>, each a memory cell with a numbered <strong>index starting at 0</strong>.</p>
+<pre><code>var score = new Array();
+score[0] = 35;
+score[1] = 56;
+score[2] = 10;
+// or: var score = new Array(35, 56, 10);
+var sum = score[0] + score[1] + score[2];   // 101
+document.write(sum);
+</code></pre>
+<ul>
+<li>Alternatively use separate variables (<code>a</code>, <code>b</code>, <code>c</code>), but arrays are better for <strong>large numbers of values</strong>.</li>
+<li><code>score[0]</code> refers to the first compartment.</li>
+</ul>
+<h2>6. Other Basics (W3Schools Overview)</h2>
+<ul>
+<li><strong>Data types:</strong> numbers (integers), <strong>strings</strong>, <strong>arrays</strong> (e.g., car brands: Saab, Volvo, BMW), <strong>dates</strong>, <strong>booleans</strong>.</li>
+<li><strong>Loops:</strong> <code>for</code> loop (repeat an action a set number of times, e.g., print a number five times) and <code>while</code> loop.</li>
+<li><strong>Functions:</strong> reusable blocks of code.</li>
+<li><strong>Conditionals (<code>if</code>):</strong> logic control.</li>
+<li>JavaScript can <strong>change HTML content and attribute values</strong>, <strong>change CSS styles</strong>, and <strong>hide or show elements</strong> (e.g., a "turn the light on/off" demo).</li>
+</ul>
+<h2>7. Best Practices</h2>
+<ul>
+<li>You can put JavaScript directly in HTML, but it is <strong>much better to put it in a separate <code>.js</code> file</strong> and link it with <code>&lt;script src="file.js"&gt;&lt;/script&gt;</code>.</li>
+<li>You do <strong>not</strong> need to write all the code yourself. A few weeks is not enough to master the language; aim to learn enough to <strong>find, understand, and modify</strong> code online to fit your needs.</li>
+</ul>
+<h2>8. Use JavaScript Thoughtfully</h2>
+<p>Free code libraries offer fun effects such as <strong>fireworks</strong> or <strong>snowfall</strong> on a page. JavaScript can be used for amusement, but it is best used to <strong>improve the user experience</strong>. Ask: <em>Is this behavior necessary? Does it serve the user?</em> Add JavaScript <strong>logically</strong>, in service of user needs.</p>
+<h2>9. Study Checklist</h2>
+<ul>
+<li>[ ] Complete one JavaScript tutorial (W3Schools, Codecademy, or LinkedIn Learning).</li>
+<li>[ ] Explain how JavaScript differs from Java, HTML, and CSS.</li>
+<li>[ ] Declare variables, do arithmetic, and print results.</li>
+<li>[ ] Create an array and sum its values (remember: index starts at 0).</li>
+<li>[ ] Link an external <code>.js</code> file.</li>
+<li>[ ] Test code in the browser console.</li>
+</ul></en-note>]]></content><created>20261029T003925Z</created><updated>20261029T003925Z</updated><tag>LIS467</tag><tag>lecture-notes</tag><note-attributes><author>panopto_transcribe.py</author><source>markdown</source></note-attributes></note></en-export>

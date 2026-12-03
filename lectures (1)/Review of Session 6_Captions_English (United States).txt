@@ -1,0 +1,83 @@
+[Auto-generated transcript. Edits may have been applied for clarity.]
+hi. in this session we're looking at a few topics to talk about developing content
+
+and animation and video and programming a JavaScript end this week.
+
+you'll also learn CSS grid. so let us review what we did in the last
+
+session. by this time you should all be comfortable quitting using a stream of
+
+five and and basic starting in positioning using CSS three. and
+
+also the we looked at how to go about doing response of the design using
+
+media queries. whether con. the concept of sixth grade. flexible images and media queries
+
+and also becoming familiar with CS is for the Xbox that you can. you
+
+so responsible web design is that rather than creating disconnected designs for the first
+
+particular device the browser as we treat them as part of the same experience and now the size of your pages or
+
+you canvas could grow on the fly and then we design experience for the user to be able
+
+to have website set it up to that in a seamless manner. so there are three and very
+
+a response of design affects the grade based layout flexible images the media and media queries which
+
+is a module from the CS the three specification. and when talk about
+
+the flexible layout every aspect of a gray the rows and columns and modules all the mix proportions
+
+of the containing element rather than as six out in flexible pixels. so we looked
+
+at one example of a basic dish came page. and here there are some sections mocked
+
+and in a flexible layout you would specify the weight and all and in percentages rather than
+
+in terms of fixed pixels and for flexible images as well when
+
+you specify in an image this is HD. I need to CSS. so you would
+
+specify that the margins with an all up in terms of your
+
+percentages. so bad just in the size of a browser window we can get a quick sense
+
+of how the design a performance at different resolutions. so here.
+
+this is an example of a media query which is a great mechanism
+
+by which you can specify that. queried. so in the first part of the query you have a check
+
+to see if it's a screen media. and then the query itself is here where you have a menu with
+
+specified and then the size of it so this is specified the size of your viewport
+
+or your browser window your device a it's a device screen size. and based
+
+on which what do with the code is data for styling inside that that
+
+will only be applied for this particular query in in that case. so
+
+this. again an example of a media quite in the setting as pot within that. so what I was outside
+
+of that will apply to a big screen or run of the screen inside the screen sizes and what it was inside the inquiry
+
+will apply to only those screen sizes that are there to that equity and
+
+we also looked at. CSS flex bucks. so that. and CSS
+
+flex books you basically have. this is have a module that you can specify in in
+
+CSS and for instance it'll it'll have a flex container
+
+as part of the CSS and then you specify the
+
+display as as six and then you can again have containers.
+
+like in this case is David specified which which was all all of these bill. will
+
+follow to come inside this next container so that's that's quite nice
+
+so way out for you to to position elements within your your your
+

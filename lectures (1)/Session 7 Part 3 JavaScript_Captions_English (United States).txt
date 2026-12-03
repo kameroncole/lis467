@@ -1,0 +1,421 @@
+[Auto-generated transcript. Edits may have been applied for clarity.]
+so this week you start learning JavaScript and then to incorporate some basic JavaScript
+
+code on your website you expected to complete tutorials on Java script from any any source
+
+for choice to be double three schools Court Academy or Linda .com which is now linked to
+
+learning or text books and any of the sources so I need to told you use is fine
+
+but make sure that you complete one of my tutorials on. and JavaScript.
+
+so to give you a basic intro photo of what the JavaScript is.
+
+Java JavaScript allows you to add dynamic behavior on your website so
+
+it's a very powerful tool. it's a scripting language. it has the elements of
+
+most programming languages. the basic cups and things
+
+like what we what the variables are and and you know if the notes logic
+
+control so. loops and and functions it hits all of those kinds
+
+of things which are the basic elements of any programming language which makes out which
+
+makes a computer to do various tests and in the software that people right so those are the kinds of
+
+things that you can accomplish using JavaScript.. so
+
+hasty of those different because they steam it was concerned with. just have writing your content
+
+in a structured manner on a on a webpage and which can be displayed right by your browser. and
+
+CSS was used to study HD of the content in certain way and to think about
+
+laying them out on your on your pages in a specific manner that you specify.
+
+but JavaScript can be used to do a lot of powerful and to add
+
+dynamic behavior so we look at some examples of those. so
+
+first lead. and JavaScript is not Java and Java is up in a high
+
+level programming language health. and JavaScript is more of a scripting language use mostly for
+
+for websites. I jealous it was developed by Netscape and the purpose
+
+is to create a dynamic websites and it's very widely used
+
+so how JavaScript works an estimate is that have you within your of file you
+
+have the script tag and inside the script tag you can write yeah JavaScript you.
+
+and you'll also have certain comments that you can that you can put in
+
+the survey for older browsers that do not support JavaScript and statements and JavaScript
+
+end with a semicolon. so this is
+
+a basic example. so here you have an extreme page it starts the doctype HD.
+
+and then you can specify the language here and then you have the head pot and then you can you can see
+
+okay. this is an example of a jealous page is the title here this is the head part of HTE mail
+
+and in the body. you will took a script at a physical text
+
+slash JavaScript so this is the part where the JavaScript is coming in with the new your HD you.
+
+and he actually jealous what follows below so this is just a comment here so took document
+
+right I'm loving last for six seven so the so this is just a statement
+
+which will which will get printed out on the on the browser window. and then you can have a pop-up
+
+that you know that we should say okay how about you. and. so this is just a comment again
+
+and your script ends because of this part within that but this is this is JavaScript
+
+and then you have a closing update the body tag.
+
+so what you can do is you can take this very basic quote over here.
+
+and you can specify that. let's have you put it in
+
+under north at plus plus let's look for that. yeah.
+
+so here. if you if you say okay. we we
+
+cut and paste this code here and then specified has
+
+let's call it a test out at the resting of the basic you know the file.
+
+okay. and
+
+the color coding is automatically done by down by not for so yeah I'm using it on on windows
+
+and then when I open this. you get this pop up saying how about you and that. I'm having a last
+
+six and gets printed here. so that's one way to do it and the other way to do it.
+
+is that you can also look at. let's this is the chrome browser. and if I go to more tools
+
+and develop tools. and when you go to a console here. what I can do is
+
+I can take just the bath which is inside the script just a JavaScript part of it.
+
+and I can put it in my console. okay.
+
+I'm in the run that this pop up will come how about you and that. I'm loving it that's for six seven gets printed
+
+so that way you can you can use the console to test you for you. and JavaScript as well.
+
+and do some basic building blocks so or elements of jealous of like
+
+very bizarre reason functions which had it part of for any programming language
+
+and you need to understand these. so that you can write coding. and JavaScript
+
+so first what of any of us know. this is the US team
+
+again then you have this the basic part of a schema and then inside this body
+
+but we will specify JavaScript. okay. so first here you have
+
+the scripts of the part of it and that is the is the JavaScript. so what you're doing here is that you're specifying
+
+of a table called number patrons. Nvidia believes that is a location in your memory
+
+which will store certain value. so by declaring a variable you specifying a memory location.
+
+and then in that Monday look if you know you're saying that okay this is the value of this memory location
+
+is twenty five and then you specify another location memory which you call books per patron.
+
+and you specify the value of that as three. this is just a comment. which is the car of
+
+total number of books for the with with a double slash necklace and then you'll say okay.
+
+'s. so this is number of one of the variable is is what you're indicating a third variable
+
+total books so this total books is equal to the number of patrons that you have
+
+over here which is twenty five when you multiply this by a book for Peter
+
+which is three. then you get set at seventy five and that value you're taking and specifying
+
+into this location called total books and then you can say okay document or try
+
+these other total number of books borrowed and then you can learn the value of this order books. so then you should get seventy five
+
+is he is he on sir. okay. so this is your
+
+your HD JavaScript. as part of your esteem page which used to do some basic math calculation.
+
+so let's look at this quote first. if you just take
+
+this and let's put it on a note but plus plus.
+
+yeah. and then let's run our
+
+our test dish team of again. so in this case we're getting the as
+
+as seventy five. so there's a number of books borrowed okay.
+
+and let's see how it works.
+
+so here you have this number this number of patrons which
+
+was the your member location. the space that you had created over here which value of twenty
+
+five and then you had this books the patron here this had a value
+
+of three within that and then total books is your USA member location.
+
+remember one thing. when you're declaring variables. when you see
+
+variable number of patrons you can put a semicolon just at the end of it as well you can just take care of a
+
+table without specifying any value. so in which case blank. you can so you can see it. thing
+
+so you can just think of it as a as a blank square a blank memory sale. created with just which with the
+
+name number patrons in a second line you can then say without the video but you can see.
+
+number patrons is equal to twenty five Sonata for the location that you've created. you're specifying
+
+this value twenty five to that and then you can see. so which basically what I'm saying
+
+is that I could I could modify this. so my over here.
+
+I and I can see okay to. I can put a semicolon here and then I could say
+
+and then number disco patrons this spot. I could I could specify it as with a
+
+value of five twenty five.
+
+and same thing I could do with books. Hope you're trying as well. so here I could
+
+and and this over here and then I could say books to patrons equal to three and
+
+I could specify this very able total books. just declare
+
+the variable first and then I could see the total books is equal to
+
+number of patrons so into books of page and so basically what is happening in the previous statement
+
+that there were two parts to it and you first declaring a variable and then you specifying a
+
+value to it as well. and I just guess we're supposed breaking the seven until nine so I'm returning your media bill
+
+that is declaring a member location with this particular name. specifying what should go in there. so certificate
+
+in programs you're not hard code a value in the in the program and so if you lost a user supplied value
+
+and then for the total up total books. you doing a calculation of of
+
+the values of these two. and then that calculation then.
+
+you specify into this variable college total books which are then printing.
+
+so I can save this code here and I can run this test shame again.
+
+again and you'll see that still work like before.
+
+apart from variables. there is also another concept called.
+
+so here you have. yeah Doctor page to your middle and then this first part is a
+
+shame pardon within the script here. you're specifying that a variable called
+
+score and the severity of the score. you're specifying specifying it doesn't
+
+vary. you can think of a notary as compartments off
+
+the train. so. so this is a train with three compartments or you can think
+
+of it as a as a collection of three memory sales. okay
+
+and the numbers of the location of the sales target of zero so. 's. they'll you specified zero
+
+one two or zero with the compartment of the train the second force compartment in a second the compartment.
+
+so when you say score and with with Indians the square brackets and Missus called zero.
+
+it will point to the first compartment off the train or the first memory location.
+
+and you're specifying its value as thirty five. and then you could say score one
+
+is because they quote to fifty six and score two is equal to ten. so that way
+
+you specifying beastie values into the sitting compartments of the train or into the three
+
+locations of the memory cells which pointed to by this variable called score. okay.
+
+or you could do it directly without doing it in separate lines you could just save it. variable score is
+
+equal to it's two new. and then specify the three values there. you. if you didn't want
+
+one to use reuse. then you can just have different variables ABC finance for instance
+
+eight equal to thirty five. be equal to fifty six and so on. so you could specify them as very bizarre
+
+rather than in the area but I is possible because you can store a large number of values in it and
+
+then the sum here is equal to score zero. score one for score two.
+
+and then you can print out the something. so here again this
+
+is the way but score with the three. like it looks like a train compartment with this three location thirty five fifty
+
+six and ten. and some is is a new variable which will be the some of these
+
+so these three. so again we can try out this code
+
+true
+
+and you have a maybe run this.
+
+you specify the value has nine one.
+
+yeah.
+
+so I just wanted to introduce you to some very basic concepts of JavaScript
+
+and you will need to complete some to for instance the JavaScript tutorial over here
+
+to see to get to know it in mine much better so you know you have
+
+the syntax for JavaScript so there are some basic introduction to JavaScript over here. so jealous of can change
+
+the of content. and can't change at a shame attribute values. so
+
+so you can use there's examples of things to do like here you have turn on the light of the lights and so on.
+
+yeah and then you can change that of style CSS it can
+
+hide extreme and elements for sure which team and any men's and it
+
+has examples of how to how to print things using JavaScript what I what jealous variables.
+
+so this is what we saw in example that idea so it was variable taxes go to five ways could just take the vehicle
+
+to express way. so could this is the way that you could specify a ten year. you know JavaScript
+
+and that there are
+
+different kinds of data types like arithmetic like integers number
+
+strings. rays. it's are he was an example that that we just saw just now.
+
+this again the string compartment here. the car is has three values over here.
+
+it's the three types of car sub Volvo and and BMW
+
+and then it has other kinds of formats like date bully and
+
+it has loops for for for if you want to repeat things. to
+
+repeat things. the number of times. so when you have a cave. a for loop.
+
+then if you then you can repeat printing a number like like five times
+
+and then you can have by look which is different type of loop. and
+
+yeah and then you have functions and so on so. so do do go
+
+through and complete the Detroit and JavaScript because the more you try the more you try
+
+it out. the more comfortable you'll get to using JavaScript
+
+and then there are certain examples of websites that he was jealous it's almost
+
+every major website. you will use JavaScript and in some form or the other
+
+so this is this is an example so this is NBC. so again if you can come here
+
+into view page source
+
+and then you see that you have the script tag over here in inside that this JavaScript code.
+
+so there's a very complex code going on inside here.
+
+and then when you go to Rotten Tomatoes. so again now. can
+
+see that that the page source. and and here again now.
+
+when you search for script.
+
+you know you if you find a JavaScript out in the inside that as well and you're in the extreme page.
+
+so though. again we can you look at Disney .com.
+
+and here again I mean you look at the source
+
+and the search for the script tag. you'll find JavaScript so. so one thing is that
+
+up. when you so do you can in gel
+
+and you can incorporate JavaScript out in any ice and it says but it's so much better idea to
+
+use it as a specified in the separate dot G file. so just a JavaScript part
+
+of the quote in a separate file. and then link that file in your. so that's how you can do that over here.
+
+bye. by specifying dot G a certified in your in your JavaScript.
+
+and then this might also have examples of for the JavaScript code within
+
+within the came as well. but you could keep it's all separate and and and and outside. script
+
+which is a nice way to do it.
+
+so something for you to
+
+so something for you to think about is like do we use JavaScript finesse the city or amusement
+
+for some of the things that we the behavior that we are adding is it is it necessary.
+
+like when you go to look for let's examples of free JavaScript
+
+code. you'll find that there is a huge shift enough so they can issue a whole lot
+
+of JavaScript code that you can use. so for instance
+
+so when you have if you fall leaves.
+
+lots of examples. one is like fireworks the different colors.
+
+thank you so here you see that. okay. that's fair Oaks and and then you can cut and paste
+
+this code into into your your rich timbre to to have this effect.
+
+show up
+
+and it's like snowing on the page. so this is where you with UC 's
+
+snowfall and so on. also all of this is dick. this JavaScript code.
+
+so you can see that you can certainly use JavaScript to a fire
+
+for amusement. but then it is best used for things so that
+
+making on Syria a experience for the website. so that is so you have to think very carefully as to
+
+how to incorporate JavaScript and and you know in a logical manner. during on to use
+
+experience and the other part is they do need to write all the JavaScript code yourself
+
+and and answer to that is no because up in this class we will have a few weeks of JavaScript
+
+but it's not really enough time to master language. you can complete a few tutorials but
+
+and there are the ideas that you learn enough to be able to use code that you find
+
+online you can always. what else what else functionality you. you need. you can find a quote for that.
+
+but you should have enough knowledge to be able to modify it to suit your needs and to what we're doing.
+
+are you. the way you're using it in your website
+

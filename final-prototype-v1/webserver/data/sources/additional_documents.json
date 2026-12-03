@@ -1,0 +1,40 @@
+[
+  {
+    "id": "exh-027",
+    "type": "exhibit",
+    "title": "All Aboard! Trains at Science Park",
+    "category": "Museum of Science Exhibit",
+    "text": "All Aboard! Trains at Science Park is a seasonal Museum of Science, Boston exhibit about model trains and railroads. Visitors can watch miniature trains travel through snowy landscapes and model towns, drive a train through a mountain scene, explore trains from around the world, and design a train. The exhibit is open through January 18, 2027.",
+    "url": "https://www.mos.org/visit/exhibits/all-aboard-trains-science-park"
+  },
+  {
+    "id": "doc-100",
+    "type": "research-document",
+    "title": "National Park Service - Junior Ranger Railroad Explorer",
+    "category": "STEM Research Documents - Trains and Railroad History",
+    "text": "Junior Ranger Railroad Explorer is a National Park Service educational booklet for students researching trains and railroads. It explains the transcontinental railroad, the people who built it, and how steam locomotives use fuel, heat, water, and steam to move trains. It also discusses the effects of the railroad on Native American lands and bison.",
+    "url": "https://www.nps.gov/upde/learn/kidsyouth/upload/Jr-Ranger-Railroad-508-version-8_KDG_RdWPassedAltText.pdf",
+    "format": "pdf",
+    "link_status": "ok"
+  },
+  {
+    "id": "doc-101",
+    "type": "research-document",
+    "title": "National Park Service - Allegheny Portage Railroad: Developing Transportation Technology",
+    "category": "STEM Research Documents - Trains and Railroad History",
+    "text": "Allegheny Portage Railroad: Developing Transportation Technology is a National Park Service Teaching with Historic Places lesson with readings for students researching trains and railroad history. It describes early railroads, steam locomotives, inclined planes, and the technology used to carry passengers and freight over the Allegheny Mountains.",
+    "url": "https://www.nps.gov/teachers/classrooms/upload/TwHP-Lessons_23allegheny.pdf",
+    "format": "pdf",
+    "link_status": "ok"
+  },
+  {
+    "id": "doc-102",
+    "type": "research-document",
+    "title": "Dick et al. - STEM K-12 Outreach as the Root of Transportation Education: Experiences from the Railway Engineering Field",
+    "category": "STEM Research Documents - Railway Engineering and Education",
+    "text": "STEM K-12 Outreach as the Root of Transportation Education is a research paper on teaching students about trains, railroads, and railway engineering through STEM activities. It describes model railroad tracks, train operations, and experiments comparing the rolling resistance of railway wheels and road vehicles. This technical paper is most suitable for older students and educators.",
+    "url": "https://railtec.illinois.edu/wp/wp-content/uploads/Dick-et-al-2019-TRR-Railway-STEM-Outreach-0361198119841564-Final.pdf",
+    "format": "pdf",
+    "link_status": "ok"
+  }
+]
